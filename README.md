@@ -29,7 +29,7 @@ Two inputs can have the same square sinks and disagree on the answer after rever
 | Domain | Result | Evidence |
 | --- | --- | --- |
 | Every $n\ge3$ | Exact for $0\le q/M\le473/1024$ | [Projection certificates, pp. 5–6](studies/half-cube/docs/Half-Cube.pdf) |
-| Every $n\ge16$ | Exact near one half, down to $(n-3-1/(2K_*))/(2n)$, where $K_*$ is the smallest odd integer above $\lceil\log_2 n\rceil$ | [Analytic proof, pp. 1–2](studies/link-counts/docs/Link-Counts.pdf) |
+| Every $n\ge16$ | Exact near one half, down to $(n-3-1/(2K_{\ast}))/(2n)$, where $K_{\ast}$ is the smallest odd integer above $\lceil\log_2 n\rceil$ | [Analytic proof, pp. 1–2](studies/link-counts/docs/Link-Counts.pdf) |
 | $3\le n\le79$ | The two ranges join after additional constructions. At exactly one half the risk is $1/4$ in **every** dimension $n\ge3$. | [Study 05](studies/half-cube/README.md) · [Study 06](studies/link-counts/README.md) · [Midpoint proof](studies/cube-risk/docs/Cube-Risk.pdf) |
 
 **Open problem.** The first interval left by these certificates is in dimension 80, with $473/1024 < q/M < 134564197/286560736$ (about 46.19% to 46.96%). The formula on the whole first half in arbitrary dimension remains a conjecture. [Review the argument](docs/REVIEW.md) or [discuss the conjecture](https://github.com/FrankFMY/square-sinks/issues/1).
