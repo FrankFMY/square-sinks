@@ -1,0 +1,221 @@
+% Build twice with XeLaTeX, with the two figure PDFs beside this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Reconstructing unique-sink orientations from the sinks of square faces},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}DISCRETE MATHEMATICS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}30 DEC 2026\quad ·\quad REVIEW DRAFT 0.1}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Square Sinks\quad ·\quad Research draft for discussion}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.105}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Reconstructing unique-sink orientations\\from the sinks of square faces\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace \href{https://github.com/FrankFMY}{github.com/FrankFMY}\par}
+\vspace{2pt}
+{\sffamily\small\bfseries\color{sea}ABSTRACT}\quad
+We study an inverse problem on the Boolean cube. Given the sink of every square of a unique-sink orientation, which edges remain undetermined? We prove that the compatible orientations correspond exactly to the possible roots of a single tree with at most \(n\) edges. The data determine all higher-dimensional sinks and every directed cycle. One additional edge direction suffices to decide whether the cube is combed. Deciding decomposability requires exactly \(n-2\) additional queries in the worst case. We give matching bounds for a hierarchy of intermediate properties and determine the minimax error at each query budget.
+
+\vspace{3pt}
+\section{The information given to the observer}
+Write \(\Q=\{0,1\}^n\), with edges joining vertices at Hamming distance one. A \emph{face} fixes some coordinates and lets the others vary. A \emph{unique-sink orientation} (USO) directs every edge so that each nonempty face, including the whole cube, has exactly one vertex with no outgoing edge in that face. A square is a two-dimensional face.
+
+A positive-dimensional face is \emph{combed} if, for some free coordinate, all its edges along that coordinate point to the same side. A USO is \emph{decomposable} if every positive-dimensional face is combed [2]. For \(3\le r\le n\), write \(\D_r\) for the condition that every face of dimension at least \(r\) is combed. An uncombed square would have either two sinks or a directed cycle. Thus \(\D_3\) is decomposability and \(\D_n\) is combedness of the whole cube.
+
+\lead{Cost model}
+The input is a labelled, realizable list of all \(\binom n2 2^{n-2}\) square sinks. Each paid query reveals the direction of one specified edge. Computation and the initial list are free. The bounds below count only these extra queries. In particular, the initial data already have exponential size in \(n\).
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Exact task, \(n\ge3\)} & \textbf{Choose after the list} & \textbf{Commit before the list}\\
+\midrule
+Decide combedness & \(1\) & \(n2^{n-1}\)\\
+Decide \(\D_r\) & \(n-r+1\) & \(n2^{n-1}\)\\
+Decide decomposability & \(n-2\) & \(n2^{n-1}\)\\
+Recover every edge & \(n\) & \(n2^{n-1}\)\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+{\small\textsf{\textbf{Table 1.} Worst cases for exact decisions. The middle column holds even for a single batch chosen from the list. In the last column the same batch must work for all lists.}}
+
+\lead{Relation to earlier work}
+The vertex oracle in [1,2] reveals all edges incident to a specified vertex. Partial orientations and their extensions are studied in [3,4]. Here the entire square list is supplied under a realizability promise. The general completion problem for a partial orientation given by a succinct circuit is PSPACE-hard [4, §5]. We treat an explicit, highly structured set of observations. We ask which properties can still vary and what it costs to resolve them.
+\newpage
+
+\section{All completions form a tree}
+Call the list of square sinks the \emph{profile}. For every listed sink mark the two edges pointing into it within that square. Call any vertex listed as a square sink an \emph{anchor}. Let \(H\) consist of all vertices and the unmarked edges, temporarily undirected.
+
+\claim{Theorem 1}{Root representation.}
+For \(n\ge2\), \(H\) is a forest of \(n\) edges, one in each direction. All but one component contain a unique anchor. In an anchored component the unmarked edges point away from its anchor. In the remaining component \(T\), which may be a singleton, choose any root and direct its edges away from it. These choices give exactly the USOs with the given profile. The root is the global source.
+
+\pf
+Fix a compatible USO. The map sending a vertex to its set of incoming coordinates is bijective (equivalently, the outmap is bijective [1]). For completeness, for each set \(I\) of coordinates, exactly \(2^{n-|I|}\) vertices have every coordinate of \(I\) incoming. They are the sinks of the faces with free set \(I\). By inclusion-exclusion, exactly one vertex has incoming set equal to \(I\).
+
+An edge is marked exactly when its head has indegree at least two. Indeed, any two incoming edges span a square with the common head as sink. Thus the unmarked edges enter the vertices of indegree one, one per coordinate by the bijection. Any undirected cycle of the cube repeats a coordinate, so \(H\) is a forest.
+
+In a component with \(v\) vertices there are \(v-1\) unmarked edges. Each vertex receives at most one, so exactly one receives none. It is an anchor or the unique global source. This forces the directions away from that vertex. There is exactly one component without an anchor.
+
+Rerooting \(T\) keeps the indegree of every vertex of \(T\) at most one. No such vertex can be a sink of a face of dimension at least two. Incidences at all other vertices stay unchanged. Hence every larger face keeps its sink, and edges always have a unique sink. This proves both existence and exhaustiveness. \hfill\qedsymbol
+
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.94\linewidth]{two-cubes.pdf}
+\vspace{-8pt}\end{center}
+\captionline{1}{The six square sinks agree. Reversing only the edge between \(000\) and \(001\) moves the source (solid dot) and destroys the sole combed coordinate. The highlighted diagonal edges run along coordinate 3. Coordinate 1 is written on the left.}
+\newpage
+
+\section{Which queries can affect the decision?}
+Theorem 1 gives at most \(n+1\) completions. Every directed cycle is shared by all completions. No edge enters \(T\) from outside and the tree contains no cycle. The result also supplies a decoder. Mark the incident edges at the listed sinks and traverse the remaining forest from its anchors. On a word RAM with vertex labels in one word, building this representation takes \(O(n^2 2^n)\) time and \(O(n2^n)\) space, allowing the profile to be streamed.
+
+\lead{Tree cuts}
+Two roots give different orientations precisely on their connecting path. Reading an edge of \(T\) tells which of the two components of its deletion contains the root. For any property, label the roots by the answer. A batch that determines the answer must include every tree edge whose endpoints have different labels, since the two endpoint roots differ only on that edge. Those edges also suffice, since each remaining component has a constant label. Call the required edges the \emph{boundary}.
+
+\claim{Lemma 2}{One exceptional root.}
+If the profile admits both combed and uncombed orientations, exactly one root is uncombed. It is a leaf of \(T\).
+
+\pf
+Choose a coordinate \(i\) combed in some completion, and call its target facet \(B\). Since at most one \(i\)-edge can vary and \(n\ge2\), the fixed edges determine the target side. If the \(i\)-edge cannot vary, all completions are combed. Otherwise let \(e\in T\) be that edge. In the combed completion every vertex of \(T\cap B\) receives an \(i\)-edge. Every edge entering a vertex of \(T\) belongs to \(T\), and only \(e\) has direction \(i\). Thus \(T\cap B\) consists of the single endpoint of \(e\) in \(B\). It is a leaf, and every root except that leaf keeps \(i\) combed. The mixed case forces the leaf to be uncombed. \hfill\qedsymbol
+
+\claim{Lemma 3}{Connected positive set.}
+The roots satisfying \(\D_r\) form a connected subtree of \(T\), possibly empty.
+
+\pf
+Fix a face \(F\) of dimension at least \(r\). All restrictions to \(F\) share its square data. If some pass the combedness test on \(F\) and some fail, the full local profile is mixed. Lemma 2 applied inside \(F\) separates the answers by a single edge of \(F\). That edge must also vary globally, so it belongs to \(T\). The passing roots form one side of its cut. Intersect these connected sets over all required faces, allowing constant answers. An intersection of subtrees contains the path between any two of its vertices. \hfill\qedsymbol
+
+\lead{Full reconstruction}
+Reading all of \(T\) costs at most \(n\) queries. For the orientation pointing towards 1 in every coordinate, \(T\) is the star at \(0^n\) with all \(n\) neighbours. On the central root an exact algorithm must read every spoke to exclude its corresponding leaf. This remains true with adaptive queries.
+
+\lead{Every tree shape occurs at maximum size}
+Take any rooted tree with \(n\) edges and label its edges bijectively by coordinates. Embed each vertex as the indicator of its path from the root. Orient each \(i\)-edge towards 1 exactly when all bits belonging to strict descendants of edge \(i\) are zero. In each positive-dimensional face a deepest free edge label is combed. Splitting along it recursively gives a USO. At an embedded nonroot vertex only the final path edge is incoming. Earlier path edges point to 0 and labels outside the path point to 1. The embedded root is the source. These \(n\) tree edges exhaust the unmarked edges by Theorem 1.
+\newpage
+\section{Sharp bounds for every threshold}
+\claim{Theorem 4}{Exact query cost.}
+Let \(3\le r\le n\) and \(k=n-r+1\). Given the profile, deciding \(\D_r\) requires exactly \(k\) extra edge queries in the worst case. The upper bound is attained by a batch. The lower bound allows adaptive queries.
+
+\pf
+For the upper bound induct on \(n\), with zero queries for \(n<r\). If no completion is combed the answer is negative. Otherwise choose a direction \(i\) combed in a completion, pointing from facet \(A\) towards facet \(B\). Query its one variable edge if present. A contrary answer fixes the entire completion, since the argument of Lemma 2 forces the root to be the single leaf in \(B\).
+
+If all \(i\)-edges point towards \(B\), every face meeting both facets is combed in direction \(i\). Facet \(B\) is fixed across the remaining candidates. Indeed \(T\cap B\) has at most one vertex since each such vertex must receive an \(i\)-edge in \(T\). Check \(B\) directly and apply induction in \(A\) using its square profile. The profile of \(A\) is given by the corresponding sublist. The recursive batch can be chosen in advance, since only the agreeing branch needs it. This costs at most \(1+(n-r)=k\).
+
+\lead{A matching family}
+Let \(1,\ldots,r-1\) be base coordinates and \(C=\{r,\ldots,n\}\) be controls. The edge along \(i\) at \(x\) points to the endpoint with bit \(w_i(x)\). Write \(z=\bigvee_{i\in C}x_i\). Put \(w_i=1\) for \(i\in C\), and set the base entries to
+\[
+(w_1,\ldots,w_{r-1})=
+\begin{cases}
+(1,1-x_1,\ldots,1-x_{r-2}) & z=0,\\
+(1-x_2,1,\ldots,1) & z=1 .
+\end{cases}
+\]
+Every face with a free control is combed. With controls fixed, the base rules are triangular in order \(1,2,\ldots,r-1\) or \(2,1,3,\ldots,r-1\). In a positive-dimensional face the first free coordinate in that order is combed. Recursive splitting along a combed coordinate gives a unique sink in the target facet, so this is a decomposable USO.
+
+The origin is a source and each control neighbour \(e_i\) receives only the edge from the origin. Hence this edge lies in \(T\). Moving the root from the origin to \(e_i\) reverses just this edge and preserves the profile. In the face freeing the base and \(i\) with other controls zero, base direction 1 varies when \(z=1\), every other base direction varies when \(z=0\), and now \(i\) varies too. This \(r\)-face is uncombed. On the original input each of the \(k\) one-edge alternatives must be excluded separately. \hfill\qedsymbol
+
+\begin{center}\vspace{-9pt}
+\includegraphics[width=.90\linewidth]{five-roots.pdf}
+\vspace{-10pt}\end{center}
+\captionline{2}{For \(n=4\), \(r=3\), five roots share all 24 square sinks. The three rounded nodes are decomposable. The dashed edges are both necessary on input \(0000\).}
+\newpage
+
+\section{Allowing error and changing query timing}
+\claim{Theorem 5}{Randomised minimax error.}
+After the profile is given, an algorithm may read at most \(q\) edges on every run. For \(0\le q\le k=n-r+1\) the minimum worst-case error for \(\D_r\), over all such algorithms, is
+\[
+\varepsilon_q=\frac{k-q}{2k-q}.
+\]
+The input is fixed before the algorithm draws its random bits.
+
+\pf
+Work within a given profile. If the answer is constant, return it. Otherwise the positive roots form a connected subtree by Lemma 3. Every positive root is on the same side of each boundary edge. Each negative root disagrees on precisely one boundary edge, the one joining its component to the positive subtree. The number \(b\) of boundary edges is at most \(k\) by the batch criterion and Theorem 4.
+
+If \(q\ge b\), read the boundary. Otherwise choose \(q\) boundary edges uniformly without replacement. Answer negative if a disagreement is found. In the absence of one, answer negative with probability \(\varepsilon_q\). The error on a positive input is \(\varepsilon_q\). On a negative input it is
+\[
+(1-q/b)(1-\varepsilon_q)\ \le\ (1-q/k)(1-\varepsilon_q)=\varepsilon_q.
+\]
+For the lower bound run any algorithm on the positive example of Theorem 4. Let \(p\) be its probability of a negative answer. On every run answering positive, at least \(k-q\) of the one-edge alternatives are unqueried. With identical coins each such alternative gives the same transcript and answer. Averaging over the \(k\) negative inputs gives worst-case error at least
+\[
+\max\{p,(1-p)(1-q/k)\}\ \ge\ \varepsilon_q .
+\]
+This covers adaptive rules and early stopping under the hard cap. \hfill\qedsymbol
+
+\lead{Committing before the profile}
+Put \(M=n2^{n-1}\). Theorem 4 supplies a pair with opposite answers, a common profile and just one differing edge. Cube symmetries can move that edge to any specified location. A batch fixed before seeing the profile must contain all \(M\) edges for an exact decision or for reconstruction. This proves the final column of Table 1.
+
+For combedness specifically, a random batch of at most \(q\le M\) edges fixed before the profile has optimal worst-case error \((1-q/M)/2\). Some edge is included with probability at most \(q/M\). If this edge is missed, the two inputs are indistinguishable and their mean error is \(1/2\). Conversely sample \(q\) edges uniformly, use Lemma 2 if the decisive edge is present, and guess fairly on a miss in a mixed profile.
+
+\lead{Example}
+In Figure 2, one query after the profile gives minimax error \(1/3\) for decomposability. The exact test needs two queries. For combedness the same five candidates all pass, so that particular profile needs no query at all.
+\newpage
+
+\section{Interpretation and computational checks}
+\setlength{\parskip}{3.1pt}
+\lead{One hidden binary port}
+Let \(w_i(x)\) be the head bit of the \(i\)-edge incident to \(x\). Read \(x\) as the vector of outputs and \(w(x)\) as the vector of inputs. Each \(w_i\) is independent of \(x_i\). Consider interventions in which one port \(j\) copies its input, all other outputs are clamped, and the observer reads just the inputs of those clamped ports. This is a restricted binary version of a reduced process [5, Appendix A]. Assume a deterministic, stationary USO and repeatable queries.
+
+Fix \(i\ne j\) and the other \(n-2\) coordinates. For each value of \(x_i\), the copying port sets \(x_j=w_j(x)\) uniquely. The observed \(i\)-bit is then a binary function of \(x_i\) with exactly one fixed point, the \(i\)-bit of the square sink. Such a function is constant. Exchanging \(i,j\) recovers the other bit. Thus these complete observations and the profile determine each other. A direct reading of a hidden input is one edge query. Only extra edge queries count towards the cost.
+
+\lead{Finite checks}
+We try all bridge directions for each ordered pair of labelled facet USOs. In each crossing face the only possible sinks are its two facet sinks. Exactly one survives if the two joining edges at them point to the same side. We use this test for generation, check every face of dimension at least two of each survivor, and group by the actual square sinks. We then enumerate batches and optimise adaptive depth by splitting the candidate set on each varying edge. The totals agree with [3, Ch. 6].
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+\(n\) & \(r\)& \textbf{USOs} & \textbf{Profiles} & \textbf{Passing USOs} & \textbf{Mixed profiles} &\textbf{Depth 2}\\
+\midrule
+3&3&744&216&680&48&0\\
+4&4&5\,541\,744&1\,594\,224&3\,938\,800&316\,928&0\\
+4&3&5\,541\,744&1\,594\,224&3\,209\,712&425\,856&61\,056\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+{\small\sffamily\textbf{Table 2.} A mixed profile admits both answers. The last column counts profiles whose optimal worst-case decision tree needs two queries. Coordinates and bit values stay labelled.}
+
+\lead{Checks and scope}
+C++ covers \(2\le n\le4\). Python checks all 3-cubes, tree constructions to \(n=6\) and witnesses to \(n=8\). Human review and priority checks remain open.
+
+\lead{Contributions}
+Artem Prianishnikov initiated and directed the investigation, proposed randomised testing and called for repeated checks. He used OpenAI’s ChatGPT to formulate the mathematical problem, develop the proofs, write and run the code, and prepare the figures and text.
+
+\vspace{2pt}
+{\sffamily\bfseries\large\color{sea}References}\par
+\begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
+\refline{1}{T. Szabó and E. Welzl. Unique sink orientations of cubes. \emph{FOCS}, 547–555 (2001).}{10.1109/SFCS.2001.959931}
+\refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. An almost quadratic lower bound for finding the sink of unique sink oriented cubes. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
+\refline{3}{I. Schurr. \emph{Unique Sink Orientations of Cubes}. Doctoral thesis, ETH Zürich (2004), §§4.6.1 and 6.}{10.3929/ethz-a-004844278}
+\refline{4}{M. Borzechowski and S. Weber. On flipping edge sets in unique sink orientations. \emph{Graphs Combin.} 41, 64 (2025).}{10.1007/s00373-025-02929-2}
+\refline{5}{Ä. Baumeler, F. Costa, T. C. Ralph, S. Wolf and M. Zych. Reversible time travel with freedom of choice. \emph{Class. Quantum Grav.} 36, 224002 (2019).}{10.1088/1361-6382/ab4973}
+\endgroup
+\end{document}

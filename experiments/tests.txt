@@ -1,0 +1,16 @@
+Census aggregates match the note.
+Direct n=3 census verified, including all 216 profiles.
+Checked 2 parent lists with 2 edges.
+Checked 6 parent lists with 3 edges.
+Checked 24 parent lists with 4 edges.
+Checked 120 parent lists with 5 edges.
+Checked 720 parent lists with 6 edges.
+Witness families and decoder checked for n = 3
+n=4 r=3, source (first coordinate at left) and largest uncombed dimension
+{'0000': 0, '0100': 0, '1100': 0, '0010': 3, '0001': 3}
+Witness families and decoder checked for n = 4
+Witness families and decoder checked for n = 5
+Witness families and decoder checked for n = 6
+Witness families and decoder checked for n = 7
+Witness families and decoder checked for n = 8
+Exact minimax check passed for all 1 <= k <= 10 and 0 <= q <= k.
