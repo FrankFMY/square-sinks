@@ -53,6 +53,10 @@ def generic_bounds(n,q):
         lower=max(lower,(k*delta-p)/(k+m-1))
     v=prefix_size(n,m)
     upper=delta*F(n*v,n*v+2*m)
+    if 2*q<=M:
+        # A smaller exact batch can be padded, ignoring the extra observations.
+        prefix=min(q,473*M//1024)
+        upper=min(upper,F(M-prefix,2*M))
     return lower,upper
 
 
@@ -120,6 +124,20 @@ def known():
     return rows
 
 
+@cache
+def upper_band(n):
+    """Lower endpoint of the certified band ending at one half."""
+    if n <= 79:
+        return F(0)
+    if n <= 100:
+        path=DATA.parents[1]/'link-counts'/'data'/'coverage.csv'
+        with path.open() as src:
+            return next(F(row['band_start']) for row in csv.DictReader(src) if int(row['n'])==n)
+    j=(n-1).bit_length()
+    K=j+1+j%2
+    return F(n-3-F(1,2*K),2*n)
+
+
 def fast(n,q):
     """Return exact value when supported, otherwise (None, explanation)."""
     M=cube_size(n)
@@ -140,6 +158,13 @@ def fast(n,q):
         return d/2,'codimension-two face'
     if q<(1<<n)//4:
         return d/2,'codimension-three face'
+    if 2*q<=M:
+        if n<=49 or 1024*q<=473*M:
+            return d/2,'half-cube certificate'
+        if q>=upper_band(n)*M:
+            return d/2,'link-count bound'
+        # No first-half shortcut applies. Skip the sparse-omission tests.
+        return None,'general finite game required'
     if n<=6 and m>=k and 2*comb(m-1,k-1)>=comb(M-1,k-1):
         return d/2,'uniform sampling'
     if n>=m*m+2 and m>=3:

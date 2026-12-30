@@ -8,9 +8,17 @@ Fix a dimension n ≥ 3. Let M = n · 2ⁿ⁻¹ be the number of cube edges. The
 
 **Conjecture.** The minimax error equals (M − q)/(2M) for every integer q between 0 and M/2.
 
-[Cube Risk, pp. 6–7](../studies/cube-risk/docs/Cube-Risk.pdf) gives two intervals for every n and the [prefix certificates](../studies/cube-risk/data/prefix.csv) complete the first half through dimension seven. For n = 8 the intervals end at 292 and begin again at 448. The 155 budgets from 293 to 447 remain open in this work.
+The former dimension-eight gap in v0.2 is resolved. In particular $R_8(301)=723/2048$. The [projection certificates](../studies/half-cube/README.md) give the prefix through $473/1024$ in all dimensions. The [link-count proof](../studies/link-counts/docs/Link-Counts.pdf) extends the band near one half. With the additional [rational schedules](../studies/link-counts/data/schedules.json), the full first half is covered up to dimension 79.
 
-At q = 301 the pair lower bound is 723/2048 and the available upper bound is 23859/64640. A matching design with a verified decision rule or a dual certificate strictly above the lower bound would decide this instance. Failure of one family of designs alone cannot refute the conjecture.
+The first remaining gap in our results occurs for $n=80$ and $473/1024 < q/M < 134564197/286560736$. One example is $q=22486020244832102649534873$, close to 46.5% of the edges. The risk is between $(M-q)/(2M)$ and $551/2048$. The upper bound follows by padding the earlier prefix and ignoring the extra observations. A matching design with a verified decision rule or a lower bound strictly above the pair bound would decide this instance. A failure of one family of designs alone cannot refute the conjecture.
+
+Three points are especially useful for review.
+
+1. Does the component marking rule on page 5 of [study 05](../studies/half-cube/docs/Half-Cube.pdf) preserve equal probabilities when a projected component has multiple exits?
+2. Check the pruning, branch charges and population balancing in Lemma 3 on pages 3–4 of [study 06](../studies/link-counts/docs/Link-Counts.pdf). Can the occupancy bound be sharpened for large projections?
+3. Is there a construction reaching the prefix without a finite list of projected masks? A counterexample must address all admissible batch laws. The obstruction in study 05 applies only to a particular law.
+
+[Track the conjecture in issue 1](https://github.com/FrankFMY/square-sinks/issues/1).
 
 ## 2. Is the incident-pair extremum known?
 

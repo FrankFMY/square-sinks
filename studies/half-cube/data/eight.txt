@@ -1,0 +1,3 @@
+89 moments, 74009 rows, 8 budgets, no violations
+89 moments, 74009 rows, 155 budgets, no violations
+Q8, 301 queries, exact risk 723/2048

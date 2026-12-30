@@ -10,7 +10,9 @@ How well can we decide whether a unique-sink orientation of a labelled Boolean c
 - [Exact games](data/games.csv) · [designs and dual witnesses](data/games.json) · [prefix constructions](data/prefix.csv) · [five-dimensional curve](data/q5.csv)
 - [Earlier project release](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) · the order of information differs from the earlier query model
 
-## Main results
+> **v0.3 update.** The original PDF records the results of study 04. The [next study](../half-cube/README.md) and [link-count bounds](../link-counts/README.md) extend the exact first half through dimension 79. The Python shortcut and offline calculator include these extensions. Keep the sibling directory `studies/link-counts/data` available for dimensions 80–100.
+
+## Main results of the original note
 
 For n at least three, let N = 2ⁿ, M = nN/2, m = M − q, and δ = m/M. In smaller dimensions every promised input is decomposable.
 
@@ -19,7 +21,7 @@ For n at least three, let N = 2ⁿ, M = nN/2, m = M − q, and δ = m/M. In smal
 3. Pages 8–10 give an exact sparse formula, two-sided bounds and the exact answer with up to four omitted edges in every dimension. In particular for m = 4 a uniformly placed four-spoke star is optimal once n ≥ 9. On page 11 a different design gives 11/864 at n = 6 and q = 188.
 4. For every budget the gap above δ/2 is at most (floor(2N/3) + n − 2)/(4nN). The guarantee is absolute. With just one omitted edge the ratio to that approximation approaches two.
 
-The one-line linear rule across the entire first half remains a conjecture beyond dimension seven outside the two proved intervals. The general formula is exact even in those gaps. No elementary expression for all budgets is claimed.
+The linear rule across the first half remains a conjecture in arbitrary dimension. The general finite game is exact even in the remaining gaps. No elementary expression for all budgets is claimed.
 
 ## Run a calculation
 
@@ -32,7 +34,7 @@ python3 code/optimal.py 10 5116
 python3 code/solve.py 6 4
 ```
 
-The first three commands take **n and q measured edges**. They print 11/864, the interval [723/2048, 23859/64640], and 91/168960, respectively. Without an applicable theorem or certificate, the default reports exact rational bounds. Adding `--enumerate` to optimal.py invokes the full game if necessary. Its labelled-mask fallback may require astronomical time and memory.
+The first three commands take **n and q measured edges**. They print 11/864, 723/2048, and 91/168960, respectively. Without an applicable theorem or certificate, the default reports exact rational bounds. Adding `--enumerate` to optimal.py invokes the full game if necessary. Its labelled-mask fallback may require astronomical time and memory.
 
 The last command takes **n and m omitted edges**. It solves the finite game and prints representative omission patterns, their weights, and dual priors. For other thresholds use `--r` with 3 ≤ r ≤ n. The default r is 3. The connected-block method generates every moment column when m ≤ n. For m > n it can produce a relaxation. The solver checks explicit packings for the entire selected support before returning a value. If this fails it stops. For tiny examples `--brute` gives the full labelled column set.
 

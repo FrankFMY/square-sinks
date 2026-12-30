@@ -5,10 +5,10 @@ title: "Square Sinks — Reconstruction and minimax edge queries on cube orienta
 authors:
   - family-names: Prianishnikov
     given-names: Artem
-version: "0.2"
-date-released: 2026-12-30
+version: "0.3"
+date-released: 2026-12-31
 repository-code: "https://github.com/FrankFMY/square-sinks"
-url: "https://github.com/FrankFMY/square-sinks/releases/tag/v0.2"
+url: "https://github.com/FrankFMY/square-sinks/releases/tag/v0.3"
 abstract: >-
   Research software and proof notes for reconstructing unique-sink orientations
   of Boolean cubes from labelled square sinks and evaluating the minimax error

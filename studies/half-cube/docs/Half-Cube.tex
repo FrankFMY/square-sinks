@@ -1,0 +1,246 @@
+% Build twice with XeLaTeX, using Latin Modern.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={When the two-input bound is exact},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}31 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.115}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+When the two-input bound is exact\\on the Boolean cube\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
+
+\section{Results and model}
+A unique-sink orientation of \(Q_n\) has exactly one sink in each nonempty face. It is decomposable if every positive-dimensional face has an axis with all its edges pointing to the same side. Choose exactly \(q\) edges before any data arrive. Then see their directions and the sinks of all labelled squares, and decide decomposability. The input is fixed before the random choices. Both the batch and the answer may be randomised. Let \(R_n(q)\) be the smallest worst-case error. Write
+\[
+ N=2^n,\qquad M=nN/2,\qquad p=q/M,\qquad \delta=1-p .
+\]
+\claim{Theorem A}{Exact intervals.}
+For each \(n\ge3\), the lower bound is attained in both ranges
+\[
+ \boxed{\quad R_n(q)=\frac{1-p}{2}\quad
+  \text{if}\quad 0\le p\le\frac{473}{1024}
+  \quad\text{or}\quad\frac{n-3}{2n}\le p\le\frac12 .\quad}
+\]
+The entire range \(0\le p\le1/2\) is covered for \(3\le n\le49\) and for \(n=51,53,55,57,59\). These are sufficient conditions. The first interval uses finite integer certificates. The second follows analytically. The same results hold if we test faces only from dimension \(r\) upwards, for any \(3\le r\le n\).
+
+\lead{Example}
+In dimension eight, \(M=1024\). At \(q=301\) the optimum is \(723/2048\), about \(35.303\%\). This settles the 155 budgets \(293,\ldots,447\) left between the two general bounds in \emph{Cube Risk} [1].
+
+\lead{Theorem B}
+The simple strategy that measures \(d\) entire directions inside a random facet can miss this optimum, even with its best answer rule. Page 7 gives an explicit gap at \(n=33,\ d=10\) and an infinite family.
+
+\lead{Scope}
+The conjecture over all dimensions below half remains open. The first gap in the reported coverage occurs at \(n=50\). We assume exact, realisable square data. The result concerns sample count. Processing the full profile can itself require exponential time.
+\newpage
+
+\section{Two ways to certify a batch}
+We use Theorem 1 of [1], pp. 2--3. For each nonconstant square profile it suffices to decide the label of an unknown root on a tree \(T\) embedded in the cube. Each tree edge uses a different axis. Positive roots form a connected tree \(P\). The other roots are negative leaves, each joined to \(P\) by a link. Measuring an edge reveals its side of the root cut. On deleting measured edges, roots in the same component give identical tree observations. Extra observations may be ignored.
+
+The converse in [1] realises the reduced trees used for lower bounds, with the same profile and variation confined to tree edges. Two adjacent opposite roots on an edge measured with probability at most \(p\) yield error at least \(\delta/2\). All constructions here give every edge the same inclusion probability, by a final uniform cube symmetry if needed.
+
+\lead{A direct certificate}
+Call a component of the remaining positive tree \emph{clean} when all links incident to it were missed. On a clean component we may mark all its positive roots together and answer negative on the entire observation cell. Always answer negative on pure negative cells and positive on other unmarked cells. It suffices to mark each positive root with total probability \(\delta/2\). A negative leaf then has error \(\delta-\delta/2\), since a mark at its parent implies its link was missed.
+
+\lead{A signed certificate}
+For an arbitrary prior, write \(x_v\) for the mass of a positive root and \(y_l\) for that of a negative leaf. Let \(X,Y\) be their totals. Put
+\[
+ s_v=\sum_{l\sim v}y_l-x_v,\qquad S=Y-X,\qquad
+ L=\sum_{C\ \mathrm{clean}}\pos{\sum_{v\in C}s_v}.
+\]
+Accepting every cell containing positive roots gives average error \(\delta Y\). Switching the clean cells with positive signed sum improves this by \(\E L\). Hence it suffices that \(\E L\ge \delta S/2\). The finite minimax theorem then gives a randomised answer rule for the worst root on each profile. The batch law stays fixed across profiles.
+
+If \(S\le0\) the inequality is automatic. Otherwise rescale to \(S=1\). We prove the required inequality for arbitrary real \(s_v\) of sum one. For book-keeping we may add zero-mass positive leaves on unused axes, giving \(T\) exactly \(n\) edges. No old component is split or joined by this padding. The added observations can be simulated or ignored because the padded edges are pendant.
+\newpage
+
+\section{A parity bound for a facet}
+On a tree using each of \(K\) axes once, choose a uniform facet of \(Q_K\) and measure its interior edges. Define \(\beta_K=1\) for even \(K\) and \(2\) for odd \(K\).
+
+\claim{Lemma 1}{For arbitrary signed positive-site masses of sum one,}
+\[
+                         4K\,\E L\ \ge\ K+1+\beta_K .
+\]
+\pf
+Write \(a_v\) for the number of links at \(v\), \(b=\sum a_v\), and \(r_{vu}\) for the sum on the \(u\)-side of \(vu\) in \(P\). With \(d_v=\deg_P(v)\),
+\[
+ 2K\,\E L=b+\sum_{v\in P}\ell_v,\qquad
+ \ell_v=\begin{cases}
+ (K-d_v)\pos{s_v}+\sum_{u\sim_P v}\pos{s_v+r_{vu}} & a_v=0,\\
+ \pos{s_v} & a_v=1,\\
+ 0 & a_v\ge2 .
+ \end{cases}
+\]
+Indeed, the chosen axis singles out one tree edge. For a link, placing the negative leaf alone inside gives one clean whole tree. With \(P\) inside, its parent is clean only for a sole link. For a positive edge, the exterior side joins the adjacent interior site. All other interior sites are singletons.
+
+If \(b=0\), \(L\ge1\). Otherwise root \(P\) at an attached site and write \(t_v\) for each subtree sum. Put \(f(t)=\min(1,\max(0,t))\). Give every site a flag \(F_v\) bottom up. Set \(j_v=a_v+\sum_i F_i\) over children, and set \(F_v=0\) if \(j_v=1\), \(1\) otherwise. Then
+\[
+ \ell_v+\sum_{i:F_i=0}f(t_i)
+ \ \ge\ {\bf1}_{j_v=0} + {\bf1}_{j_v=1} f(t_v).
+\]
+For \(j_v=0\) the parent term is \(\pos{1-\sum_i t_i}\). For \(j_v=1\) either the sole link supplies \(\pos{s_v}\), or the unique flagged child \(i\) supplies \(\pos{t_v-\sum_{h\ne i}t_h}\). Adding the clipped terms suffices in both cases. Larger \(j_v\) require only nonnegativity.
+
+Thus \(\sum\ell_v\ge C=\#\{v:j_v=0\}+1-F_{\rm root}\). Now
+\[
+ b-|P|+2C=2-F_{\rm root}+\sum_v(j_v-2)_+\ge1 .
+\]
+This integer has parity \(K+1\), since \(K=b+|P|-1\). It is therefore at least \(\beta_K\), which proves the lemma. \hfill\qedsymbol
+\newpage
+\section{Splitting a facet at fixed cost}
+
+\lead{Uniform directions}
+Pick a uniform facet and measure all but \(k\) of its \(n-1\) internal directions, uniformly. Measure nothing else. Equivalently select \(K=n-k\) axes and choose the facet axis within them. Contract unselected positive edges and erase unselected links. Add the signed masses on each contracted site. Unselected edges are always missed, so this preserves \(L\). The projected tree uses \(K\) distinct axes. Lemma 1 applies for every selection. Here \(p=(n-1-k)/(2n)\), so
+\[
+ 4n\big(\E L-\delta/2\big)\ \ge\
+ A_n(k)=\frac{n(2+((n-k)\bmod 2))}{n-k}-(1+k).
+\]
+Observing only a fraction of a final direction, uniformly at a fixed count, gives linear interpolation. A test contains at most one edge on that axis.
+
+\lead{Using different counts in different blocks}
+Choose \(j\) internal split axes uniformly and measure them throughout the facet. Their bits index \(c=2^j\) subcubes. In block \(i\) omit \(k_i\) of its remaining \(n-1-j\) directions, uniformly. Randomly permute the prescribed counts across blocks. One block may contain a partially omitted direction. The total cost is fixed, with \(h=n-1-2np=\sum_i k_i/c\).
+
+For a fixed facet the positive sites inside it are connected whenever present, since no tree path repeats an axis. The exterior can attach by only one tree edge. After measuring the split axes, no positive component can meet two blocks. Exterior masses that join a block are assigned to that block. A crossing link is always missed. If the entire positive tree is outside, the contribution is constant.
+
+Thus \(L\) is a sum of contributions depending on individual blocks, plus a possible constant. Averaging the assignment of counts gives the mean of the expectations for constant counts throughout the facet. In each constant-count experiment use the same omitted directions in every block. This preserves every marginal. After averaging the split axes, that experiment has the uniform-direction law above. Consequently it suffices to have \(\sum_i A_n(k_i)\ge0\), interpolating for the last block.
+
+\lead{An analytic band}
+For \(0\le h\le1\) both endpoint scores are nonnegative. At \(h=2\), odd \(n\) works directly. For even \(n\ge6\), take two blocks with counts \((1,1),(1,2),(1,3)\), successively. Their score sums are nonnegative since \(A_n(1)\ge1,\ A_n(2)\ge-1,\ A_n(3)\ge-1\). Interpolate between consecutive pairs. The remaining interval \(-1\le h\le0\) is Theorem 3a of [1]. Dimensions 3 and 4 also use the initial quarter from [1].
+\newpage
+
+\section{A certificate in a small projection}
+
+Choose \(d<n\) axes uniformly and project on them with a uniform order and independent bit flips. The vertices with projected integer below \(w\) are white. The other vertices are black. Let \(B=dw-2\sum_{x<w}\operatorname{popcount}(x)\) be the number of crossing pairs in \(Q_d\). For each pair independently, measure a uniform half of its \(2^{n-d}\) lifted edges. Fill the remaining budget with edges inside black, uniformly. No white-white edge is measured. Counting degrees of black vertices gives the feasible interval
+\[
+                   \frac{B}{n2^d}\le p\le1-\frac{w}{2^d}.
+\]
+\lead{Component capacities}
+Condition on the chosen axes before ordering and flipping. Contract the other tree edges. By padding, the quotient \(U\) is a tree with \(d\) edges, each on one axis. A projected vertex represents a connected fibre. For a white component \(C\) of \(U\), let \(h_C\) count its edges to black. To mark its positive roots we impose a condition at each such edge of the original tree.
+
+If the endpoint on the black side is a negative leaf, require the link to be missed. Otherwise require the edge to be measured. Each crossing pair is used at most once in the entire tree. The conditions therefore hold with probability \(2^{-h_C}\). Every missed exit then adds just a negative leaf. All positive roots marked this way are in a single clean cell. A white component without positive roots needs no mark. Dummy edges can use the actual sampling coins, since the decision rule knows its own batch.
+
+\lead{Equalising the marks}
+Let \(D=d!\,4^d\). For each nonempty subset \(C\) of the quotient tree define the integer
+\[
+       c_C=\sum_{\text{placements where }C\text{ is a white component}}2^{d-h_C}.
+\]
+There are \(d!\,2^d\) placements. It suffices to exhibit numbers \(0\le z_C\le c_C\) with \(\sum_{C\ni v}z_C=g\) at every vertex, including any dummy sites, and \(g/D\ge\delta/2\). Use a permitted mark with probability \(z_C/c_C\), omitting zero capacities. Thin by a common factor to get exactly \(\delta/2\). Page 2 now applies.
+
+The stored certificates supply this stronger equal-coverage condition. Merely checking that every vertex has enough available probability could assign incompatible answers inside a single observation cell.
+\newpage
+\section{Joining the intervals}
+
+\lead{The small projections}
+Start at \(p=1/4\), covered together with smaller budgets by Theorem 3 of [1]. Use the following \((d,w)\) pairs in row order, reading across. Each row of the certificate sets \(g/D\) to half of one minus the preceding right endpoint. The new endpoint is \(1-w/2^d\).
+\begin{center}\small\sffamily
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Mask & Mask & Mask & Mask & Reach\\
+\midrule
+(4,11)&(3,5)&(6,39)&(5,19)&13/32\\
+(6,37)&(7,73)&(4,9)&(8,143)&113/256\\
+(7,71)&(8,141)&(9,281)&(6,35)&29/64\\
+(9,279)&(10,557)&(8,139)&(10,555)&469/1024\\
+(9,277)&(11,1107)&(10,553)&(11,1105)&943/2048\\
+(10,552)&(11,1103)&(10,551)&&473/1024\\
+\bottomrule
+\end{tabular*}\end{center}
+For \(n\ge12\) every crossing cost is checked at \(n=12\) and decreases with \(n\). In dimensions 7--8 use just the first mask, in dimensions 9--11 the first two. Below dimension seven the analytic band and initial quarter suffice. The counts cover all tree shapes by adjoining one leaf to every smaller tree and removing isomorphic duplicates.
+
+For efficiency, split the placement count at its highest bit. One half is monochromatic and only the other needs recursion. When a tree edge uses the bit, separately consider either side as the recursive side. For \(e\) edges in \(r\) dimensions and \(a\) edges on the recursive side, multiply its counts by \((r-1-a)_{e-1-a}\), a falling factorial for the unused labels. If the bit is unused, put the entire tree on either side. The verifier recomputes every capacity before checking the weights.
+
+\lead{Extending the upper band}
+For each \(j=0,\ldots,6\) with \(j\le n-2\), use \(c=2^j\) blocks. For the first \(c-1\) blocks keep the best sum of scores for each total count, starting with zero at count zero. Adding a block uses
+\[
+             F_{i+1}(s)=\max_{0\le k\le n-1-j}\{F_i(s-k)+A_n(k)\},
+\]
+ignoring infeasible states. For the final block interpolate consecutive scores and retain the portions with nonnegative total. At integer \(q\), the partial direction then always requests an integer number of edges. Merge overlapping intervals, keeping the component of \(h=0\). Searching only \(0\le h\le5\) suffices for the stated dimensions. All endpoints are rational. This completes the computer-assisted part of Theorem A.
+\newpage
+
+\section{Why whole directions can fail}
+Fix the law that measures \(d\) entire directions inside a uniform facet. Write \(t=\delta/2\). If its maximum error is \(t+\epsilon\), the event of answering negative at any attached positive parent has probability at least \(t-\epsilon\) when intersected with missing its chosen link. This follows by comparing the negative leaf on exactly the same observation. Thus the probability of answering negative there with that link measured is at most \(2\epsilon\).
+
+Write \(c\) for the probability that a particular attached hub lies in a clean component. An answer of negative there on a dirty component must also be given at the parent of some measured link in that component. A union bound over the \(b\) links gives
+\[
+               t-\epsilon\le c+2b\epsilon,\qquad
+               \epsilon\ge (t-c)/(1+2b).
+\]
+\lead{A test with \(L_0\) arms}
+Attach \(L_0\) disjoint 2-edge positive paths to the hub. Put one negative leaf at every positive site, including the hub. Thus \(n=4L_0+1,\ b=2L_0+1\), a realisable tree by [1]. Set \(a=d/(n-1)\) and \(u=a(n-1-d)(n-2-d)/((n-2)(n-3))\). Conditional on the hub being outside, the clean probability is
+\[
+ c_{\rm out}=1-(L_0/n)(2a+u).
+\]
+An axis along the second positive edge exposes the tip link with probability \(a\). Along the first, the middle link is exposed with probability \(a\), with additional probability \(u\) of missing it and the second edge but seeing the tip link. A link as facet axis creates no exposure from outside.
+
+\lead{Hub inside}
+For an ordinary arm the generating polynomial of clean choices, by number of selected directions, is \(P=x(1+x)^3+x(1+x)+1\). These cases cut the first edge, cut just the second while missing the middle link, or miss every edge. For an arm containing the facet axis, summing over its four possible positions gives \(H=4+9x+10x^2+4x^3\). The enumerator in \code{obstruction.py} counts even the selected directions whose edges lie outside. Hence
+\[
+ c_{\rm in}=\frac{[x^d](P^{L_0}+L_0HP^{L_0-1})}{n\binom{n-1}{d}},
+ \qquad c=(c_{\rm in}+c_{\rm out})/2.
+\]
+At \(L_0=8,\ d=10\) we obtain \(c=45016069/106445196<14/33=t\). The excess is at least \(20357/532225980\). Theorem A attains \(t\) by a different batch law.
+\newpage
+
+\section{Limits, checks and reproduction}
+
+\lead{An infinite obstruction for this particular law}
+Let \(L_0\to\infty\) with \(d/(n-1)\to a_0\in(0,1)\). With the hub inside, at least \(L_0-1\) intact arms remain. First select the \(n-1\) available axes independently with probability \(a=d/(n-1)\). On each intact arm, missing the first edge and measuring the middle link already violates cleanliness. The events use disjoint pairs. Conditioning on exactly \(d\) selections recovers the uniform law. This count is a binomial mode, with probability at least \(1/n\). Hence
+\[
+ c_{\rm in}\le n(1-a(1-a))^{L_0-1}\longrightarrow0,\qquad
+ t-c\longrightarrow a_0(1-a_0)^2/8>0.
+\]
+For every fixed limiting density strictly between zero and half, this family of batches eventually fails on these tests. The bound on \(\epsilon\) includes a growing denominator. We make no claim of a constant asymptotic excess in minimax risk.
+
+\lead{Where the proof stops}
+For \(n=48\) the upper band starts at \(63165/136768\), just below the lower interval's endpoint \(473/1024\). For \(n=50\) the reported intervals leave
+\[
+                  473/1024 < q/M < 206927/446592 .
+\]
+This is a gap in our certificates. An example defeating one batch law does not yield a strict lower bound against all laws.
+
+\lead{Reproducing the calculation}
+From the package root, run \code{python3 code/check.py}. This checks 3,380 pairs of masks and tree shapes, with 632,502 nonzero integer weights, then recomputes the block table. It needs no optimisation package. Run \code{python3 code/audit.py} for independent small placement and arm enumerations plus seeded checks of the facet bound and block averaging. The optional \code{eight.py} reconstructs all 74,009 rows of the earlier game at \(n=8\) and checks the eight direction counts.
+
+\begingroup\small\raggedright
+\textbf{Status.} Research draft. The proofs and software have not been independently reviewed. Scientific priority has not been assessed.\par
+\textbf{Contributions.} Artem Prianishnikov initiated and directed the project, proposed randomised testing and requested the generalisation. OpenAI's ChatGPT developed the mathematical arguments, implemented and ran the computations and prepared this note.\par
+\textbf{[1]}\quad A. Prianishnikov, project lead. \href{https://github.com/FrankFMY/square-sinks/tree/v0.2/studies/cube-risk}{\emph{A finite formula for the minimax error on cube orientations}}, Square Sinks v0.2, 30 December 2026. A copy is included as \code{Cube-Risk.pdf}. See pp. 2--3 and 6--7.
+\endgroup
+\end{document}

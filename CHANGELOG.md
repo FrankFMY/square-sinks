@@ -1,5 +1,16 @@
 # Square Sinks releases
 
+## v0.3 · 31 December 2026
+
+[Compare against v0.2](https://github.com/FrankFMY/square-sinks/compare/v0.2...v0.3)
+
+The pair lower bound is attained for every precommitted budget up to half the edges in dimensions 3–79. The first remaining interval in these results is in dimension 80. [The general conjecture is open](docs/REVIEW.md).
+
+- [Half Cube](studies/half-cube/README.md) adds an analytic facet bound, 23 projection certificates and a counterexample to one restricted sampling law. The unresolved budgets at dimension eight in v0.2 are now covered.
+- [Link Counts](studies/link-counts/README.md) adds an analytic extension for every dimension from 16 onward, a direct proof on the earlier gap in dimension 50 and 1,418 rational interval certificates across dimensions 50–100.
+- The [Python calculator](studies/cube-risk/code/optimal.py) and the [general offline tool](studies/cube-risk/docs/Cube-Risk-Lab.html) include the new results. The [first-half calculator](studies/half-cube/docs/Half-Cube-Lab.html) accepts exact integers through dimension 128. Existing articles are preserved with their original scope.
+- Both studies include English proofs, Russian summaries, source files, machine-readable evidence and instructions. Run `make coverage` to check the new studies and `make full` for the whole series. See [reproduction details](docs/REPRODUCE.md).
+
 ## v0.2 · 30 December 2026
 
 [Compare against v0.1](https://github.com/FrankFMY/square-sinks/compare/v0.1...v0.2)

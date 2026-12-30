@@ -24,6 +24,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: quick full pairs five risk lab
 
 quick:
+	$(PYTHON) studies/link-counts/code/stress_links.py
 	$(PYTHON) examples/three_bit.py
 	$(PYTHON) studies/before-the-profile/reproduce.py --quick
 	$(PYTHON) studies/five-bit-curve/code/verify.py --quick
@@ -53,4 +54,19 @@ risk:
 lab:
 	$(PYTHON) studies/cube-risk/code/check_lab.py
 
-full: verify test pairs five risk lab
+full: verify test pairs five risk lab coverage
+
+.PHONY: half links coverage
+
+half:
+	$(PYTHON) studies/half-cube/code/check.py
+	$(PYTHON) studies/half-cube/code/audit.py
+	$(PYTHON) studies/half-cube/code/eight.py
+	node studies/half-cube/code/lab_test.js
+
+links:
+	$(PYTHON) studies/link-counts/code/check_cli.py
+	$(PYTHON) studies/link-counts/code/verify.py
+	$(PYTHON) studies/link-counts/code/stress_links.py
+
+coverage: half links

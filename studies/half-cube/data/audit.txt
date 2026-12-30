@@ -1,0 +1,4 @@
+direct_colours 732216
+direct_facets 4700
+direct_blocks 1800
+direct_arms 111210

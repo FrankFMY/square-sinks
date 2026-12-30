@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Use the repository root and a clean copy of v0.2. The reference environment used Linux, Python 3.12, GCC 14 with C++17, GNU Make and Node.js 24. The numerical checks use the Python standard library. Run with assertions enabled. Keep at least 1 GB of available memory for the larger enumerations. Using more workers can increase memory use.
+Use the repository root and a clean copy of v0.3. The reference environment used Linux, Python 3.12, GCC 14 with C++17, GNU Make and Node.js 24. The numerical checks use the Python standard library. Run with assertions enabled. Keep at least 1 GB of available memory for the larger enumerations. Using more workers can increase memory use.
 
 ## First checks
 
@@ -10,9 +10,10 @@ make quick
 python3 studies/cube-risk/code/optimal.py 5 48
 python3 studies/cube-risk/code/optimal.py 6 188
 python3 studies/cube-risk/code/optimal.py 8 301
+python3 studies/cube-risk/code/optimal.py 80 22486020244832102649534873
 ```
 
-The expected answers are 1/5, 11/864 and the closed interval [723/2048, 23859/64640]. The default program gives a certified interval when no applicable shortcut or stored certificate yields an exact value. The optional full enumeration can be extremely large.
+The first three answers are exactly 1/5, 11/864 and 723/2048. The fourth interval runs from (M − q)/(2M) to 551/2048, approximately 26.7500% to 26.9043%. The default program gives a certified interval when no applicable shortcut or stored certificate yields an exact value. The optional full enumeration can be extremely large.
 
 ## Full run
 
@@ -31,8 +32,20 @@ The targets run sequentially under ordinary Make. JOBS controls the number of wo
 | `make five` | [Study 03](../studies/five-bit-curve/README.md), rational strategies, 26 integer searches and criterion checks | Reads designs and dual data. One search addresses the number of pattern orbits. |
 | `make risk` | [Study 04](../studies/cube-risk/README.md), 35 games from scratch, determinants on small cases, face tests, interval and sparse checks, five-dimensional audit | The audit uses earlier design weights and lower multipliers. It reconstructs risks without earlier decision probabilities and repeats 25 lower searches. |
 | `make lab` | Exact outputs of the general HTML calculator against Python in 50,190 cases | Requires Node.js 18+ as `node`. Checks the arithmetic and status labels. |
+| `make half` | [Study 05](../studies/half-cube/README.md), 23 projection certificates, block intervals, two obstructions, small direct checks, the eight-dimensional game and 988 calculator cases | Uses stored weights. The exact verifier recomputes capacities. The game regenerates its rows from scratch. The JavaScript test uses a lightweight DOM stub. |
+| `make links` | [Study 06](../studies/link-counts/README.md), 1,418 rational segments, 202,488 endpoint inequalities, direct checks and 1,341 integer boundary tests | The verifier and discovery script share the score function. The verifier never calls the search. |
+| `make coverage` | `make half` and `make links` | Checks both new studies together. |
+| `make full` | Integrity, original tests, studies 02–06 and calculator comparisons | Does not run the optional witness searches, typeset PDFs or visually render web pages. |
 
 The five-dimensional audit and the earlier verifier share integer-search source code. Agreement between them does not amount to independent peer review. The 35 games from scratch do not read previously computed risks.
+
+## Following the proof across the studies
+
+- [Study 04](../studies/cube-risk/docs/Cube-Risk.pdf) gives the finite game and the tree realisation used in lower bounds.
+- [Study 05](../studies/half-cube/docs/Half-Cube.pdf) proves the common prefix and upper band. Its [compressed weights](../studies/half-cube/data/covers.json.gz) cover 3,380 mask–tree pairs. Verification uses integer arithmetic. Only optional regeneration of the projection weights needs NumPy and SciPy.
+- [Study 06](../studies/link-counts/docs/Link-Counts.pdf) supplies the analytic extension and the [chain of intervals](../studies/link-counts/data/coverage.csv) for dimensions 50–100. The first open interval in the combined results is in dimension 80. The Python shortcut reads this table for dimensions 80–100. The first-half HTML calculator has a copy embedded at build time.
+
+From the root, `python3 studies/cube-risk/docs/calculator.py` and `python3 studies/half-cube/docs/lab.py` regenerate the two updated HTML files. Both calculator tests require Node.js 18+ as `node`.
 
 ## Reading solver output
 

@@ -2,7 +2,7 @@
 
 **How much does it cost to choose measurements before you know what to look for?**
 
-[Русский обзор](docs/README.ru.md) · [Main paper](studies/cube-risk/docs/Cube-Risk.pdf) · [Reproduce the results](#reproduce-the-results) · [Review questions](docs/REVIEW.md) · [Version history](CHANGELOG.md)
+[Русский обзор](docs/README.ru.md) · [Latest proof](studies/link-counts/docs/Link-Counts.pdf) · [General formula](studies/cube-risk/docs/Cube-Risk.pdf) · [Reproduce the results](#reproduce-the-results) · [Review questions](docs/REVIEW.md) · [Version history](CHANGELOG.md)
 
 Suppose an unknown orientation of a Boolean cube has exactly one sink in each face. You will be given the sinks of all labelled squares for free. You can also measure the directions of a limited number of edges. Can you decide whether every face of positive dimension has an axis along which all its arrows agree?
 
@@ -16,15 +16,28 @@ The order of information matters. On a five-dimensional cube with 80 edges, the 
 
 The cube is fixed before the algorithm draws its random choices. The square data are exact and promised to come from a valid orientation. These assumptions matter because the free table is exponentially large.
 
-## Results in v0.2
+## Where the exact answer is known
 
 For edges chosen **before** the square data, let $M=n2^{n-1}$, $q$ be the number of measured edges and $m=M-q$. The error $R_n(q)$ is the smallest possible worst-case error when deciding decomposability.
 
-- **Half the edges.** For every $n\ge 3$, the optimum is $R_n(M/2)=1/4$. Choose a random facet, measure all its internal edges and half of its crossing edges. [Proof, pp. 6–7](studies/cube-risk/docs/Cube-Risk.pdf)
+**For dimensions 3 through 79, every budget up to half of the edges has a simple answer.** The optimal error is half the fraction of edges left unread.
+
+$$R_n(q)=\frac{M-q}{2M},\qquad 3\le n\le79,\quad 0\le q\le M/2.$$
+
+Two inputs can have the same square sinks and disagree on the answer after reversing a single edge. If that edge is missed, no decision can distinguish the pair. The challenge is attaining the resulting lower bound for all inputs with the same random sampling strategy.
+
+| Domain | Result | Evidence |
+| --- | --- | --- |
+| Every $n\ge3$ | Exact for $0\le q/M\le473/1024$ | [Projection certificates, pp. 5–6](studies/half-cube/docs/Half-Cube.pdf) |
+| Every $n\ge16$ | Exact near one half, down to $(n-3-1/(2K_*))/(2n)$, where $K_*$ is the smallest odd integer above $\lceil\log_2 n\rceil$ | [Analytic proof, pp. 1–2](studies/link-counts/docs/Link-Counts.pdf) |
+| $3\le n\le79$ | The two ranges join after additional constructions. At exactly one half the risk is $1/4$ in **every** dimension $n\ge3$. | [Study 05](studies/half-cube/README.md) · [Study 06](studies/link-counts/README.md) · [Midpoint proof](studies/cube-risk/docs/Cube-Risk.pdf) |
+
+**Open problem.** The first interval left by these certificates is in dimension 80, with $473/1024 < q/M < 134564197/286560736$ (about 46.19% to 46.96%). The formula on the whole first half in arbitrary dimension remains a conjecture. [Review the argument](docs/REVIEW.md) or [discuss the conjecture](https://github.com/FrankFMY/square-sinks/issues/1).
+
+### Beyond half the edges
+
 - **Every budget.** A finite game and an equivalent determinant formula give an exact characterisation. Full evaluation can be expensive. The approximation $m/(2M)$ is a lower bound with a uniform additive error of order $1/n$. [Derivation, pp. 2–5 and 9](studies/cube-risk/docs/Cube-Risk.pdf)
 - **Four omissions.** At $n=6$ and $q=188$, omit a randomly placed four-spoke star with probability 2/3 and a square with probability 1/3. The optimum is 11/864. In dimension nine and above a four-spoke star alone suffices. [Proof and certificates, pp. 10–11](studies/cube-risk/docs/Cube-Risk.pdf)
-
-The claim that $R_n(q)=m/(2M)$ for **every** $q\le M/2$ remains a conjecture in general. The first interval left open by the current certificates is $n=8$, $293\le q\le447$. [What would settle it?](docs/REVIEW.md)
 
 ## Reading order
 
@@ -34,19 +47,26 @@ The claim that $R_n(q)=m/(2M)$ for **every** $q\le M/2$ remains a conjecture in 
 | 02 · Before the Profile | How do adjacent omitted edges change risk? | [7 pages](studies/before-the-profile/docs/Before-the-Profile.pdf) | [Pair counts and certificates](studies/before-the-profile/README.md) |
 | 03 · Five-Bit Curve | When does uniform sampling lose? | [10 pages](studies/five-bit-curve/docs/Five-Bit-Curve.pdf) | [Full five-dimensional curve](studies/five-bit-curve/README.md) |
 | 04 · Cube Risk | What is the formula for arbitrary dimension and budget? | [12 pages](studies/cube-risk/docs/Cube-Risk.pdf) | [Solver, proofs and tests](studies/cube-risk/README.md) |
+| 05 · Half Cube | How far can small projections certify the linear rule? | [8 pages](studies/half-cube/docs/Half-Cube.pdf) | [Projection weights and checks](studies/half-cube/README.md) |
+| 06 · Link Counts | Can we work with link counts instead of listing trees? | [6 pages](studies/link-counts/docs/Link-Counts.pdf) | [Rational intervals and verifier](studies/link-counts/README.md) |
 
-**Offline calculators in Russian.** Save [Cube-Risk-Lab.html](studies/cube-risk/docs/Cube-Risk-Lab.html) or [Five-Bit-Lab.html](studies/five-bit-curve/docs/Five-Bit-Lab.html) using the raw download button and open the file in a browser with JavaScript enabled. The first distinguishes certified intervals from exact results. The second compares the optimal and uniform curves for all five-dimensional budgets.
+**Offline calculators in Russian.** Download the raw HTML file and open it locally with JavaScript enabled.
 
-## Try two budgets
+- [Half-Cube-Lab.html](studies/half-cube/docs/Half-Cube-Lab.html) covers the first half in dimensions 3–128 and highlights unresolved intervals.
+- [Cube-Risk-Lab.html](studies/cube-risk/docs/Cube-Risk-Lab.html) accepts every budget in dimensions 3–30 and distinguishes exact values from bounds.
+- [Five-Bit-Lab.html](studies/five-bit-curve/docs/Five-Bit-Lab.html) compares optimal and uniform sampling at every five-dimensional budget.
+
+## Try three budgets
 
 Use Python 3.10+ and the standard library from the repository root.
 
 ```sh
 python3 studies/cube-risk/code/optimal.py 6 188
 python3 studies/cube-risk/code/optimal.py 8 301
+python3 studies/cube-risk/code/optimal.py 80 22486020244832102649534873
 ```
 
-The first answer is exactly **11/864**. The second is bounded by **723/2048** and **23859/64640**. To reconstruct the six-dimensional game from scratch, run `python3 studies/cube-risk/code/solve.py 6 4`. Its second argument counts *omitted* edges.
+The first answer is **11/864**. The second is now exactly **723/2048**, resolving an example from v0.2. The third gives **bounds** of approximately 26.7500% to 26.9043%. To reconstruct the six-dimensional game from scratch, run `python3 studies/cube-risk/code/solve.py 6 4`. Its second argument counts *omitted* edges.
 
 ## The original experiment
 
@@ -83,7 +103,7 @@ make quick
 make full
 ```
 
-The integrity check uses SHA-256. The quick checks use Python only. The full run includes the original census, both five-dimensional certificate searches, all 35 new games, and the calculator comparison. Use Linux with GNU Make, Python 3.10+, GCC with C++17 and Node.js 18+. Use normal Python with assertions enabled. See the [reproduction guide](docs/REPRODUCE.md) for individual commands and the distinction between discovery and verification.
+The integrity check uses SHA-256. The quick checks use Python only. The full run includes the original census, both five-dimensional certificate searches, 35 general games, the projection and link-count certificates, and both calculator tests. Use Linux with GNU Make, Python 3.10+, GCC with C++17 and Node.js 18+. Use normal Python with assertions enabled. See the [reproduction guide](docs/REPRODUCE.md) for individual commands and the distinction between discovery and verification.
 
 | Dimension | Labelled USOs | Distinct square lists | Lists with both decomposable and non-decomposable completions | Lists requiring two adaptive queries for decomposability |
 | ---: | ---: | ---: | ---: | ---: |
@@ -94,8 +114,8 @@ The orientation totals are established counts. The finite checks test the argume
 
 ## Status and contributions
 
-**v0.2 · 30 December 2026 · Research drafts for independent review.** Scientific priority and independent verification of the proofs remain open. References to prior work, counterexamples and reproducible discrepancies are welcome in [Issues](https://github.com/FrankFMY/square-sinks/issues).
+**v0.3 · 31 December 2026 · Research drafts for independent review.** Scientific priority and independent verification of the proofs remain open. References to prior work, counterexamples and reproducible discrepancies are welcome in [Issues](https://github.com/FrankFMY/square-sinks/issues).
 
 [Artem Prianishnikov](https://github.com/FrankFMY) initiated and directed the project, proposed randomised tests and requested repeated checks. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the experiments and prepared the text and figures. The verification scripts are included so that readers can evaluate the results directly.
 
-For citation metadata see [CITATION.cff](CITATION.cff). The [original release](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) preserves the initial study.
+For citation metadata see [CITATION.cff](CITATION.cff). Earlier snapshots remain available in [v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) and [v0.2](https://github.com/FrankFMY/square-sinks/releases/tag/v0.2).

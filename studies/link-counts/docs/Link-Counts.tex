@@ -1,0 +1,195 @@
+% Build twice with XeLaTeX, using Latin Modern.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Counting links in a random projection},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}31 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.14}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Counting links in a random projection\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
+
+\section{Results and assumptions}
+An unknown orientation of the Boolean cube \(Q_n\) has exactly one sink in each nonempty face. Is it decomposable, meaning that each face of positive dimension has an axis with all arrows pointing the same way? We must select exactly \(q\) edges before any observations. We then receive their directions and the sinks of all labelled squares. Inputs are fixed before the random choices. Let \(R_n(q)\) be the smallest worst-case probability of error, allowing randomisation in both steps. Write
+\[
+  N=2^n,\qquad M=nN/2,\qquad p=q/M,\qquad h=n-1-2np.
+\]
+\claim{Theorem 1}{An analytic interval.}
+For \(n\ge16\), let \(j=\lceil\log_2 n\rceil\) and let \(K_*\) be the smallest odd integer greater than \(j\). Then
+\[
+\boxed{\quad -1\le h\le2+\frac{1}{2K_*}
+  \quad\Longrightarrow\quad R_n(q)=\frac{1-p}{2}.\quad}
+\]
+This statement uses no finite certificates. Page 5 also gives an explicit construction for the gap in dimension 50 reported in [2].
+
+\claim{Theorem 2}{Further exact values.}
+The rational schedules in this study, combined with the earlier results in [2], establish
+\[
+   R_n(q)=\frac{M-q}{2M}\qquad
+   (3\le n\le79,\quad 0\le q\le M/2).
+\]
+The same results hold for the variant testing only faces of dimension at least \(r\), for each \(3\le r\le n\). The new calculation uses counts of links and occupied sites. Its inputs are small integers even when the cube has exponentially many edges.
+
+\lead{Limit}
+The general conjecture through one half remains open. The first interval left uncovered by the combined certificates is in dimension 80. The earlier finite-game characterisation for all budgets still applies there. Our results concern sample complexity under an exact and free square profile.
+\newpage
+
+\section{The root game and the analytic interval}
+By [1, pp. 2--3], each mixed profile reduces to a tree with distinct edge axes. Positive roots form a tree \(P\), with \(b\le n-2\) negative leaves attached by \emph{links}. Pad unused axes with zero-mass positive leaves. Observing an edge tells the side containing the root. Two opposite roots that differ on just one edge give the lower bound \((1-p)/2\).
+
+\lead{Sufficient statistic for an upper bound}
+Delete observed edges in \(P\). A component is clean if all its incident links are missed. Give the positive sites arbitrary real weights \(s_v\) summing to one. Write \(L\) for the sum of the positive parts of the weights of clean components. For a symmetric batch it suffices to show
+\[
+                4n\,\E L\ \ge\ 2n(1-p)=n+1+h .
+\]
+Indeed, for any prior use negative mass at each site's leaves minus its positive mass. If their total is positive, normalise and apply this inequality. Switching the answer to negative in clean cells of positive weight then gives Bayes error at most \((1-p)/2\). For nonpositive total no switch is needed. Apply finite minimax separately for each profile [2, p. 2].
+
+\lead{Blocks}
+Measure no edge outside a random facet or across its cut. Inside it, fully measure \(j\) uniform split axes. In each of \(C=2^j\) blocks omit \(k\) uniform directions among the other \(n-1-j\). Randomise the assignment of the counts to blocks. Now \(h\) is their mean. By [2, pp. 3--4], the slack in the displayed bound is at least the mean of
+\[
+ A_n(k)=\frac{n(2+((n-k)\bmod 2))}{n-k}-1-k .
+\]
+Split edges separate the blocks and the exterior attaches in at most one place. This makes the expectation additive. One partially omitted direction gives linear interpolation because each direction occurs at most once in the test.
+
+\lead{Proof of Theorem 1}
+Only \(2\le h\le2+1/(2K_*)\) is new. Use \(k=n-K_*\) in one block. The rest need mean \((Ch-n+K_*)/(C-1)\) between 1 and 2, since \(n\le C<2n\) and \(n\ge2K_*\). Use counts 1 and 3 for even \(n\), 0 and 2 for odd \(n\), with at most one intermediate block. Relative to \(2-k\) this costs at most one unit in total. The special block adds \(3n/K_*-3\). Mean slack is at least
+\[
+        2-h+(3n/K_*-4)/C\ \ge\ 2-h+1/(2K_*)\ge0 .
+\]
+\newpage
+
+\section{A bound using the occupied sites}
+For one constant block count put \(K=n-k\). Select \(K\) uniform axes, choose the facet axis within them, contract unselected positive edges and erase unselected links. This preserves \(L\) in the constant-count experiment. Write \(x\) for surviving links and \(m=K+1-x\) for positive sites. Let \(a_v\) count the links at \(v\), \(c\) the sites with \(a_v\ge1\), and \(z\) those with \(a_v\ge2\).
+
+\claim{Lemma 3}{For \(x\ge2\), the conditional expectation over the uniform facet satisfies}
+\[
+ 4K\,\E L\ \ge\ \max\{2x,\; 2K+6-\max(6,3c+2z),\;
+ K+2+e+2\lceil(x-c-z-e)/2\rceil\},
+\]
+where \(e=K\bmod2\). For \(x=0,1\) use \(4K\) and \(2K+2\), respectively, by considering the event that no link is measured.
+
+\pf
+Write \(r_{vu}\) for the signed weight on the \(u\)-side of \(vu\) in the positive tree and \(d_v\) for its positive degree. Averaging over the \(2K\) facets gives [2, p. 3]
+\[
+ 2K\,\E L=x+\sum_v\ell_v,\quad
+ \ell_v=\begin{cases}
+ (K-d_v)\pos{s_v}+\sum_{u\sim v}\pos{s_v+r_{vu}}&a_v=0,\\
+ \pos{s_v}&a_v=1,\\
+ 0&a_v\ge2 .
+ \end{cases}
+\]
+This proves the first bound. For the parity term use the bottom-up flags of [2, p. 3]. The integer lower bound there for \(4K\,\E L-K-1\) has parity \(K+1\) and is at least \(1+\sum_v(a_v-2)_+=1+x-c-z\), since each child count is nonnegative. Round up to the stated parity.
+
+\lead{Pruning}
+Remove an unoccupied positive leaf of weight \(u\), transferring its weight to its neighbour. Keep \(K\) fixed in the expression for \(\ell\). The leaf contributed \(1+(K-1)[u]_+\). The neighbour's increase is at most \((K-1)[u]_+\). If unoccupied, its branch term toward the removed leaf becomes one singleton term of the same value. The other terms change by at most \([u]_+\) each. An occupied neighbour has at most one term. All other contributions are unchanged. Each removal thus supplies at least one unit, while \(c,z\) stay fixed.
+\newpage
+\section{Branch charges and balancing}
+
+\lead{Proof of Lemma 3, continued}
+If one site remains, pruning already gives \(\sum\ell_v\ge m-1\). Otherwise let \(f(t)=\min(1,\max(0,t))\). Each edge contributes exactly one to the sum of branch charges \(\sum_v\sum_{u\sim v} f(r_{vu})\), since its two branch weights sum to one.
+
+At sites with exactly one link, \(\ell_v+\sum f(r_{vu})\ge1\). At an unoccupied site of degree \(d\ge2\) it is at least \(d/(d-1)\). Indeed if any branch reaches one, its own term and the charges of the other branches give at least one, in addition to its unit charge. Otherwise, with \(H=\sum f(r_{vu})\), the local sum is at least
+\[
+             H+\big[d-(d-1)H\big]_+\ \ge\ d/(d-1).
+\]
+Here each branch term is the positive part of one minus the other branch weights. The deficit from two is at most \((d-2)/2\). There are no unoccupied leaves left. The sum of \(d-2\) over branching sites is the number of leaves minus two, at most \(c-2\). On the remaining \(m'\) sites this gives
+\[
+ \sum\ell_v\ \ge\ 2(m'-c)+(c-z)-(c-2)/2-(m'-1)
+      =m'+2-3c/2-z .
+\]
+Add back the pruning credit \(m-m'\). Combining the singleton and nonsingleton bounds proves the middle term of Lemma 3. \hfill\qedsymbol
+
+\lead{Why balanced populations suffice}
+Given \(x\), first select the \(K-x\) positive edges. The contracted sites now hold \(b\) original links in \(m\) groups. A uniform \(x\)-subset is drawn from these links. The expected lower bound of Lemma 3 is smallest when original group sizes differ by at most one.
+
+To prove this, move one link from a larger group of size \(u\) to a smaller one of size \(v\), where \(u\ge v+2\). Couple by drawing the same links. A change requires drawing the moved link. Condition on all draws outside the two groups. For counts \(i>j\) in the two groups excluding the moved link, the weight
+\(\binom{u-1}{i}\binom vj\) is at least \(\binom{u-1}j\binom vi\), by the binomial ratio. Adding one to the larger count gives at least as large a bound as adding it to the smaller count. Indeed both \(3c+2z\) and \(c+z\) have decreasing increments. Pairing \((i,j)\) with \((j,i)\) proves the claim. Repeat until balanced.
+\newpage
+
+\section{A direct bridge in dimension fifty}
+The earlier uncovered interval in [2] lies inside \(41/16\le h\le45/16\). We give a proof on this whole segment using just one pattern, without searching through trees or budgets.
+
+Randomly choose four split axes inside the facet. Measure every internal edge of 15 blocks and no internal edges in the sixteenth. The split axes are measured everywhere in the facet. The mean count omitted is \(h_0=45/16\). To reach \(h\) measure a uniform fraction \(\lambda=(h_0-h)/2\) of the facet crossing edges. This lies between zero and \(1/8\). The number chosen is integral for every integer budget in the interval.
+
+Write \(D=2b-50\), \(S=200\,\E L-50\). The goal is \(S\ge1+h\). The test has just one edge on the facet axis, so \(S\) is affine in \(\lambda\). At full crossing observation the exterior positive branch is clean for an internal positive cut. Averaging over the two sides gives at least half the total signed mass for each such axis. Therefore \(S(1)\ge-D\) regardless of measurements inside the facet.
+
+\lead{At most 26 links}
+At \(\lambda=0\) each full block gives \(S\ge2\) in the corresponding constant-count experiment. The empty block uses \(K=5\). For the projected link count \(X\), Lemma 3 and the parity bound give
+\[
+       20\,\E[L\mid X]\ge8+2{\bf1}_{X\le2}+2{\bf1}_{X\le1}.
+\]
+The expectation of the two extra terms is lowest at \(b=26\) by coupling. There it equals
+\[
+ \frac{\sum_{x=0}^2(2+2{\bf1}_{x\le1})\binom{26}{x}\binom{24}{5-x}}
+      {\binom{50}{5}}=\frac{2816}{2303}>1 .
+\]
+Hence \(S(0)\ge(15\cdot2+40)/16=70/16\), while \(S(1)\ge-2\). At \(\lambda=1/8\), this gives \(S\ge229/64>57/16\). At zero it exceeds \(61/16\). Both endpoints pass.
+
+\lead{At least 27 links}
+Now \(D\ge4\). The full blocks give \(S\ge D\) from \(2x\) in Lemma 3. The other block gives at least 30 by parity. Thus \(S(0)\ge(15D+30)/16\). Together with \(S(1)\ge-D\), both endpoint bounds increase with \(D\) on the required range. Substitution of \(D=4\) suffices. \hfill\qedsymbol
+\newpage
+
+\section{Reproducing the interval certificates}
+For each \(K\), \(X\) has weights
+\[
+    \pr(X=x)=\binom bx\binom{n-b}{K-x}\big/\binom nK .
+\]
+Use Lemma 3 on the balanced groups of page 4. For each group of size \(a\), drawing \(i\) of its links has multiplicity \(\binom ai\). The recurrence in \code{score.py} tracks the total drawn, occupied groups and groups hit at least twice. For \(K>13\) use the simpler maximum of \(2x\) and \(K+2+(K\bmod2)\). Multiply the resulting bound on \(4K\,\E L\) by \(n/K\) and subtract \(n+1+k\) to obtain the score of a block.
+
+\lead{Verification}
+Each line segment in \code{data/schedules.json} either varies one direction in one block or varies the observed fraction of facet crossings. For the latter, use the page 5 exterior argument with \(4n\,\E L\ge2(n-b)\) at full crossing observation. In either case both the lower bound and the target are affine. All whole-block counts give integer costs. Within a segment the number of extra observations is the integer difference from a whole-block cost.
+
+Run \code{python3 studies/link-counts/code/verify.py} from the repository root. It checks all \(1\le b\le n-2\), verifies that consecutive intervals meet and recomputes the coverage table. There are 1,418 segments and 202,488 endpoint inequalities over dimensions 50 to 100. Through dimension 79 the intervals starting with Theorem 1 reach the prefix \(p\le473/1024\) of [2]. The prefix still uses the earlier finite projection certificates. Theorem 2 follows.
+
+\lead{First remaining gap}
+For \(n=80\) the combined results leave
+\[
+              473/1024 < p < 134564197/286560736.
+\]
+We have neither a matching strategy over this whole interval nor a counterexample to the conjecture. The failed batch family in [2] is a restriction on one approach.
+
+\begingroup\small\raggedright
+\textbf{Status.} Research draft. Priority and independent review are pending. Artem Prianishnikov initiated and directed the project, proposed randomised tests and requested the generalisation. OpenAI's ChatGPT derived the arguments, implemented and ran the calculations and prepared these materials.\par
+\textbf{[1]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.2/studies/cube-risk}{\emph{Cube Risk}}, Square Sinks, study 04 (2026), pp. 2--3.\par
+\textbf{[2]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/main/studies/half-cube}{\emph{When the two-input bound is exact on the Boolean cube}}, study 05 (2026), pp. 2--6, 8.
+\endgroup
+\end{document}

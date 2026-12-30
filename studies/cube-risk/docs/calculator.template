@@ -28,7 +28,7 @@ details{border-bottom:1px solid var(--line);padding:16px 4px}summary{cursor:poin
 @media(max-width:740px){main{padding:16px 13px}header{font-size:10px;letter-spacing:.5px}.work{grid-template-columns:1fr}section{padding:18px}.intro{font-size:15px}.fields{grid-template-columns:1fr 1.47fr}.samples{gap:5px}label,button{font-size:12px}input[type=number]{font-size:15px;padding:8px 4px}#plot{height:193px}.chart{margin:12px 0}.legend{gap:10px;font-size:12px}}
 </style></head>
 <body><main>
-<header><span>Square Sinks &nbsp; / &nbsp; Лаборатория</span><span>30.12.2026 &nbsp; · &nbsp; Для проверки</span></header>
+<header><span>Square Sinks &nbsp; / &nbsp; Лаборатория</span><span>31.12.2026 &nbsp; · &nbsp; Для проверки</span></header>
 <h1>Сколько рёбер нужно измерить?</h1>
 <p class="intro">Заранее выбираем рёбра гиперкуба. Затем узнаём их направления и стоки всех квадратов. Какова наименьшая вероятность ошибиться в ответе о разложимости в худшем случае?</p>
 <div class="work">
@@ -44,7 +44,7 @@ details{border-bottom:1px solid var(--line);padding:16px 4px}summary{cursor:poin
 <div class="samples">
 <button data-pair="6,188">Четыре пропуска</button><button data-pair="5,52">Первое отклонение при n = 5</button>
 <button data-pair="7,191">Граница двух схем</button><button data-pair="10,2560">Половина рёбер</button>
-<button data-pair="8,301">Границы при n = 8</button><button data-pair="30,12345678901">Большой куб</button>
+<button data-pair="8,301">Точный ответ при n = 8</button><button data-pair="30,12345678901">Большой куб</button>
 </div>
 </section>
 <section class="out" id="panel" aria-live="polite">
@@ -85,6 +85,7 @@ function risk(n,q){
   if(q>=(n-1)*N/4&&q<M/2)return exact(base,"facet");
   if(q<=Math.floor(n*M/(4*(n-1))))return exact(base,"small");
   if(n<=7&&q<M/2)return exact(base,"prefix");
+  if(q<M/2)return exact(base,"links");
   if(n<=6&&m>=k&&2n*choose(m-1,k-1)>=choose(M-1,k-1))return exact(base,"uniform");
   if(m<=k){
     const L=Math.floor(k/m),h=Math.max(n-k,Math.floor((k-L-1)/L));
@@ -124,6 +125,7 @@ function info(n,q,why){
  half:"Выбираем случайную ось и одну из двух половин куба. Измеряем все рёбра в выбранной половине и половину рёбер между двумя половинами. Оптимальная ошибка всегда равна четверти.",
  facet:"Измеряем все рёбра случайной грани размерности "+(n-1)+". Из оставшегося бюджета случайно выбираем связи с другой половиной. Точность этой схемы доказана в теореме 3a.",
  small:"Выбор рёбер около случайной грани позволяет достичь нижней границы. Для этой размерности теорема 3 покрывает все бюджеты до "+fmt(Math.floor(n*M/(4*(n-1))))+" включительно.",
+ links:"В этой размерности доказана точность формулы для всей первой половины бюджетов. См. работу 05, теорему A.",
  prefix:"Для этого бюджета проверена схема, в которой берут первые рёбра в заданном порядке и применяют случайную симметрию куба.",
  uniform:"Достаточно выбрать равновероятно любой набор из заданного числа рёбер.",
  fourStar:"В размерностях от девяти пропускаем четыре ребра у одной случайной вершины. Метод достигает большей из двух нижних границ. См. доказательство на странице 10.",
