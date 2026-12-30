@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this version of the research software and identify the study and theorem or table used. The README documents contributions and AI assistance."
+type: software
+title: "Square Sinks — Reconstruction and minimax edge queries on cube orientations"
+authors:
+  - family-names: Prianishnikov
+    given-names: Artem
+version: "0.2"
+date-released: 2026-12-30
+repository-code: "https://github.com/FrankFMY/square-sinks"
+url: "https://github.com/FrankFMY/square-sinks/releases/tag/v0.2"
+abstract: >-
+  Research software and proof notes for reconstructing unique-sink orientations
+  of Boolean cubes from labelled square sinks and evaluating the minimax error
+  of edge queries chosen before or after seeing that profile.
+keywords:
+  - unique-sink orientations
+  - hypercubes
+  - minimax risk
+  - query complexity
+  - discrete mathematics

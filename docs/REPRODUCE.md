@@ -1,0 +1,48 @@
+# Reproduction guide
+
+Use the repository root and a clean copy of v0.2. The reference environment used Linux, Python 3.12, GCC 14 with C++17, GNU Make and Node.js 24. The numerical checks use the Python standard library. Run with assertions enabled. Keep at least 1 GB of available memory for the larger enumerations. Using more workers can increase memory use.
+
+## First checks
+
+```sh
+make verify
+make quick
+python3 studies/cube-risk/code/optimal.py 5 48
+python3 studies/cube-risk/code/optimal.py 6 188
+python3 studies/cube-risk/code/optimal.py 8 301
+```
+
+The expected answers are 1/5, 11/864 and the closed interval [723/2048, 23859/64640]. The default program gives a certified interval when no applicable shortcut or stored certificate yields an exact value. The optional full enumeration can be extremely large.
+
+## Full run
+
+```sh
+make full JOBS=2
+```
+
+The targets run sequentially under ordinary Make. JOBS controls the number of workers in the dimension-five branch searches. Set it to 1 if resources are limited. The slower checks can run for several minutes. Each study has its own instructions for rebuilding the reading copies.
+
+| Target | What it checks | Inputs and limitations |
+| --- | --- | --- |
+| `make verify` | SHA-256 integrity of all distributed files except the root manifest itself | Run before regenerating files. |
+| `make quick` | Example, quick certificate passes, signed masses, four omissions and seeded tests | Omits the large C++ enumerations and full game generation. |
+| `make test` | [Original study](../experiments/README.md), census and stress checks | Compares generated counts with the stored rows. |
+| `make pairs` | [Study 02](../studies/before-the-profile/README.md), including 24,040,016 sets of five omitted edges | The large count is for edge sets. The four-dimensional census is separate. |
+| `make five` | [Study 03](../studies/five-bit-curve/README.md), rational strategies, 26 integer searches and criterion checks | Reads designs and dual data. One search addresses the number of pattern orbits. |
+| `make risk` | [Study 04](../studies/cube-risk/README.md), 35 games from scratch, determinants on small cases, face tests, interval and sparse checks, five-dimensional audit | The audit uses earlier design weights and lower multipliers. It reconstructs risks without earlier decision probabilities and repeats 25 lower searches. |
+| `make lab` | Exact outputs of the general HTML calculator against Python in 50,190 cases | Requires Node.js 18+ as `node`. Checks the arithmetic and status labels. |
+
+The five-dimensional audit and the earlier verifier share integer-search source code. Agreement between them does not amount to independent peer review. The 35 games from scratch do not read previously computed risks.
+
+## Reading solver output
+
+For the smaller solver the second argument is the number of **omitted** edges. For the front end it is the number of **measured** edges.
+
+```sh
+python3 studies/cube-risk/code/solve.py 6 4
+python3 studies/cube-risk/code/optimal.py 6 188
+```
+
+Both concern the same instance because the six-dimensional cube has 192 edges. The former gives the rational game certificate. Representative masks are randomised over cube symmetries. The [certificate guide](../studies/cube-risk/README.md#reading-the-certificates) defines the encoding.
+
+For reproducible reports, include the tag, operating system, compiler and Python versions, the exact command, and the smallest differing output. The [review questions](REVIEW.md) identify current proof and prior-art checks.

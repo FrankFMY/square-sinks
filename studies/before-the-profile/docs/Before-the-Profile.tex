@@ -1,0 +1,240 @@
+% Build twice with XeLaTeX, with the two figure PDFs beside this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Choosing edge queries before seeing the square sinks},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}30 DEC 2026\quad ·\quad FOLLOW-UP DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.075}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont
+Choosing edge queries before\\seeing the square sinks\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Companion to Square Sinks v0.1}\par}
+\vspace{3pt}
+\lead{Question}
+If a batch of measurements must be chosen in advance, is it optimal to sample uniformly among batches of the same size? We give two examples where correlations between the omitted edges strictly reduce the worst-case error. Every individual edge has the same chance of being measured under all the designs compared below.
+
+\section{Setup and results}
+In a \emph{unique-sink orientation} (USO) of the cube \(\{0,1\}^n\), each nonempty face has a unique vertex with no outgoing edge in the face. The \emph{profile} lists the sink of every labelled square. It is exact, realisable and exponentially large. A face is \emph{combed} if some free coordinate has all its edges pointing to the same side. For \(3\le r\le n\), property \(\D_r\) requires this for every face of dimension at least \(r\). In a USO, \(\D_3\) is decomposability [1,2].
+
+The input is fixed before the algorithm draws its random bits. Choose at most \(q\) edges without seeing the profile or any directions. Then use the full profile and the chosen directions to decide \(\D_r\). Only edge queries count. Write \(R\) for the least possible maximum error over inputs. Padding with ignored queries allows batches of exactly \(q\). Set
+\[
+ N=2^n,\qquad M=nN/2,\qquad m=M-q,\qquad \delta=m/M,\qquad k=n-r+1 .
+\]
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Decomposability} & \textbf{Uniform batch} & \textbf{Omit one star} & \textbf{Optimum}\\
+\midrule
+\(n=4,\ q=28\) & \(59/744\) & \(1/16\) & \(1/16\)\\
+\(n=5,\ q=75\) & \(2927/65728\) & \(3/80\) & \(107/3040\)\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+{\small\sffamily\color{slate}\textbf{\color{sea}Table 1.} Each entry allows the best decision rule for its design. A star contains all edges at a uniformly chosen vertex. The second row needs a different design.}
+
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.94\linewidth]{masks.pdf}
+\vspace{-8pt}\end{center}
+\captionline{1}{The five omitted edges in one optimal design for the second row. Randomly translate the pattern and permute the coordinates. Within each pattern the five edges use different axes.}
+
+\lead{Scope}
+For \(k=2\) we reduce the general minimax problem to counting pairs of incident edges and give explicit values for every budget through dimension eight. The five-dimensional result for \(k=3\) concerns the stated budget only. The arguments use the tree description from [1], recalled on page 2.
+\newpage
+
+\section{From square data to decision rules}
+\lead{Tree reduction [1]}
+Mark the two incident edges at each square sink. In any compatible orientation these are exactly the edges entering heads of indegree at least two. The incoming coordinate sets are bijective. Indeed, \(2^{n-|I|}\) vertices receive every coordinate in \(I\), by counting sinks of faces with free set \(I\). Inclusion-exclusion gives one vertex for each exact set. The unmarked edges therefore enter the indegree-one vertices, one edge per axis. They form a forest since a cycle would repeat an axis.
+
+Each component has one vertex with no incoming unmarked edge, a square sink or the unique source. Orient away from it. Only the component \(T\) containing the source has no square sink. Any root in \(T\) works because rerooting keeps its vertices at indegree at most one, so all sinks of faces of dimension at least two persist. Querying an edge of \(T\) reveals the root's side of its cut. Other directions are fixed.
+
+\lead{Decision boundary}
+Call a root positive if it passes \(\D_r\). If a completion is combed in axis \(i\), at most one vertex of \(T\) is on its target side. Each such vertex must receive an \(i\)-edge in \(T\), which has at most one. A variable \(i\)-edge thus ends at a leaf on that side. Only that leaf as root can break uniformity. On any face with both outcomes, applying this argument locally separates them by one varying edge, hence a global cut. Intersecting the passing sides gives a connected positive subtree, possibly empty.
+
+A boundary edge joins opposite labels. Each negative root disagrees with all positive roots on exactly one boundary edge when both labels occur. A batch that works on this profile must contain every boundary edge, since adjacent roots differ on just their connecting edge. There are at most \(k\) such edges. To see the bound, take a combed completion if one exists. Read its one variable edge in the combed direction if present. A contrary answer fixes the leaf. Otherwise the target facet is fixed, all crossing faces pass and only the opposite facet needs recursion. The recursive batch can be fixed in advance. Stop below dimension \(r\).
+
+\lead{Hard inputs}
+For the matching \(k\)-arm example of [1], let \(C=\{r,\ldots,n\}\) and \(z=\bigvee_{i\in C}x_i\). All controls in \(C\) point to 1. The target bits along axes \(1,\ldots,r-1\) are
+\[
+ (1,1-x_1,\ldots,1-x_{r-2})\quad(z=0),\qquad (1-x_2,1,\ldots,1)\quad(z=1).
+\]
+With controls fixed the rules are triangular, so the orientation is decomposable. The source is zero. Each control neighbour receives only its edge from zero. Rerooting there flips just that edge. The face freeing that control and all base bits with the other controls zero now fails. Thus a positive input has \(k\) negative alternatives, each differing at a distinct spoke. Translations and permutations move the spokes to any specified star of that size.
+
+\lead{One observation cell}
+On a fixed batch, delete the measured edges from \(T\). The root's component consists exactly of the roots compatible with those measurements. In particular, if some negative branch is still possible alongside a positive root then its boundary edge was omitted. The decision rules below either use these components directly or ignore measurements outside a smaller subtree.
+\newpage
+
+\section{Two boundary edges}
+Let \(k=2\), so \(r=n-1\) and \(n\ge4\). For \(F\) a set of omitted edges put
+\[
+ W(F)=\sum_v \binom{\deg_F(v)}2,\qquad
+ t_*=\frac{\max_{|F|=m} W(F)}{M(n-1)} .
+\]
+The denominator counts all unordered incident edge pairs. Maximising \(W\) is an induced-edge problem on the line graph of the cube. Adjacent-pair extremal questions on other hosts have a long history [3].
+
+\claim{Theorem 1}{Exact reduction.}
+\[
+ \boxed{\displaystyle R=\max\left\{\frac{\delta}{2},\frac{2\delta-t_*}{3}\right\}.}
+\]
+\pf
+Average any algorithm over cube translations and axis permutations. This cannot increase its worst risk. Every edge is omitted with probability \(\delta\), and every incident pair with the same probability \(t\le t_*\). A positive centre and one negative alternative have combined error at least \(\delta\). With two alternatives the sum of all three errors is at least the probability of missing at least one spoke, \(2\delta-t\). On that event two opposite answers have identical observations. These give the lower bounds.
+
+For the converse, ignore pure profiles. With one boundary edge, read it if present and toss a fair coin otherwise. With two, answer negative whenever an observed boundary disagrees with the positives. The remaining rules apply when no such disagreement was observed. The case \(m=0\) is immediate.
+
+\lead{Choose a design}
+A uniform batch gives every pair joint omission probability \(t_0=m(m-1)/(M(M-1))\). If \(t_0\ge\delta/2\), use this batch and answer negative with probability \(\delta/(2t_0)\) when both are omitted, positive otherwise. Each side errs with probability \(\delta/2\). Otherwise mix a uniform batch and a random image of a maximiser to attain \(t=\min(t_*,\delta/2)\) for incident pairs.
+
+\lead{Shared positive endpoint}
+Answer negative if both boundary edges are omitted. If just one is omitted, answer negative with probability \((\delta-2t)/(3(\delta-t))\). Otherwise answer positive. Positive and negative risks both equal \((2\delta-t)/3\).
+
+\lead{Distinct positive endpoints}
+For each boundary \(e_i\), take the first internal edge \(g_i\) on the positive path from its endpoint towards the other. If \(e_i\) is missing and \(g_i\) is observed on the side containing that endpoint, answer negative with probability \(\delta/[2(\delta-t)]\). Otherwise default to positive. The two endpoint sides are disjoint, even if the two separator edges coincide. A positive root is eligible for at most one rule. A negative root is eligible for its own rule whenever its boundary is omitted and its first internal edge observed, an event of probability \(\delta-t\). The risk on either side is at most \(\delta/2\). \hfill\qedsymbol
+\newpage
+\section{Evaluating the pair count}
+\claim{Corollary 2}{Sparse omissions.}
+For all \(n\ge4\), the maximum \(W_m\) satisfies
+\[
+W_m=\begin{cases}
+\binom m2 & 0\le m\le n,\\
+\binom n2+\binom{m-n+1}2 & n\le m\le2n-1 .
+\end{cases}
+\]
+A partial star works in the first range. In the second, take a full star and \(m-n\) further edges at one of its leaves. There are no triangles in the cube.
+
+\pf
+In a simple triangle-free graph with \(m\) edges and maximum degree \(d\), delete a maximum-degree vertex. Each remaining edge meets at most one removed edge. Counting all remaining pairs as incident gives
+\(W\le f(d)=\binom d2+\binom{m-d+1}2\).
+For \(d\ge\lceil m/2\rceil\) this increases weakly with \(d\) and is at least \(\lfloor m^2/4\rfloor\) as a bound.
+
+For \(m\ge2d\) we claim \(W\le m^2/4\), by induction on \(m\). The cases \(d\le1\) are immediate. For \(m\ge3d\) the remaining graph contributes at most \((m-d)^2/4\) by induction. After adding \(\binom d2+m-d\), the slack is \((d-2)(2m-3d)/4\ge0\). For \(m=2d+s\) with \(0\le s<d\), the remaining \(d+s\) edges contribute at most \(\binom d2+\binom{s+1}2\). This follows by the first bound if their maximum degree exceeds half their edge count, and by induction and integrality otherwise. The slack is \(s(4d-6-s)/4\ge0\). This proves the claim and the upper bound with \(d\le n\). \hfill\qedsymbol
+
+\claim{Corollary 3}{All budgets through dimension eight.}
+For \(4\le n\le8\) and \(m\ge2n-2\), \(R=\delta/2\). With Corollary 2 this covers every budget.
+
+\pf
+It suffices to reach \(2W\ge m(n-1)\). For \(m>M/2\) a uniform batch does so in expectation. Otherwise group centres in squares on axes 1 and 2, using even parity on the remaining coordinates. No two squares in the family have adjacent centres across squares. Process one square at a time in cyclic vertex order, adding unseen incident edges. When starting the third vertex, take its edge to the fourth first. The \(2^{n-3}\) disjoint blocks of \(4n-4\) edges more than suffice.
+
+Write excess as \(2W-m(n-1)\). Each full block adds at least \(4(n-1)\). A partial block of length \(u\le 2n-1\) has deficit at most \(\lfloor n^2/4\rfloor\) by the star counts and no deficit for \(u\ge2n-2\). At \(u=2n-1+s\), \(1\le s\le n-1\), the first two centres are full, the third has degree \(s+1\) and the fourth has degree two. Excess is at least \(n+1-s(n-2-s)\). At \(u=3n-2+s\), \(0\le s\le n-2\), it is at least \(2n+s^2+(4-n)s\). Both are nonnegative for \(4\le n\le8\). \hfill\qedsymbol
+
+\lead{Uniqueness at \(m=n\)}
+For \(k=2\), the optimal omission law at \(m=n\) is uniquely the uniform full star. Equality at \(R=1/N\) forces every edge to have omission probability \(2/N\) by the two-input lower bound and averaging. For every incident pair the three-input bound then forces joint omission probability at least \(1/N\). Their sum is at most \(\binom n2\), so all inequalities are equalities. Every pair of omitted edges must meet. In a triangle-free graph these edges form a star, and each possible centre has probability \(1/N\).
+\newpage
+\section{Five omitted edges in five dimensions}
+\claim{Theorem 4}{A different optimum for three boundaries.}
+For \(n=5,\ r=3,\ q=75\), the minimax error is \(107/3040\).
+
+\lead{Two input families}
+Averaging over cube symmetries again suffices. Use units of \(1/32\) for risks and probabilities on this page. Thus a single edge is omitted with weight 2. First use the three-spoke example from page 2. Give the centre mass \(2/5\) and each alternative \(1/5\). For \(X\) omitted spokes the minimum conditional error is \(\min(X,2)/5\) in ordinary units. After averaging, the scaled lower bound is \(L_1=(6-S)/5\), where \(S\) is the scaled probability of omitting all three.
+
+For a second family, use coordinates \(A,B,C,D,E\) in that order. On \(E=0\) use the four-bit construction from page 2 with controls \(C,D\). On \(E=1\) set the target bits for \(A,B,C,D\) to \((1,0,1-A,1)\). Direct all \(E\)-edges towards 1. This is decomposable by splitting along \(E\). Use unit vectors \(e_A,\ldots,e_E\). Each of \(e_B,e_C,e_D,e_B+e_E\) has indegree one, so the following are possible roots in the same profile.
+\[
+ \underbrace{0,\ e_B}_{\text{positive}}\qquad
+ \underbrace{e_C,\ e_D,\ e_B+e_E}_{\text{negative}} .
+\]
+Rerooting at \(e_B\) keeps the controls combed in the lower facet and \(E\) combed globally. The roots \(e_C,e_D\) fail in the lower facet. The last root fails on the face freeing \(A,C,E\) at \(B=1,D=0\). There \(A\) varies with \(C\) below, \(C\) varies with \(A\) above and the \(E\)-edge at \(e_B\) has flipped.
+
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.90\linewidth]{witnesses.pdf}
+\vspace{-8pt}\end{center}
+\captionline{2}{Each edge is a one-bit change. Circles pass and rectangles fail. Letters give the nonzero coordinates of the root. All unmarked prior weights are one.}
+
+Give these five inputs equal mass. Write \(X_1,X_2,X_3\) for omission indicators of the three leaf edges in order, and \(Y\) for omission of the edge between the positives. If \(Y=0\), the unavoidable number of errors is \(\max(X_1,X_2)+X_3\). If \(Y=1\), it is \(\min(2,X_1+X_2+X_3)\). The second count minus the first is \(X_1X_2(1-X_3)\). Thus \(L_2=(6-T+S-H)/5\), where \(T\) is the scaled probability of omitting the first pair and \(H\) of omitting all four edges.
+
+\lead{Counting}
+In a fixed five-edge omission set let \(a=W\), \(b=\sum_v\binom{\deg(v)}3\). Let \(c\) count ordered copies of the following pattern. Choose a directed central edge \(uv\), two ordered additional spokes at \(u\) and one at \(v\), all four on different axes. Randomly translating and permuting the set gives \(T=a/10,\ S=b/10,\ H=c/120\). There are respectively \(32\cdot10,\ 32\cdot10,\ 32\cdot120\) placements. Consequently
+\[
+ \frac{7L_1+12L_2}{19}=\frac{114-(12a-5b+c)/10}{95} .
+\]
+For a mixture of sets, average the right-hand side.
+\newpage
+\section{A matching decision rule}
+\lead{Lower bound, continued}
+Always \(12a-5b+c\le70\). With maximum degree five the score is 70. At degree four we have \(a\le7,b=4,c\le6\). At degree at most two, \(a\le5\) and \(b=c=0\). At degree three, \(a\le6\) by Corollary 2's deletion argument. Two degree-three centres use all five edges and give \(b=2,\ c\le8\). With just one such centre, \(b=1,\ c\le4\). If also \(a=6\), the two other edges meet each other and two distinct spokes, making a square. Each extension repeats an axis of that square, so \(c=0\). These cases imply the bound. Dividing the preceding weighted risk by 32 gives \(R\ge107/3040\).
+
+\lead{Design}
+Omit a uniform full star with probability \(4/19\). Otherwise choose a uniform central edge and attach two omitted edges at each end, uniformly partitioning the four other axes between the ends. There are 32 stars of weight \(4/608\) each and \(80\binom42=480\) double stars of weight \(1/608\) each. A pair of incident edges has joint omission probability \(13/608\). The decision rules on page 3 for this fixed pair probability give error at most \(21/608\) for at most two boundaries.
+
+\lead{Three boundaries}
+Keep their three negative endpoints and the smallest positive subtree joining their positive endpoints. Ignore all other queries. Project each root onto the retained tree along the unique path. This preserves its label and every retained cut. At most two internal edges remain because \(T\) has at most five edges. Number the positive path from 0, then the negative leaves in parent order. The table lists the four possible leaf-count sequences up to reflection. For example, 201 means two leaves at endpoint 0, none at vertex 1 and one at endpoint 2. Vertices 3 and 4 are the leaves at 0, and 5 is the leaf at 2.
+
+Removing the observed edges leaves components of indistinguishable roots. Return the common label on pure components. On mixed components return negative with probability \(p\) from the table, defaulting to zero. A string lists the vertices of a component. Column \(w\) gives 608 times its occurrence probability, per listed string.
+\begin{center}\small\sffamily
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrr@{\hspace{12pt}}llrr@{}}
+\toprule
+Path & Component & \(w\) & \(p\) & Path & Component & \(w\) & \(p\)\\
+\midrule
+3 & 012, 013, 023 &6&4/5 &201&013&5&4/5\\
+ &0123&7&1 &&04&19&4/19\\
+21&02, 03&19&1/5 &&034, 0134&6&1\\
+ &023&6&1 &&01234&1&1\\
+ &0123&6&4/5 &&25&25&17/25\\
+ &14&25&68/125 &111&03, 25&25&18/25\\
+ &0124, 0134, 01234&1&1 &&14&19&17/19\\
+ &&&&&0134, 1245&1&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For each positive vertex sum \(wp\) over its rows. For each negative leaf subtract the same sum from 38, its boundary's omission weight. In both operations count each containing string separately. The maxima in path order \(3,21,201,111\) are \(107/5,107/5,21,19\). For example, the centre in type 3 contributes \(3\cdot6\cdot(4/5)+7=107/5\). Dividing by 608 proves the upper bound. Page 7 explains how to check the weights. \hfill\qedsymbol
+\newpage
+\section{Benchmarks and checks}
+\lead{Uniform batches for every threshold}
+Let \(X\) count the missing spokes of a fixed \(k\)-star when \(m\) edges are omitted uniformly. The optimal worst-case error with that batch distribution is
+\[
+ R_{\rm unif}=\max_{1\le j\le k}\frac{\mathbb E[\min(j,X)]}{j+k},
+ \qquad
+ \Pr(X=x)=\frac{\binom{k}{x}\binom{M-k}{m-x}}{\binom{M}{m}} .
+\]
+Use the star from page 2 with prior weights \(j\) for the centre and 1 for each leaf. This gives each lower bound. Conversely pad fewer than \(k\) boundaries to size \(k\) with arbitrary other edges and ignore the dummy answers. Answer negative on a detected disagreement. Otherwise answer negative with probability \(g(X)\). The positive error is \(\mathbb E g\), and the negative error is \(\mathbb E[X(1-g)]/k\) by exchangeability. Set \(g=1\) above a threshold \(j\) and 0 below. Increase the probability at the threshold until the errors agree, filling levels from \(k\) downwards. This is possible since the errors cross before including level zero, unless \(X=0\) surely, when the risk is zero. At equality the common risk times \(j+k\) is \(\mathbb E\min(j,X)\).
+
+\lead{Checking page 6}
+For each of the 512 omission patterns give a component its pattern's weight exactly when all its internal edges are omitted and all incident edges leaving it are observed. Tree axes are distinct, so each path type needs only one embedding. Put vertex 0 at the origin and use successive fresh coordinates for the path edges, then for the leaf edges. The script \texttt{certificate.py} checks the resulting components and all conditional risks with rational arithmetic. It also checks the uniform-star baseline. Its lower bound \(3/80\) follows from \(L_2\) with \(T=S=1,\ H=0\).
+
+\lead{Finite checks}
+In dimension four, all \(5\,541\,744\) labelled USOs and all 16 omitted stars give maximum error \(1/16\) at \(q=28\). There are \(61\,056\) profiles with two boundaries. Their positive endpoints coincide in \(21\,120\) profiles and differ in \(39\,936\). In dimension five the score bound was also checked for every \(\binom{80}{5}=24\,040\,016\) omission set. This checks masks, not every five-dimensional USO. A question for further work is how to optimise for three or more boundaries at arbitrary budgets.
+
+\lead{Contributions and status}
+Artem Prianishnikov initiated and directed the project and proposed randomised testing. He used OpenAI’s ChatGPT to develop the formulation and proofs, write and run the code, and prepare the note and diagram. Independent human review and priority checks remain open.
+
+{\sffamily\bfseries\large\color{sea}References}\par
+\begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
+\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[1]}\href{https://github.com/FrankFMY/square-sinks/blob/v0.1/paper/Square-Sinks.pdf}{Square Sinks. Reconstructing unique-sink orientations from the sinks of square faces.} Review draft v0.1 (2026), Theorems 1 and 4 and Lemmas 2–3.\par
+\refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
+\refline{3}{R. Ahlswede and G. O. H. Katona. Graphs with maximal number of adjacent pairs of edges. \emph{Acta Math. Acad. Sci. Hungar.} 32, 97–120 (1978).}{10.1007/BF01902206}
+\endgroup
+\end{document}

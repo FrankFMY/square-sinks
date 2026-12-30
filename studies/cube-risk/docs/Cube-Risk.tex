@@ -1,0 +1,391 @@
+% Build twice with XeLaTeX, with patterns.pdf beside this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={A finite formula for the minimax error on cube orientations},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}30 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.075}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+A finite formula for the minimax error\\on cube orientations\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Square Sinks research series}\par}
+
+\lead{Abstract}
+We express the risk of a precommitted batch by a finite collection of tree counts and determinants. Every tree required by the formula is realised by a family of cube orientations. The error is exactly linear on two intervals in every dimension and through half the edges in dimensions three to seven. We also obtain a closed form for sparse omissions. For all budgets the gap from a linear approximation tends uniformly to zero.
+
+\section{The question and the answers}
+In a \emph{unique-sink orientation} (USO) of the Boolean cube \(Q_n\), every nonempty face has a unique vertex with no outgoing edge in the face. The orientation is \emph{decomposable} if every positive-dimensional face has some free axis along which all edges point to the same side [1,2]. Such a face is called combed.
+
+An unknown USO is fixed before the random choices. Select \(q\) edges without seeing any data. Then receive their directions and the sinks of all labelled squares, called the profile. Decide decomposability with the smallest possible worst-case error \(R_n(q)\). The profile is free, exact and promised to be realisable. Both stages allow randomisation. For dimensions zero to two all promised inputs pass, so the error is zero. Otherwise write
+\[
+ n\ge3,\qquad N=2^n,\qquad M=nN/2,\qquad m=M-q,\qquad \delta=m/M .
+\]
+
+\lead{Exact formula}
+Theorems 1 and 2 on pages 2–5 reduce every budget to a rational finite game. Its columns count connected trees in graphs of omitted edges. The determinant expression on page 5 is exact, with a high worst-case computational cost.
+
+\lead{Two shortcuts}
+For \(q\le\lfloor nM/(4(n-1))\rfloor\) or \((n-1)N/4\le q\le M/2\), we have \(R_n(q)=\delta/2\). For \(m\ge3\) and \(n\ge m^2+2\), we have \(R_n(q)=\delta(n-2)/(n-2+m)\). Pages 6–10 give proofs, general bounds and exact values up to four omissions.
+
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.94\linewidth]{patterns.pdf}
+\vspace{-8pt}\end{center}
+\captionline{1}{For \(n=6,\ q=188\), omit a random image of one of these patterns. The optimum is \(11/864\). Each of these two patterns has a higher worst-case error on its own. See page 11.}
+\newpage
+\section{The possible decision trees}
+To include a useful variant, let \(\D_r\) require every face of dimension at least \(r\) to be combed, where \(3\le r\le n\). Put \(k=n-r+1\). Decomposability is \(\D_3\) because edges and USO squares always pass. Denote the risk by \(R_{n,r}(q)\).
+
+\lead{Reconstruction [3]}
+Mark the two incident edges at each square sink. In any compatible orientation these are precisely the edges entering vertices of indegree at least two. The incoming coordinate sets are bijective. For each set \(I\) of coordinates, \(2^{n-|I|}\) vertices receive every coordinate in \(I\), by counting sinks of faces with free set \(I\). Inclusion-exclusion gives one vertex with each exact incoming set.
+
+The remaining edges enter indegree-one vertices, one edge per coordinate. A cycle would repeat an axis, so they form a forest. In each component exactly one vertex receives no forest edge. It is a square sink or the global source. All forest edges point away from this vertex. The only component with no square sink is the tree containing the source. Call it \(T_0\). Any root of \(T_0\) works, since rerooting keeps its vertices at indegree at most one. All sinks of faces of dimension at least two persist, and none are created. A query in \(T_0\) reveals the root's side of its edge cut.
+
+\lead{The positive set}
+A root is positive if it passes \(\D_r\). In a completion combed along axis \(i\), at most one vertex of \(T_0\) is on the target side. Each such vertex must receive an \(i\)-edge in \(T_0\), which has at most one. If the \(i\)-edge can vary, its vertex on the target side is a leaf and only that root can break uniformity. Thus when combedness takes both values, a single tree edge separates them. Apply this to each required face with its own square data. A locally distinguishing edge that varies globally belongs to \(T_0\). Intersecting the passing sides gives a connected set of positive roots, possibly empty.
+
+A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. At most \(k\) are necessary. Choose a combed completion if one exists, otherwise reject. Read its one variable edge in the combed direction if present. A contrary answer fixes the leaf. On agreement all crossing faces pass and the target facet is fixed. Recurse only into the opposite facet, stopping below \(r\). Only the agreeing branch needs recursion.
+
+\claim{Theorem 1}{Complete family of tests.}
+Use trees with at most \(n\) edges, each on a distinct axis. The positive vertices form a nonempty tree \(P\). Attach \(1\le b\le k\) negative leaves. Every leaf of \(P\) must have an attachment when \(P\) has at least two vertices. These tests are sufficient, and each occurs as a family of inputs with identical profiles.
+
+\pf
+For a mixed profile retain the minimal positive subtree spanning the positive endpoints of the boundary, plus the boundary edges and negative endpoints. Projection to the nearest retained vertex preserves the label and every retained cut. Constant profiles are trivial. The converse follows on page 3.
+\newpage
+
+\section{Realising every required tree}
+Take an abstract test from Theorem 1. Its positive tree has \(t\) edges. Set \(d=n-b\), so \(t\le d\) and \(d\ge r-1\ge2\). We first realise the positive roots in \(Q_d\) and then add the negative alternatives one axis at a time. The construction only requires a subfamily of the completions of a profile.
+
+\lead{Positive roots}
+Pad \(P\) to \(d\) edges by adding leaves at a chosen root. Label the edges with distinct coordinates. Embed each vertex by the indicator of its path from the root. The target bit of an \(i\)-edge is 1 exactly when every coordinate labelling a strict descendant of edge \(i\) is zero.
+
+In each face a deepest free label is combed. A recursive split along a combed axis proves the USO property. At a nonroot embedded vertex just the final path edge is incoming. Its earlier path bits point to 0 and bits outside the path point to 1. The root is a source. These \(d\) edges exhaust the unmarked edges, so rerooting changes precisely the edges of the path to the new root.
+
+\lead{Every such rerooting is decomposable}
+Let \(L\) be that path. If a face has a free label outside \(L\), take a deepest such label. All its descendants are fixed and it is never flipped. Otherwise all free labels lie on \(L\). Take the shallowest free edge \(i\). A fixed nonzero descendant makes its target constantly 0. If there is no such descendant, the only assignment of the other free bits where its initial target is 1 sets them all to 0. The path reversal changes that edge to target 0 if all fixed ancestors equal 1 and every fixed off-path bit is 0. If those conditions fail then no reversed edge in a free direction lies in the face, so the original deepest-label argument applies.
+
+\lead{Adding a negative leaf}
+Choose an attachment site \(v\) whose rooted completion has some nonuniform axis \(i\). When \(P\) has at least two vertices, two distinct sites have attachments and at most one rooted completion is uniform in every axis. Indeed two different uniform orientations would differ on at least \(2^{d-1}\) edges of an axis. For a singleton \(P\), instead start with the triangular orientation below, with source 0.
+
+Use the current family as lower facet and direct every new edge upward. In the upper facet use local coordinates \(y=x\oplus v\), with target 1 along \(i\) and target \(1-y_i\) along every other axis. This fixed decomposable orientation has source \(v\) in the original coordinates and only \(i\) is uniform.
+
+All previous labels persist. The new edge above \(v\) is the sole incoming edge of its upper endpoint. In the completion rooted at \(v\), reverse just this edge. The two endpoints still have indegree at most one, so the new input is a USO with the same profile. No axis of the enlarged cube is now uniform, and its dimension is at least \(r\). This gives the required negative leaf. The nonuniform upper facet ensures that every remaining site has a nonuniform axis for the next step. This completes the construction. \hfill\qedsymbol
+\newpage
+
+\section{A game of connected tree counts}
+For a tree \(U\) with \(e\) edges and an omission mask \(F\), let
+\[
+ z_U(F)=
+ \frac{\#\{\text{distinct-axis embeddings of }U\text{ in } F\}}
+ {2^n(n)_e},\qquad (n)_e=n(n-1)\cdots(n-e+1).
+\]
+Fix a root of the abstract labelled tree and choose its image and an injection of axes. This explains the denominator without an automorphism factor. Set \(z_\varnothing=1\) for the empty edge set. All embeddings of a fixed tree belong to a single orbit under XOR translations and axis permutations. In particular \(z_{\rm edge}=\delta\).
+
+\lead{Observation cells}
+In a test \(T\), delete all measured edges. The remaining components are exactly the cells of indistinguishable roots. For a connected mixed vertex set \(G\), write \(I_G\) for its internal edges and \(B_G\) for edges leaving it in \(T\). Under uniform placement of \(F\), the probability that \(G\) is a component is
+\[
+ w_G(F)=\sum_{S\subseteq B_G}(-1)^{|S|}z_{I_G\cup S}(F).
+\]
+This is inclusion-exclusion. Every index on the right is a connected tree, and more than \(m\) edges give zero. In particular the geometry outside connected subtrees need not be tabulated.
+
+Give vertices prior masses \(x_v\ge0\), summing to one. Let \(x^+(G),x^-(G)\) be the total masses of the two labels in \(G\). The best error averaged over this prior is the linear form in the moments
+\[
+ A_{T,x}(F)=\sum_{G\ {\rm mixed,\ connected}} w_G(F)
+                         \min\{x^+(G),x^-(G)\}.
+\]
+It follows by choosing the more likely label separately in each observed cell. The mask itself is known to the decision rule.
+
+\lead{Finitely many priors}
+The expression is concave in \(x\) and invariant under label-preserving symmetries of \(T\). Averaging a prior over these symmetries cannot decrease its value. Take one variable \(y_j\) per vertex orbit, the mass of each individual vertex there. If \(c_j\) is its size then \(\sum c_jy_j=1\). Subdivide that simplex by all hyperplanes \(x^+(G)=x^-(G)\). On each piece every column is affine, so one of the subdivision vertices maximises any mixture of columns.
+
+With \(g\) variables, intersect any \(g-1\) independent hyperplanes from this list and the coordinate planes \(y_j=0\). Keep a nonnegative ray, normalised by \(\sum c_jy_j=1\). The list is explicit using signed minors. Identically zero rows can be dropped for \(m>0\). Let \(A\) have these rows for all tests and one column per distinct moment vector of an \(m\)-edge mask.
+\newpage
+
+\section{An exact formula at every budget}
+\claim{Theorem 2}{Moment game and determinant form.}
+For \(m=0\) the risk is zero. Otherwise, with \(A\) defined on page 4 and \(\Delta\) denoting the probability simplex on its columns,
+\[
+ \boxed{\displaystyle R_{n,r}(q)=\min_{p\in\Delta}\max_i (Ap)_i .}
+\]
+To remove continuous optimisation, let \(D\) count the distinct tree moments used, including the edge. For each pair \(I,J\) of row and column index sets of equal size \(s\le D\), form
+\[
+ B=\begin{pmatrix} A_{I,J}&-\mathbf 1\\ \mathbf 1^\top&0\end{pmatrix},
+ \qquad B_j=B\text{ with column }j\text{ replaced by the last unit vector}.
+\]
+Discard singular \(B\). Put \(u_j=\det(B_j)/\det(B)\) for \(j\le s\), and \(v=\det(B_{s+1})/\det(B)\). Retain only \(u\ge0\) and \(A_{:,J}u\le v\mathbf1\). Then
+\[
+ \boxed{\displaystyle R_{n,r}(q)=\min_{\text{retained }I,J}
+                 \frac{\det B_{s+1}}{\det B}.}
+\]
+
+\pf
+Average any strategy over cube symmetries. Worst-case risk cannot increase. The resulting omission law first draws an orbit and then a uniform placement. For a fixed law the finite minimax theorem on each test interchanges randomised answer rules and arbitrary vertex priors. For a fixed prior, conditional decision errors add exactly as on page 4. Every test is necessary by the constructed inputs, which differ only on their tree edges. Conversely the profile identifies a sufficient test, so the best rule can be used separately on every profile. This proves the game formula.
+
+All columns factor through \(D\) moments with first coordinate fixed. Affine dependence eliminates weights until at most \(D\) columns remain. Choose an optimal solution of smallest support \(s\). On that support the linear inequalities \(A_{:,J}u\le v\mathbf1\), together with the simplex, have an optimal vertex. Its weights are positive by minimality, so \(s\) independent tight rows together with normalisation determine it. Cramer's rule gives the displayed expression. Each retained candidate is feasible. \hfill\qedsymbol
+
+\lead{Generating columns}
+Connected moments add across components of \(F\). A connected block can be generated by an unlabelled spanning tree, a partition of its edges into axis classes, and a choice of extra edges between adjacent embedded vertices. Reject repeated vertices. For \(m\le n\) every combination of blocks fits. A block with \(h_i\) used axes and \(m_i\) edges fits in a subcube of volume \(2^{h_i}\). The sum of these volumes is at most \(\sum_i2^{m_i}\le2^m\). Pack the aligned intervals of binary vertices in decreasing order of size. For larger \(m\), allowing all sums gives a lower bound, exact if the selected patterns have verified packings. Enumerating all labelled masks is the finite fallback.
+\newpage
+\section{Exact values from random faces}
+\claim{Theorem 3}{An initial interval and the midpoint.}
+For all \(3\le r\le n\),
+\[
+ R_{n,r}(q)=\frac{\delta}{2}
+ \quad\text{if}\quad 0\le q\le\left\lfloor\frac{nM}{4(n-1)}\right\rfloor
+ \quad\text{or}\quad q=M/2 .
+\]
+Two adjacent roots with opposite labels differ on one edge. Under symmetry it is omitted with probability \(\delta\), giving the lower bound. Equivalently place this pair on a least-observed edge.
+
+\lead{How to attain the bound}
+Use a symmetric batch. For every observation cell containing a positive root, mark it with some probability and answer negative just when marked. On cells containing only negative roots always answer negative. It suffices that each positive root is marked with probability \(\delta/2\), and whenever marked, all boundary edges at that root are missed. Indeed a given negative leaf is indistinguishable from its parent precisely when their edge is missed. Its error then has total probability \(\delta-\delta/2\).
+
+\lead{Very small batches}
+For \(q<N/4\), take a random codimension-three face \(O\) and select \(q\) edges uniformly from all edges touching it. There are \((n+3)N/16\) such edges. The retained tree uses each axis at most once. Projecting it on the three fixed coordinates gives at most four distinct bit strings. At least half the time it avoids \(O\), and then all tree edges are missed. Mark the whole tree on this event, thinning by a common factor to get the required probability.
+
+\lead{A cut through the tree}
+For the other constructions fix a uniform random face \(O\) of codimension \(c\). Observe some edges inside \(O\) and some crossing its boundary, each class uniformly at its chosen count. Observe no edges with both endpoints outside. Write \(\lambda\) for the observation probability of a crossing edge.
+
+The tree's intersection with \(O\), when nonempty, is connected. A path between vertices in \(O\) cannot change any fixed coordinate, since its axes are distinct. Each outside component therefore has just one crossing edge. For a component containing positive roots, mark it only if its crossing edge is observed when internal to \(P\), or omitted when it is a boundary edge. In the latter case the part inside \(O\) is just one negative leaf and it joins the marked cell. In both cases the mark is constant on the observed cell and covers no positive root inside \(O\).
+
+\lead{Half the edges}
+Take \(c=1\), observe all internal edges of \(O\) and half its crossing edges. If the tree avoids \(O\), mark it with probability \(1/2\). Otherwise use each permitted mark. Every positive root is outside with probability \(1/2\) and then marked with probability \(1/2\), giving the exact error \(1/4\).
+
+\lead{Up to a quarter and beyond}
+Take \(c=2\), \(N/4\le q\le nM/[4(n-1)]\). Of the \(N/2\) crossing edges take \(\max(N/4,q-(n-2)N/8)\), and fill from inside. Then \(\lambda\ge1/2\). The tree avoids \(O\) with probability \(a\ge1/4\). Mark on avoidance, and otherwise thin the permitted events to conditional rate \(1-\lambda\). Each positive root receives \(a+(3/4-a)(1-\lambda)\ge1/4+(1-\lambda)/2\ge\delta/2\). Thin uniformly to equality. \hfill\qedsymbol
+\newpage
+
+\section{An interval ending at one half}
+\claim{Theorem 3a}{Measuring a facet and part of its cut.}
+For every \(3\le r\le n\),
+\[
+ \boxed{\quad (n-1)N/4\le q\le M/2 \quad\Longrightarrow\quad R_{n,r}(q)=\delta/2 .\quad}
+\]
+Observe every edge inside a uniformly chosen facet and a uniform subset of the crossing edges, at rate \(\lambda\in[0,1/2]\). A test uses at most one crossing edge. For each fixed prior the Bayes error is therefore affine in \(\lambda\), as is the bound. Page 6 covers \(1/2\), so it suffices to prove the result at zero.
+
+\lead{Signed masses}
+Put \(s_v=x_v\) or \(-x_v\) according to label, \(S=\sum s_v\), \(W=\sum|s_v|\). Write \(J\) for the sum of absolute cell masses. The error is \((W-J)/2\) for \(W=1\). With \(e\) tree edges, degree \(d_v\), and branch sum \(r_{vu}\) on the \(u\)-side of \(vu\), we have
+\[
+ 2n\,\mathbb E J=(n-e)|S|+nW-\sum_v d_v |s_v|+
+                  \sum_v\sum_{u\sim v}|s_v+r_{vu}|.
+\]
+An unused axis gives singleton cells or one whole cell. For a used axis the exterior branch collapses onto the adjacent interior vertex. All other interior vertices are singletons.
+
+\lead{A local inequality}
+We show that the double sum is at least \(\sum_v(d_v-1)|s_v|\). For \(S=0\) use the triangle inequality at each vertex, since \(\sum_u(s_v+r_{vu})=S+(d_v-1)s_v\). Otherwise rescale to \(S=1\). Root the tree at a leaf. Write \(t_v\) for the subtree sum and \(g(t)=\min(1,\max(0,2t))\). We claim
+\[
+ \sum_{u\sim v}|s_v+r_{vu}|\ \ge\ (d_v-1)|s_v|+g(t_v)-\sum_{i\text{ child of }v}g(t_i).
+\]
+For \(s_v\ge0\) this follows by summing before taking absolute values. At the root the left side is 1. Otherwise take a nonroot with \(s_v<0\). Put \(L=\sum_u(s_v+r_{vu})_+\). It suffices that \(2L+\sum_i g(t_i)\ge1+g(t_v)\).
+
+If two child sums reach \(1/2\), this holds immediately. If none do, the parent term in \(L\) is \((1-\sum_i t_i)_+\), so the left side is at least 2. If just one child \(j\) reaches \(1/2\), it supplies 1 and its term in \(L\) is \((t_v-\sum_{i\ne j}t_i)_+\). Together with the other child terms in the sum of \(g\) this suffices. Summing cancels all but the root potential. Hence \(\mathbb E J\ge(n-1)W/(2n)\), as required. \hfill\qedsymbol
+
+\lead{Closing the gap through dimension seven}
+For \(n=4,\ldots,7\), \texttt{bands.py} checks every intervening budget against all game rows. Query the first \(q\) edges sorted by lower endpoint then axis, followed by a uniform symmetry. For \(n=7,\ q=185,\ldots,191\), first prioritise the edges internal to the lower facet of the highest bit. All 90 cases meet the pair bound. Together with \(n=3\) this proves \(R_n(q)=\delta/2\) for \(3\le n\le7,\ q\le M/2\).
+\newpage
+\section{Exact values for sparse omissions}
+\claim{Theorem 4}{A matching star strategy.}
+For \(m=1\), \(R_{n,r}(q)=\delta k/(k+1)\). For \(2\le m\le k\), define
+\[
+ L=\lfloor k/m\rfloor,\quad h=\max\{n-k,\lfloor(k-L-1)/L\rfloor\},
+ \qquad \rho=m/(k+m).
+\]
+Then
+\[
+ \frac{\binom{n-h-1}{m-1}}{2\binom{n-1}{m-1}}\ge\rho
+ \quad\Longrightarrow\quad
+ \boxed{ R_{n,r}(q)=\frac{k}{k+m}\,\delta . }
+\]
+For \(r=3\) this covers \(m=2,\ n\ge7\), \(m=3,\ n\ge10\), and every \(m\ge3,\ n\ge m^2+2\).
+
+\pf
+Use the test with \(k\) leaves and give the centre prior weight \(m\) and each leaf weight 1. At most \(m\) leaves are missed. The expected number missed is \(k\delta\), giving the claimed lower bound. At \(m=1\), on a mixed cell answer negative with probability \(1/(k+1)\), which suffices by counting incident leaves.
+
+For \(m\ge2\), omit a uniform \(m\)-star. Its centre is determined by the mask. Only mixed cells need attention. All nontrivial omitted edges in such a cell share the centre. We aim to answer negative on a total mass \(\delta\rho\) of the omission events of each negative leaf edge. This gives each leaf risk \(\delta(1-\rho)\).
+
+\lead{Classifying positive sites}
+At positive site \(v\) write \(s_v\) for its attached leaf count. Call it heavy if \(s_v>L\), light otherwise. Protect all heavy sites and all light sites with \(s_v+d_v>L\), where \(d_v\) counts heavy neighbours in \(P\). If the mask centre is a negative leaf of a light site and their edge is missed, answer negative with probability \(2\rho\). The centre accounts for half of that edge's omissions, so the target is met. The cell contains just that site and leaf.
+
+\lead{A heavy centre}
+At a heavy \(v\) forbid axes leading to protected positive neighbours. Each such neighbour accounts for at least \(L\) attached leaves in its branch. For a light protected neighbour \(u\) there are at least \(s_u+(d_u-1)(L+1)\ge L\), and the heavy case is immediate. The branches are disjoint. Since \(s_v\ge L+1\), there are at most \(\lfloor(k-L-1)/L\rfloor\) such axes. Enlarge the forbidden set to at least \(n-k\) axes without forbidding any attached leaf. Its size \(h_v\) need not exceed \(h\).
+
+If the centre is \(v\) and the mask avoids these axes, answer negative in the mixed cell with probability \(\rho/\alpha_v\), where \(\alpha_v=\binom{n-h_v-1}{m-1}/(2\binom{n-1}{m-1})\). This is at most one. For each permitted incident edge, the chance of this centre and avoidance conditional on omission is exactly \(\alpha_v\). Thus every attached leaf meets its target. Default to positive on remaining mixed cells.
+\lead{Positive errors}
+A heavy site cannot receive an error from another heavy centre. Its own total error is at most
+\[
+ \frac{1}{N}\frac{\binom{n-h_v}{m}}{\binom nm}\frac{\rho}{\alpha_v}
+ =\delta\rho\,\frac{n-h_v}{m}\le\delta\rho\,\frac{k}{m}.
+\]
+A light site pays at most \(\delta\rho\) per attached leaf and per incident heavy centre that can reach it. Protected sites receive no such transfers and the others have \(s_v+d_v\le L\). All risks are therefore at most \(\delta(1-\rho)\).
+
+\newpage
+\section{A uniform bound at every budget}
+\lead{Range of Theorem 4}
+For \(r=3\), \(n\ge m^2+2\), \(m\ge3\), we have \(h\le m-1\). Each factor of the binomial ratio is at least \(1-1/m\). For \(m\ge5\), half the product exceeds \(1/(2e)>1/(m+1)\ge\rho\). For \(m=3,4\) substitute \(n=11,18\) with \(h=m-1\), respectively. The ratio increases with \(n\) at fixed \(h\). Direct substitution also covers \(m=3,n=10\) and \(m=2,n\ge7\). \hfill\qedsymbol
+
+\claim{Theorem 5}{An explicit interval.}
+Let \(E(v)=\sum_{x=0}^{v-1}\operatorname{popcount}(x)\), and take the smallest \(v\) with \(E(v)\ge m>0\). For every \(n,r,q\) in the model,
+\[
+ \delta\frac{k}{k+\min(m,k)}
+ \le R_{n,r}(q)\le \delta\frac{nv}{nv+2m}.
+\]
+For \(2\le m\le k\) the lower bound can also be raised to at least
+\[
+ \frac{k\delta-\binom{k}{m}/(N\binom{n}{m})}{k+m-1}.
+\]
+Use the star prior with weight \(\min(m,k)\), then weight \(m-1\). The latter loses one unit only when all \(m\) missed edges lie in the test star. This requires an omitted star and its centre is unique, giving the stated probability bound.
+
+\lead{Two or three omissions}
+For \(r=3\), \(m\in\{2,3\}\) and \(m\le k\), the larger of the two lower bounds is exact. Theorem 4 covers \(m=2,n\ge7\) and \(m=3,n\ge10\). For the eight remaining pairs \((n,m)\), the exact finite games in \texttt{data/games.csv} attain the larger bound.
+
+\lead{Upper bound}
+The first \(v\) binary vertices induce \(E(v)\) edges, by counting neighbours with smaller index. Choose any \(m\) such edges and apply a uniform symmetry. A positive root can be in a mixed cell only if it meets an omitted edge, with probability at most \(p=v/N\). For a negative leaf the mixed probability is exactly \(\delta\). Answer negative on mixed cells with probability \(\delta/(p+\delta)\), proving the claim.
+
+\lead{Uniform approximation}
+Set \(B(w)=nw-2E(w)\), the edge boundary of the initial segment. Along bit \(i\) the boundary equals \(\min(t,2^{i+1}-t)\) for \(t=w\bmod 2^{i+1}\). Pairing successive bits from the top bounds each pair by \(2^i\) for its higher index \(i\). Hence \(B(w)\le\lfloor 2N/3\rfloor\). Since \(m\ge E(v-1)+1\), \(nv-2m\le B(v-1)+n-2\). Subtracting \(\delta/2\) from the upper bound gives
+\[
+ \boxed{\quad 0\le R_{n,r}(q)-\frac{M-q}{2M}\le
+ \frac{\lfloor 2N/3\rfloor+n-2}{4nN}.\quad}
+\]
+This is an absolute error bound including \(m=0\). For fixed \(q/M\) away from one the relative gap also vanishes. For \(r=3\) and \(0<m=o(n)\), the two bounds instead imply \(R_n(q)/\delta\to1\).
+\newpage
+\section{Four omissions in any dimension}
+\claim{Corollary 5a}{The transition to one star.}
+For decomposability with \(m=4\), the exact value is \(\delta V\), where \(V\) is given by
+\[
+\begin{array}{c|ccccc}
+ n &3&4&5&6&7\\ \hline
+ V &1/2&1/2&17/30&11/18&115/182
+\end{array}
+\qquad V(8)=99/152 .
+\]
+For \(n\ge9\), put \(k=n-2\). The two lower bounds from page 9 suffice.
+\[
+ V=\max\left\{ \frac{k}{k+4},\
+   \frac{k-(n/8)\binom{k}{4}/\binom n4}{k+3}\right\}.
+\]
+The rule omits four random spokes at a random vertex. For \(n\ge16\) use Theorem 4, including direct substitution at 16 and 17. Below nine use the one-boundary case and the finite games. We give a smaller certificate for \(9\le n\le15\).
+
+\lead{Active sites}
+A positive site \(i\) is active if it has \(s_i>0\) negative leaves. Put \(\rho=1-V\) and measure probability in units of \(\delta\). We want each leaf to have mass \(\rho\) of negative answers when missed. At active centre \(i\) require at least two of its leaf edges to be omitted. Classify the event by their count \(j\ge2\) and the set \(H\) of omitted edges to active neighbours, identified with their endpoints. With \(a_i\) active neighbours, its available mass is
+\[
+ c_{ijH}=\binom{s_i}{j}\binom{n-s_i-a_i}{4-j-|H|}\bigg/\left(2\binom{n-1}{3}\right).
+\]
+Choose mass \(0\le x_{ijH}\le c_{ijH}\) on which to mark the centre's mixed cell. Each leaf at \(i\) receives an equal share of \(j x_{ijH}\). Fill the remaining demand \(u_i=s_i\rho-\sum_{j,H}j x_{ijH}\) equally using stars centred at its leaves. It suffices that
+\[
+ 0\le u_i\le s_i/2,\qquad
+ u_i+\sum_{j,H}x_{ijH}+\sum_{v,j,H:\,i\in H}x_{vjH}\le V .
+\]
+These are the available leaf-centre masses and the positive-site error constraints.
+
+\lead{Why inactive sites decouple}
+At an inactive positive site, an error needs a neighbouring active centre and the connecting edge omitted. Each such pair has mass \(1/2\). Of the three other random axes, at least two must be leaf axes at that neighbour. Represent the sets of sizes \(s_i\) disjointly in a common pool of \(n-1\) axes, possible since their sum is at most \(k\). A triple can hit two axes of at most one set. Summing the probabilities thus gives error at most \(1/2\le V\).
+
+\lead{Finite certificate}
+For each connected active component of \(p\) vertices enumerate positive counts \(s_i\) with \(\sum_i s_i\le\min(k,n+1-p)\). The script \texttt{four.py} checks 4357 such weighted trees. In 4354 cases fill the capacities greedily by decreasing \(j\), then increasing \(|H|\), stopping at each site's demand. Three explicit rational allocations handle the rest. No numerical solver is needed for verification. \hfill\qedsymbol
+\newpage
+\section{Four omissions in dimension six}
+\claim{Worked example}{A rational saddle point.}
+For \(n=6,r=3,q=188\), the optimum is \(11/864\). The complete moment game uses seven connected tree counts, 227 distinct nonzero rows and 12 distinct columns. Two rows and two columns certify the value.
+
+\lead{Two adversaries}
+Test \(S\) has four spokes, with centre weight 2 and leaf weights 1. Test \(D\) has two adjacent positive vertices, each carrying two negative leaves. All six weights are 1. Write \(T,U,V\) for the two-, three- and four-spoke moments, and \(H\) for the three-spoke tree with one arm extended one edge. Then
+\[
+ S=(4\delta-4U+2V)/6,\qquad
+ D=(4\delta-2T+2U-4H)/6.
+\]
+For \(S\), expand \(\min(2,X)\) for \(X\) missed spokes. For \(D\), when the bridge is measured, each pair contributes one error if either spoke is missed. When it is omitted add a unit for each side having both spokes missing and neither missing on the other side. The five-edge term vanishes.
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Prior & Four omitted spokes & Omitted square & Mixture \(2/3,1/3\)\\
+\midrule
+\(D\) & \(37/2880\) & \(1/80\) & \(11/864\)\\
+\(S\) & \(7/576\) & \(1/72\) & \(11/864\)\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+\lead{Why no other batch wins}
+For the four omitted edges, put \(a=\sum_x\binom{d_x}2,\ b=\sum_x\binom{d_x}3,\ z=\sum_x\binom{d_x}4\), where \(d_x\) is the omitted degree. Let \(c\) be the number of ordered distinct-axis embeddings for \(H\). Thus \(T=a/960,\ U=b/1280,\ V=z/960,\ H=c/23040\). The bound \((5D+S)/6\ge11/864\) is equivalent to
+\[
+ 120a-54b+10c-24z\le480 .
+\]
+A four-star gives equality. At maximum degree three the fourth edge meets at most one spoke by triangle-freeness, so \(a\le4,\ b=1,\ c\le2\). At maximum degree two, \(a\le4\) and the other terms are zero. This proves the lower bound for every mask.
+
+\lead{Why the mixture works}
+The first pattern consists of four edges along distinct axes at the origin. The second is the square on the first two axes. Apply a uniform cube symmetry after choosing the pattern. The verifier evaluates all 227 rows on this distribution with exact fractions, and the maximum is \(11/864\). The two columns separately have larger worst-case error. This example also illustrates the limits of the linear approximation, which gives \(1/96\) here.
+\newpage
+
+\section{Reproduction and scope}
+\lead{From scratch}
+The integer and rational computations in \texttt{code/series.py} generate 35 games in dimensions 4 through 9. They use no previous risk values. The routine alternates solving restricted games and checking both the best test and the best mask against the current solutions. It terminates with equal lower and upper payoffs. Every support mask is explicitly packed and recounted. The separate \texttt{corners.py} implements the determinant expression for tiny instances.
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Dimension & Omissions & Distinct rows & Columns tested & Exact risk\\
+\midrule
+5 & 5 & 42 & 36 & \(107/3040\)\\
+6 & 4 & 227 & 12 & \(11/864\)\\
+6 & 8 & 356 & 2261 & \(491/20160\)\\
+7 & 7 & 3495 & 509 & \(2593/273056\)\\
+7 & 8 & 3495 & 2572 & \(63445/5915392\)\\
+8 & 4 & 7982 & 12 & \(99/38912\)\\
+9 & 3 & 4211 & 5 & \(17/18432\)\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+{\small\sffamily\color{slate}For \(m>n\), the column set may include unpackable sums. Including them weakens a lower bound. The matching design always uses verified masks.}
+
+\lead{Independent paths through the code}
+For dimensions 3 to 8, \texttt{faces.py} checks all 165 abstract trees, constructing 1161 orientations and testing \(5\,338\,683\) faces in total. The tests include the common square data and the strengthened label conditions. The separate \texttt{check\_ranges.py} examines 73\,232 placements of faces of codimension one through three and checks the prefix bounds over 45\,062 dimension-budget pairs. The sparse rule is checked on 4367 seeded random trees. The script \texttt{signed.py} tests the facet identities for 29\,334 signed measures.
+
+\lead{The previous five-dimensional curve}
+For all 81 budgets, \texttt{q5\_audit.py} uses earlier mask weights and lower-bound multipliers. It reconstructs the upper values from the new moment rows, without using the earlier decision probabilities. It repeats 25 integer searches over \(1\,228\,158\) vertex-set orbit representatives each for the nontrivial lower inequalities. This is a certificate audit. The 35 games above are separate computations.
+
+\lead{Limitations}
+The exact formula can be prohibitively large. No compact elementary expression covering the entire middle range is established here. An independent review of the analytic proofs and the programs is still needed. Scientific priority has not been assessed.
+
+\begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
+\textbf{Contributions.} Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the formulation and proofs, implemented and ran the experiments and prepared the text and figures.\par
+\refline{1}{T. Szabó and E. Welzl. Unique sink orientations of cubes. \emph{FOCS}, 547–555 (2001).}{10.1109/SFCS.2001.959931}
+\refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
+\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[3]}\href{https://github.com/FrankFMY/square-sinks/blob/v0.1/paper/Square-Sinks.pdf}{Square Sinks. Reconstructing unique-sink orientations from the sinks of square faces.} Review draft v0.1 (2026), Theorems 1 and 4 and Lemmas 2–3.\par
+\endgroup
+\end{document}

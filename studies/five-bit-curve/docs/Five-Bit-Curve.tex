@@ -1,0 +1,359 @@
+% Build twice with XeLaTeX, with gain.pdf and families.pdf beside this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={When uniform edge sampling fails on the cube},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}30 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.075}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+When uniform edge sampling fails\\on the cube\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Companion to Square Sinks v0.1}\par}
+
+\lead{Question}
+How should one choose a batch of edges if the sinks of all squares will be supplied only \emph{after} the choice? Even when every edge is equally likely to be queried, the joint distribution can change the best possible error.
+
+\section{Main result}
+An orientation of the Boolean cube \(Q_5\) is a \emph{unique-sink orientation} (USO) if every nonempty face has a unique vertex with no outgoing edge in the face. A positive-dimensional face is \emph{combed} if, for some free coordinate, all its parallel edges along that coordinate point to the same side. The orientation is \emph{decomposable} if every such face is combed [1,2].
+
+Choose exactly \(q\) distinct edges before seeing any data. Then receive their directions and the sinks of the 80 labelled squares, called the \emph{profile}. Decide decomposability. The input is fixed before the random choices. Let \(R(q)\) minimise the maximum error over USOs, allowing randomisation at both stages. Let \(U(q)\) impose uniform sampling of the batch. The profile is free, exact and promised to be realisable. Padding gives the same risk for at most \(q\) queries.
+
+\claim{Theorem 1}{All 81 budgets.}
+With \(m=80-q\), one has \(R(q)=m/160\) for \(0\le q\le51\) and for \(q=80\). The other 28 values, all strictly larger than \(m/160\), are on page 2. Uniform sampling is strictly suboptimal precisely for \(23\le q\le78\).
+
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.94\linewidth]{gain.pdf}
+\vspace{-8pt}\end{center}
+\captionline{1}{The upper plot shows \(100(U-R)\). The strip gives the minimum number of different patterns in an optimal exact-size batch, up to cube symmetry. A single pattern can still require random placement.}
+
+\lead{Scale}
+At \(q=47\) the largest absolute gain is \(22\,979/821\,600\), or about 2.797 percentage points. An error cap of \(1/5\) requires 48 measurements with a suitable design and 53 with uniform sampling. Pages 8–10 give a criterion for uniform optimality in every dimension and a direct way to improve a suboptimal uniform design.
+\newpage
+
+\section{Values and the number of patterns}
+Two omission patterns have the same shape when a translation by bitwise XOR and a permutation of the five coordinates carry one to the other. Write \(K(q)\) for the minimum number of these orbits needed in the support of an optimal design with exactly \(q\) queries. This counts neither placements within an orbit nor random choices in the final answer.
+
+\claim{Theorem 2}{Minimum support.}
+For \(q\le50\) and \(q=80\), \(K(q)=1\). For \(q=51\), \(K(q)=2\). The remaining values are in Table 1.
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}rrrr@{\qquad}rrrr@{}}
+\toprule
+\(q\)& \(R(q)\) & Error (\%) & \(K\) & \(q\)& \(R(q)\) & Error (\%) & \(K\)\\
+\midrule
+52 & \(15653/89200\) & 17.5482 & 3 & 66 & \(149/1600\) & 9.3125 & 2\\
+53 & \(17/100\) & 17.0000 & 2 & 67 & \(851/9800\) & 8.6837 & 2\\
+54 & \(7097/43200\) & 16.4282 & 3 & 68 & \(129/1600\) & 8.0625 & 2\\
+55 & \(189963/1198400\) & 15.8514 & 3 & 69 & \(1841/24800\) & 7.4234 & 2\\
+56 & \(51447/337000\) & 15.2662 & 3 & 70 & \(163/2400\) & 6.7917 & 2\\
+57 & \(493857/3361600\) & 14.6911 & 3 & 71 & \(1243/20200\) & 6.1535 & 2\\
+58 & \(23589/167200\) & 14.1083 & 3 & 72 & \(11/200\) & 5.5000 & 1\\
+59 & \(4181/30950\) & 13.5089 & 3 & 73 & \(349/7200\) & 4.8472 & 2\\
+60 & \(227/1760\) & 12.8977 & 3 & 74 & \(67/1600\) & 4.1875 & 1\\
+61 & \(4333/35200\) & 12.3097 & 3 & 75 & \(107/3040\) & 3.5197 & 2\\
+62 & \(2513/21440\) & 11.7211 & 2 & 76 & \(17/600\) & 2.8333 & 2\\
+63 & \(89/800\) & 11.1250 & 1 & 77 & \(7/320\) & 2.1875 & 1\\
+64 & \(7253/68800\) & 10.5422 & 2 & 78 & \(21/1280\) & 1.6406 & 1\\
+65 & \(421/4240\) & 9.9292 & 2 & 79 & \(3/320\) & 0.9375 & 1\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+{\small\sffamily\color{slate}\textbf{\color{sea}Table 1.} Exact risks in the range above the single-edge lower bound. Only the percentages are rounded. The full table is in \texttt{data/curve.csv}.}
+
+\lead{A local change}
+From 50 to 54 measurements the risk decreases strictly, while the minimum support is \(1,2,3,2,3\). At \(q=52\), the difference from the simpler bound is
+\[
+ R(52)-28/160=43/89\,200.
+\]
+At \(q=53\), two patterns suffice with weights \(5/7\) and \(2/7\). At \(q=51\), a fair coin suffices to select the pattern. All placements within the selected orbit are uniform.
+
+\lead{Uniform benchmark}
+Let \(X\) be the number of missed edges among three fixed spokes, with
+\(\Pr(X=x)=\binom3x\binom{77}{m-x}/\binom{80}m\). Then
+\[
+ U(q)=\max_{i=1,2,3}\frac{\mathbb E[\min(i,X)]}{i+3}.
+\]
+The three-spoke example on page 4 gives each lower bound. For the upper bound pad the boundary on page 3 to three distinct edges. A measured boundary disagreement forces a negative answer. Otherwise answer negative with probability \(p(X)\). The risks are \(\mathbb E p(X)\) and \(\mathbb E[X(1-p(X))]/3\). Raise \(p\) from zero, filling levels \(3,2,1\) in order until the two risks coincide. At the crossing level \(i\), \(ip(x)+x(1-p(x))=\min(i,x)\). This proves the formula, including the trivial zero-risk case separately.
+\newpage
+
+\section{Reducing all inputs to nine trees}
+\lead{Reconstruction [1]}
+Mark the two incident edges at each square sink. In any compatible orientation these are exactly the edges entering vertices of indegree at least two. The incoming coordinate sets are bijective. For each set \(I\) of coordinates, exactly \(2^{5-|I|}\) vertices receive every coordinate in \(I\), by counting sinks of faces with free set \(I\). Inclusion-exclusion gives one vertex for each exact set.
+
+Thus the unmarked edges enter the five indegree-one vertices, one edge per coordinate. They form a forest since any cycle would repeat a coordinate. A component with \(v\) vertices has \(v-1\) unmarked edges, each entering a different vertex. Its remaining vertex, from which all these edges point away, is a square sink or the unique source. Only the component \(T\) containing the source has no square sink.
+
+Any vertex of \(T\) can be the source. Rerooting changes only the connecting path and keeps the indegrees on \(T\) at most one. All sinks of faces of dimension at least two therefore persist, with no new ones. A query in \(T\) reveals the root's side of its edge cut. Other directions are fixed by the profile.
+
+\lead{Which roots pass?}
+Suppose some completion is combed in direction \(i\). At most one vertex of \(T\) lies on the target side, since every such vertex receives an \(i\)-edge in \(T\). If the \(i\)-edge can vary, its target endpoint is a leaf. Only this root can break uniformity in direction \(i\). Consequently if combedness takes both values, a single cut of \(T\) separates them.
+
+Apply the same argument to each required face. Its square data are fixed. Any edge distinguishing local outcomes that both occur globally must also vary globally, hence belongs to \(T\). The positive roots, those giving decomposable orientations, are the intersection of the passing sides of these cuts and form a connected subtree. Edges and USO squares always pass.
+
+\lead{Boundary size}
+A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. Three suffice. Choose a combed completion if one exists, otherwise reject. Query the one variable edge of a combed direction if present. A contrary answer fixes the leaf. On agreement, all crossing faces pass and the target facet is fixed, because it meets \(T\) in at most one vertex. Recurse only into the opposite facet, stopping below dimension three. Only the agreeing branch needs recursion, so the batch is predetermined by the profile.
+
+\lead{Compression}
+In a mixed profile retain the minimal positive subtree spanning the positive endpoints of the boundary, plus the boundary edges and their negative endpoints. Projection to the nearest retained vertex preserves the label and every retained cut. A negative root disagrees with the positives on precisely one boundary edge. With at most three boundaries and five tree edges the retained positives form a path. Listing the number of negative leaves at each successive positive vertex gives, up to reversal,
+\[
+ 1,\quad 2,\ 11,\ 101,\ 1001,\quad 3,\ 21,\ 201,\ 111 .
+\]
+Indeed a branching positive subtree would need at least three internal edges and three boundary edges. All axes are distinct, so each ordered tree has one orbit of embeddings.
+\newpage
+\section{Adversaries realised by orientations}
+Take the following three families. Each diagram shows roots of orientations with a common profile within that family. Neighbours in the diagram differ in exactly the indicated single cube edge. Giving weight zero to the middle vertex of the third path lets us test whether two positive inputs remain indistinguishable across two successive cuts.
+\begin{center}\vspace{-6pt}
+\includegraphics[width=.94\linewidth]{families.pdf}
+\vspace{-8pt}\end{center}
+\captionline{2}{Filled vertices pass. Hollow vertices fail. The red edges cross the decision boundary. A queried green edge can also be useful because it separates groups of alternatives.}
+
+\lead{Explicit inputs}
+Write the vertex bits as \((a,b,c,d,e)\) from least to most significant, and identify a vertex by its integer value. A coordinate’s target bit specifies the direction of that edge. At \(e=0\) in all three families, and at \(e=1\) for type 3, use the rule
+\[
+  \begin{cases}
+  (1,1-a,1,1,1) & c=d=e=0,\\
+  (1-b,1,1,1,1)&\text{otherwise}.
+  \end{cases}
+\]
+At \(e=1\) for types 21 and 201 use \((1,0,1-a,1,1)\) and \((0,0,b,1,1)\), respectively. To obtain another input reverse exactly the edges along the path from 0 to a listed vertex.
+
+\begingroup\small\sffamily
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Type & Positive path & Negative leaves at 0 & Final negative edge\\
+\midrule
+3   & \(0\) & \(4,8,16\) & none\\
+21  & \(0,2\) & \(4,8\) & \(2\) to \(18\)\\
+201 & \(0,2,3\) & \(4,8\) & \(3\) to \(19\)\\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+For all 15 listed inputs \texttt{verify.py} checks every one of the \(3^5=243\) faces directly, including uniqueness of its sink and combedness on each positive-dimensional face. It checks the common square data and the stated labels. No other input is needed for the lower bounds.
+
+\lead{Averaging}
+Apply a uniform random cube symmetry to a family, independently of the algorithm. Even revealing the placement cannot hurt the algorithm. Condition on a fixed omission set \(F\) of size \(m\). The minimum weighted error in each cell of indistinguishable inputs equals the smaller of the two label weights in that cell. Averaging over placements and then over \(F\) gives lower bounds on worst-case error for arbitrary designs, including asymmetric ones.
+
+\lead{One edge}
+Equal prior weights on 0 and 4 in type 3 give \(m/160\), since their one distinguishing edge is missed with probability \(m/80\). The remaining priors will detect when this bound is unattainable.
+\newpage
+
+\section{Four counts and six lower bounds}
+For a fixed omitted graph \(F\), let \(d_u\) be its degree at vertex \(u\). Set
+\(a=\sum_u\binom{d_u}{2}\), \(b=\sum_u\binom{d_u}{3}\). To count \(c\), choose a vertex \(u\), two ordered spokes at \(u\), and a two-edge walk from \(u\) using two more distinct axes. Count these choices only if all four edges are omitted. For \(j\), also require the walk's extension along the fifth axis to be omitted. Define
+\[
+ d=m/80,\qquad T=a/320,\quad S=b/320,\quad H=c/3840,\quad J=j/3840 .
+\]
+Under uniform placement these are the omission probabilities of an edge, an adjacent pair, a triple of spokes, the four-edge pattern and its five-edge extension. There are \(32\binom52=32\binom53=320\) unordered pairs and triples of spokes, and \(32\cdot5!=3840\) ordered placements of each longer pattern.
+
+\lead{The star}
+Let \(X_i\) indicate omission of spoke \(i\) of type 3, and \(X=\sum_i X_i\). Put weight \(w\) on the centre and 1 on each leaf. The minimum unnormalised error is \(\min(w,X)\). For \(w=1,2,3\) the resulting bounds are
+\[
+ L_1=(3d-3T+S)/4,\qquad L_2=(3d-S)/5,\qquad L_6=d/2.
+\]
+Using only two leaves and unit weights also gives \(L_5=(2d-T)/3\).
+
+\lead{Two groups}
+Place weight one on the two positive endpoints and on each negative leaf of type 21 or 201. For type 201 the middle positive vertex has weight zero. Let \(X_1,X_2\) refer to the two leaves at 0 and \(X_3\) to the last leaf. If a positive path edge is observed, the unnormalised error is
+\(\max(X_1,X_2)+X_3=X-X_1X_2\). If the entire positive path is omitted, the error is \(\min(2,X)\), an increase of \(X_1X_2(1-X_3)\). Thus
+\[
+ L_3=(3d-T+S-H)/5,\qquad L_4=(3d-T+H-J)/5.
+\]
+Each bound applies after expectation over the design. The checker independently recovers all six expressions by counting mixed cells on every supplied pattern.
+
+\lead{Sparse omissions}
+For \(1\le m\le3\), \(L_1\) is minimised by a star. Indeed \(a\le\binom m2\), and three pairwise incident edges must share a vertex in a triangle-free graph. This maximises \(3a-b\). The matching values are \(3/320,21/1280,7/320\) in increasing order of \(m\).
+
+\lead{The remaining gaps}
+For \(4\le m\le28\), the certificate chooses nonnegative rational \((s,h,\ell)\) summing to one. The bound \(sL_2+hL_3+\ell L_4\) equals
+\[
+ \frac15\left(3d-\frac{Aa+Bb+Cc+Dj}{3840L}\right),\quad
+ (A,B,C,D)=L\big(12(h+\ell),12(s-h),h-\ell,\ell\big),
+\]
+where \(L\) clears denominators. The task is to bound the integer score from above by \(3840L(3d-5R(q))\) for every \(F\). For \(m\ge29\) the single-edge lower bound already suffices for risk.
+\newpage
+
+\section{Certifying the exhaustive step}
+\lead{Which vertices matter?}
+Let \(V\) be the vertices with omitted degree at least two. Isolated omitted edges outside \(V\) affect none of \(a,b,c,j\). The program enumerates \(V\) up to symmetry. Of the \(2^{32}\) subsets there are \(1\,228\,158\) orbits. To find the least integer bit mask in each orbit, split into two 16-bit facets. First minimise the upper half under symmetries of a four-cube, then the lower half under the stabiliser of the upper half. Compare with all choices of the upper facet, retaining every tie in the first minimisation to minimise the second half. This covers all ten choices times 384 symmetries. A separate direct traversal gives the same sorted list.
+
+For each \(u\in V\), assign the set \(X_u\) of incident omitted axes, with \(d_u=|X_u|\ge2\). Internal neighbours must agree on their shared edge. Each outside vertex may be used at most once. If \(k_u\) selected neighbours are in \(V\), charge \(f_u=2d_u-k_u\). The sum is twice the number of omitted edges touching \(V\), hence at most \(2m\). Allowing a residual budget enlarges the search and is safe for proving upper bounds.
+
+\lead{Bounding the continuation}
+An internal omitted edge \(uv\) contributes to \(c\) in both directions. Put \(x=d_u-1,\ y=d_v-1,\ z=|X_u\cap X_v|-1\). Its contribution is
+\[
+ P_{uv}=(x+y-2)(xy-2z).
+\]
+For a direction from \(u\) to \(v\), each of the \(y\) continuations allows \(x(x-1)\) ordered choices of spokes, except that each common axis removes \(2(x-1)\) choices. Add the reverse direction. Directly checking all incident axis sets gives \(P_{uv}\le g(d_u)+g(d_v)\), where \(g(2),\ldots,g(5)=0,4,10,24\).
+
+As \(0\le j\le c\) and \(C,D\ge0\), use the local credit
+\[
+ v_u=A\binom{d_u}{2}+B\binom{d_u}{3}+(C+D)g(d_u)k_u .
+\]
+When an internal edge closes, subtract \((C+D)(g(d_u)+g(d_v)-P_{uv})\). Remaining corrections are nonnegative losses. With accumulated corrected credit \(v\) and residual charge budget \(b_0\), every \(\lambda\ge0\) gives the upper bound
+\[
+ v+\lambda b_0+\sum_{u\ {\rm unassigned}}\max_{X_u}\big(v'_u-\lambda f_u\big).
+\]
+Here \(v'_u\) includes corrections to already assigned neighbours. The individual maxima may ignore conflicts among future choices. The preliminary screen uses only neighbour counts, taking \(k_u\) as large as possible at fixed degree. Impossible budgets are discarded.
+
+\lead{Exact search}
+Prune below the integer target, retaining equality. At surviving leaves recompute the four counts directly. All 25 bounds hold. A further search for \(m=29\) tests support. Together the 26 searches visit \(77\,094\,850\) recursive nodes, including \(635\,023\) terminal assignments. The derivation uses no assumption about the success of the original numerical optimiser.
+\newpage
+\section{Matching strategies and support}
+\lead{Upper certificates}
+At \(m=0\) read all edges. For each other budget \texttt{data/certs.json} specifies one to three omission masks and rational probabilities. Draw a mask, then apply a uniform cube symmetry. Once the profile is known, construct the reduced tree on page 3, handling constant labels directly. Ignore measurements outside that tree. Delete measured edges from the tree. The component containing the projected root is exactly the set of vertices agreeing with all observed cuts.
+
+Answer a pure component according to its label. For a mixed component \(G\), answer negative with its tabulated probability \(p_G\), defaulting to zero. The table numbers vertices from zero along the positive path, then numbers the leaves in parent order. The key is \(\sum_{i\in G}2^i\). For each tree the verifier forms all 3840 placements of each mask and computes the probability \(w_G\) that \(G\) occurs as a component. For each vertex \(i\) check
+\[
+  \sum_{G\ni i}w_G
+  \begin{cases}
+    p_G & i\text{ positive},\\
+    1-p_G & i\text{ negative}
+  \end{cases}
+  \ \le\ R(q),
+\]
+summing only over mixed components. All nine trees pass at every budget, matching the lower bounds. Evaluating the formula for \(U\) in exact fractions gives the strict interval in Theorem 1.
+
+\lead{Minimum number of patterns}
+Each orbit has a single signature \((a,b,c,j)\). For \(4\le m\le28\), an optimal strategy can charge only signatures attaining the maximal score on page 5. Otherwise its weighted lower bound strictly exceeds \(R(q)\). The search collects every possible equality signature, allowing harmless extra candidates from unused budget. Test each candidate and each pair against the six inequalities \(\mathbb E L_i\le R(q)\). For a pair this amounts to intersecting six closed intervals in \([0,1]\). If no pair works, three signatures are necessary. The upper certificates attain the resulting support bounds.
+
+For \(m=29\) any single optimal signature must satisfy \(12b\ge696\), \(12(a-b)+c\ge696\), and \(12a-c+j\ge696\), from \(L_2,L_3,L_4\). Therefore \(72a-60b+6c\ge4872\). The extra search leaves seven candidate signatures. None satisfies all three inequalities. The two supplied masks with signatures \((80,60,460,168)\) and \((80,56,404,168)\) work with equal probability. For \(m\le3\) and \(m\ge30\) a single pattern suffices. This proves Theorem 2.
+
+\lead{Reproduction and scope}
+Run \texttt{python3 code/verify.py} from the accompanying archive. Theorems 1 and 2 use computer assistance. Theorem 3 has an analytic proof. The separate \texttt{criterion.py} script cross-checks its formulas in dimensions 4 through 11. Independent human review and a priority assessment remain open.
+
+\begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
+\textbf{Contributions.} Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the mathematical formulation and proofs, wrote and ran the code, and prepared the note and figures.\par
+\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[1]}\href{https://github.com/FrankFMY/square-sinks/blob/v0.1/paper/Square-Sinks.pdf}{Square Sinks. Reconstructing unique-sink orientations from the sinks of square faces.} Review draft v0.1 (2026), Theorems 1 and 4 and Lemmas 2–3.\par
+\refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
+\endgroup
+\newpage
+\section{When is uniform sampling optimal?}
+We now vary the dimension. The next result needs no enumeration of omission masks. It characterises optimality of the uniform law without computing the optimal risk for every dimension.
+
+Fix \(n\ge4,\ 3\le r\le n-1\). Test \(\D_r\), meaning every face of dimension at least \(r\) is combed. Put \(M=n2^{n-1}\), \(m=M-q\), \(k=n-r+1\), \(\delta=m/M\). Thus \(2\le k\le n-2\). The information model is unchanged. Write \(U\) and \(R\) for the corresponding uniform and optimal risks. Let \(a(F)\) count unordered incident pairs of omitted edges.
+
+\claim{Theorem 3}{A criterion in every dimension.}
+For \(m=0,1\) uniform sampling is optimal. For \(m\ge2\),
+\[
+ \boxed{\quad U=R \quad\Longleftrightarrow\quad
+ 2\binom{m-1}{k-1}\ \ge\ \binom{M-1}{k-1}.\quad}
+\]
+When the inequality holds, \(U=R=\delta/2\). When it fails, one strictly improves on \(U\) by using, for every sufficiently small \(\epsilon>0\), the law
+\[
+ \Pr_\epsilon(F)=\binom M m^{-1}
+ \big[1+\epsilon\big(a(F)-\mathbb E_0 a\big)\big],\qquad |F|=m .
+\]
+Here \(\mathbb E_0\) denotes uniform expectation. This law preserves all one-edge marginals. The theorem asserts strict improvement, with no claim that this perturbation is itself optimal.
+
+\lead{How to sample}
+With small probability \(\tau\), pick a uniformly random incident pair to omit and complete the omission set uniformly from the other edges. Otherwise choose a uniform \(m\)-set. The first branch gives each \(F\) mass proportional to \(a(F)\), since any of its incident pairs can generate it. Thus the mixture has exactly the proposed law with \(\epsilon=\tau/\mathbb E_0a\). The improvement assumes a decision rule adapted to that law.
+
+\lead{The uniform risk}
+The tree and boundary arguments on page 3 apply with \(n\) unmarked edges and recursion stopping below \(r\), so there are at most \(k\) boundaries. Retain the minimal positive subtree with its negative leaves. It can now branch. As on page 2, pad to \(k\) spokes in the decision rule. If \(X\) counts the omissions among \(k\) fixed edges, then
+\[
+ U=\max_{1\le i\le k}\mathbb E_0[\min(i,X)]/(i+k).
+\]
+
+For the lower bound, use a positive centre with \(k\) negative neighbours [1]. Point controls \(r,\ldots,n\) to 1. If all controls vanish, the first \(r-1\) target bits are \((1,1-x_1,\ldots,1-x_{r-2})\), otherwise they are \((1-x_2,1,\ldots,1)\). With controls fixed the rules are triangular, so the orientation is decomposable. The origin is a source and each control neighbour receives only its edge from the origin. Reversing this edge reroots the tree and breaks combedness on the face freeing just that control and all base bits. The prior with centre weight \(i\) gives the displayed bound.
+
+\lead{The easy regime}
+The cases \(m=0,1\) follow by symmetry. For \(m\ge2\), the criterion says \(\Pr_0(X=k)\ge\delta/2\). If it holds, after checking for observed disagreements, answer negative only at \(X=k\), with probability \(\delta/(2\Pr_0(X=k))\). This attains the universal one-edge bound. If it fails, the term \(i=k-1\) gives \(U>\delta/2\). We prove strict improvement in that regime next.
+\newpage
+
+\section{Why grouping omissions helps}
+\lead{A covariance inequality}
+Let \(s\) fixed edges share an endpoint, with \(2\le s\le k\). Let \(Y\) count their omissions under the uniform law. We work in the strict regime of Theorem 3. Here \(q\ge n\). Otherwise, conditional on one missing spoke, the chance of observing any of the other \(k-1\) is at most \((k-1)q/(M-1)<1/2\) by a union bound, contradicting the strict regime. We used \(2(n-3)(n-1)<M-1\) for \(n\ge4\). Thus \(Y\) has support \(0,\ldots,\min(m,s)\).
+
+Each cube edge meets \(D=2(n-1)\) others. Among unordered incident pairs, there are \(\binom s2\) inside the group, \(s(D-s+1)\) crossing and \(e=MD/2-\binom s2-s(D-s+1)\) outside. With \(N=M-s\), conditioning on \(Y=x\) gives
+\[
+ \mathbb E_0[a\mid Y=x]=
+ \binom x2+\frac{x(D-s+1)(m-x)}{N}
+ + e\frac{\binom{m-x}2}{\binom N2}.
+\]
+This is a strictly convex quadratic, since \(2(D-s+1)<N\). Write \(B(x)\) for it minus \(\mathbb E_0 a\). Then \(\mathbb E_0 B(Y)=\mathbb E_0[YB(Y)]=0\). The second identity follows by edge transitivity, since the total number of omitted edges is fixed.
+
+For every concave sequence \(g\) on this support,
+\[
+ \mathbb E_0[B(Y)g(Y)]\le0,
+ \qquad\text{strictly if \(g\) is not affine.}
+\]
+Indeed, orthogonality to constants and linear functions forces both sign changes, with signs \(+,-,+\) after zeros are ignored. Interpolate \(g\) linearly and subtract its secant through the two real roots of \(B\). The difference is nonnegative between the roots and nonpositive outside. Equality forces agreement with the secant at both endpoints and an interior support point, hence everywhere by concavity.
+
+\lead{Which input distributions matter?}
+For a fixed reduced tree, give its vertices prior probabilities \(\pi\). For each \(F\) let \(f_\pi(F)\) be the Bayes error using all retained cuts. It is the sum of smaller label masses over the observed components. With a fixed law of \(F\), finite minimax gives worst-case optimal decision risk \(\max_\pi\mathbb E f_\pi\). Indeed, take the finite matrix of losses with rows indexed by vertices and columns by deterministic rules mapping all possible transcripts to labels. Mixed columns allow arbitrary randomised rules. For a fixed row distribution the best column minimises the loss separately in each cell. The finite minimax theorem interchanges the two optimisations. Any upper bound in this reduced experiment works on the original inputs.
+
+Let \(P\) be the total positive mass, \(p_v\) the mass at positive vertex \(v\), and \(Z_v\) the total mass of leaves attached to \(v\) whose boundary edges are missing. Ignoring internal cuts gives
+\[
+ f_\pi(F)\le G_\pi(F)=\min(P,\textstyle\sum_v Z_v),\qquad
+ \mathbb E_0G_\pi\le U .
+\]
+The expectation bound follows from the padded star rule. Call a prior critical if \(\mathbb E_0 f_\pi=U\). At every such prior \(f_\pi=G_\pi\) for every \(F\), since the uniform law has full support.
+\newpage
+
+\section{Strict gain and a limiting threshold}
+\lead{Separation at critical priors}
+For any boundary omission pattern occurring in \(F\), we can measure every retained internal edge while keeping that boundary pattern. Indeed \(q\ge n\) and the tree has at most \(n\) edges, so unused observations can be placed outside. On this modified batch the Bayes error splits over the positive vertices. As \(G_\pi\) depends only on the boundary pattern, criticality gives, on \emph{every} batch,
+\[
+ f_\pi(F)=\sum_v\min(p_v,Z_v).
+\]
+
+Let \(s_v>0\) be the number of leaves attached to \(v\) and \(Y_v\) the number missed. Under uniform sampling, conditional on \(Y_v=x\), a uniform \(x\)-subset is missing. The sequence \(g_v(x)=\mathbb E_0[\min(p_v,Z_v)\mid Y_v=x]\) is concave. Adding a specified leaf has a smaller or equal marginal benefit after more leaves have been included. Averaging this inequality over a random ordering of the leaves gives decreasing successive differences.
+
+Given \(Y_v=x\), the subset of missing spokes and the outside omissions are independent. Moreover, every \(x\)-subset of the spokes has the same conditional mean of \(a\), by permutations of the incident axes fixing \(v\). Hence
+\[
+ \mathbb E_0[(a-\mathbb E_0a)\min(p_v,Z_v)]=\mathbb E_0[B(Y_v)g_v(Y_v)].
+\]
+This is nonpositive by page 9, and zero for \(s_v=1\) by symmetry. Vertices without leaves contribute zero.
+
+\lead{Strictness}
+If every sequence were affine, put \(c_v=\sum_{i\sim v}\min(p_v,\pi_i)\) over its leaves. Then \(g_v(x)=xc_v/s_v\). Its final value gives \(p_v\ge c_v\min(1,m/k)\). The total leaf mass is at least \(\sum_v c_v\), so criticality would imply
+\[
+ U=\delta\sum_v c_v\le\frac{\delta}{1+\min(1,m/k)}.
+\]
+For \(m\ge k\) this contradicts \(U>\delta/2\). For \(2\le m<k\), the two-term inclusion-exclusion bound on the chance of at least one miss gives
+\[
+ U\ge\frac{k\delta}{k+1}
+ \left(1-\frac{(k-1)(m-1)}{2(M-1)}\right)
+ >\frac{k\delta}{k+m},
+\]
+since \((k-1)(k+m)<2(M-1)\). Thus every critical prior has strictly negative slope under the proposed perturbation. There are finitely many trees and each prior simplex is compact. Both uniform error and slope are continuous in the prior. Consequently the slope stays negative in a neighbourhood of the critical set, and the complement has a uniform gap below \(U\). One sufficiently small positive \(\epsilon\) works throughout, keeping the law nonnegative. This proves Theorem 3.
+
+\lead{Decomposability}
+For \(r=3\), let \(q_*\) end the initial interval of uniform optimality. Then \(q_*/2^{n-1}\to\log 2\). Indeed for \(q=\lfloor t2^{n-1}\rfloor\) with fixed \(t\ge0\), the criterion compares \(\prod_{j=1}^{n-3}(1-q/(M-j))\to e^{-t}\) with \(1/2\). Monotonicity gives the limit.
+\end{document}
