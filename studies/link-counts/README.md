@@ -6,7 +6,9 @@
 
 An unknown orientation of a labelled Boolean cube has exactly one sink in each nonempty face. Choose exactly $q$ distinct edges before seeing any data. Then read their directions and the sinks of all squares. Decide whether each positive-dimensional face has an axis with every arrow pointing the same way. The input is fixed before the random choices. Randomisation is allowed at both stages.
 
-## Results
+> [Study 07](../branch-weights/README.md) resolves the dimension-80 gap, extends first-half coverage through dimension 95 and updates the calculators. The paper and the interval data below retain their original scope.
+
+## Results in v0.3
 
 Write $M=n2^{n-1}$, $p=q/M$ and $h=n-1-2np$. The pair of opposite answers differing in only one edge forces worst-case error at least $(1-p)/2$. The proofs identify ranges where this is the exact minimax error.
 
@@ -36,7 +38,7 @@ sha256sum -c SHA256SUMS
 | --- | --- | --- |
 | [Schedule verifier](code/verify.py) | [1,418 segments and 202,488 endpoint inequalities](data/check.txt), dimensions 50–100 | Reads the schedules, recomputes scores and compares the entire CSV. Does not call the search. Both use [score.py](code/score.py). |
 | [Direct checks](code/stress_links.py) | [1,257 population cases, 5,076 signed examples, 9,985 dimension checks](data/tests.txt) | Enumerates subsets in small populations, tests the facet bound using direct observation cells with seed 31122026 and checks the auxiliary inequalities through dimension 10,000. Reuses tree utilities from study 05. |
-| [Command-line checks](code/check_cli.py) | [1,341 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against table boundaries, including neighbours one edge away, and selected dimensions through 1,025. |
+| [Command-line checks](code/check_cli.py) | [1,585 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against historical and current boundaries, including neighbours one edge away, and selected dimensions through 1,025. |
 
 From the repository root, `make coverage` also verifies the earlier projection data, the eight-dimensional example and the first-half calculator. The [reproduction guide](../../docs/REPRODUCE.md) lists the full suite.
 

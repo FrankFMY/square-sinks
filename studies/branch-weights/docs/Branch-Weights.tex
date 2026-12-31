@@ -1,0 +1,452 @@
+% Build twice with XeLaTeX, using Latin Modern.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Weighted branches in a random projection},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}31 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.14}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont
+Weighted branches in a random projection\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
+\section{What the proofs cover}
+An \(n\)-dimensional Boolean cube has an unknown edge orientation with a unique sink on every nonempty face. Choose exactly \(q\) edges before receiving any observations. Then read their directions and the sinks of all labelled squares. Decide whether every positive-dimensional face has an axis with all arrows pointing the same way. The input is fixed before sampling. Write \(R_n(q)\) for the minimax error, allowing random sampling and random decisions. Put
+\[
+ M=n2^{n-1},\qquad p=q/M,\qquad h=n-1-2np .
+\]
+\claim{Theorem 1}{A uniform improvement near one half.}
+For every \(n\ge3\) and every integer budget in the indicated range,
+\[
+ \boxed{\quad\max\{0,\tfrac12-\tfrac{13}{8n}\}\le p\le\tfrac12
+       \quad\Longrightarrow\quad R_n(q)=\tfrac{1-p}{2}.\quad}
+\]
+Equivalently the upper band reaches \(h=9/4\) whenever feasible. The previous extension beyond \(h=2\) in [3] shrank as \(n\) grew.
+
+\claim{Theorem 2}{A longer interval.}
+For \(3\le n\le95\) the same equality holds throughout
+\[
+                    473/1024\le p\le1/2 .
+\]
+Both proofs use inequalities, with no search over trees, budgets or schedules. They apply also to testing faces of dimension at least \(r\), for each \(3\le r\le n\).
+
+\lead{Corollary with an additional dependency}
+Combining Theorem 2 with the finite projection certificates in [2, pp. 5--6] gives the formula for \emph{all} \(0\le q\le M/2\) through dimension 95. The prefix still uses those certificates. The conjecture for arbitrary dimension and the entire first half remains open.
+
+\lead{Idea}
+Keep the signed mass at each contracted site fixed while sampling its incident links. A weighted inequality pays for branching before averaging. A second ingredient lets different parts of a facet use different depths and crossing rates.
+
+\lead{A limitation of the method} Theorem 8 on pages 12--14 exhibits a family of paths for which any such design using asymptotically vanishing weight on bounded projections fails at a fixed sampling density below one half.
+\newpage
+
+\section{A sufficient inequality on a tree}
+We use the reduction of [1, pp. 2--3]. Every mixed square profile gives a tree of possible roots. Its edges use distinct axes. Positive roots form a connected tree \(P\). The negative roots are leaves joined to it by \(b\) links. Measuring a tree edge tells which side contains the root. Pad unused axes by zero-mass positive leaves, so all \(n\) axes occur. A pendant dummy edge cannot separate two old roots.
+
+Two inputs with the same profile and opposite labels can differ on just one edge. Place this pair on a least-observed edge and give the inputs equal prior mass. The edge is missed with probability at least \(1-p\). Conditional on a miss, the two inputs are indistinguishable and the average error is \(1/2\). This proves the lower bound. Symmetrise each proposed design by a uniform cube symmetry, so each edge has inclusion probability \(p\).
+
+\lead{The upper bound}
+Delete observed positive edges. A remaining component is clean if all incident links were missed. Give the positive sites arbitrary real masses \(s_v\) summing to one. Define
+\[
+ L=\sum_{C\ {\rm clean}}\pos{\sum_{v\in C}s_v},
+ \qquad S=4n\,\E L-n,\qquad D=2b-n .
+\]
+It suffices for one sampling scheme to satisfy \(S\ge1+h\) for every such test.
+
+Indeed, fix a prior on the unpadded roots with total positive and negative probabilities \(X,Y\). Answer positive in every observation cell containing any positive root and negative elsewhere. Its mean error is \((1-p)Y\). If \(Y\le X\) this suffices. Otherwise put
+\[
+ s_v=\frac{\text{prior on negative leaves at }v-\text{prior on }v}{Y-X}.
+\]
+Switch to negative on clean components with positive sum. This saves \((Y-X)\E L\). Since \(S\ge1+h\) gives \(\E L\ge(1-p)/2\), the Bayes error is at most \((1-p)/2\). Finite minimax applied to the answer rule on each profile gives the claimed worst-case guarantee. The batch law is the same for all profiles.
+
+\lead{Scope}
+This reduction concerns query count. The full square profile can require exponential space. The argument does not provide an efficient general decoder for the optimal batch.
+\newpage
+
+\section{Condition on the positive edges first}
+In a random facet measure every edge along \(K-1\) uniformly chosen internal axes and nothing else. Equivalently select \(K\) uniform axes, then a random oriented facet on one of them. Contract unselected positive edges and erase unselected links. This preserves \(L\). Let \(x\) be the number of selected links and \(m=K+1-x\) the number of contracted positive sites.
+
+\lead{Facet identity}
+At a site \(v\) write \(d\) for its positive degree, \(s\) for its mass and \(r_i\) for the masses in the \(d\) branches away from it. Thus \(s+\sum_i r_i=1\). With \(t_v\) retained links, averaging the \(2K\) facets gives [2, p. 3]
+\[
+ 2K\,\E_{\rm facet} L=x+\sum_v\ell_v,\quad
+ \ell_v=\begin{cases}
+ (K-d)\pos{s}+\sum_i\pos{s+r_i} &t_v=0,\\
+ \pos{s} &t_v=1,\\
+ 0 &t_v\ge2.
+ \end{cases}
+\]
+For a link axis the exterior can contain the whole positive tree. For a positive axis the exterior branch joins the adjacent interior site. In particular \(S\ge D\) after averaging \(x\), since \(\E x=Kb/n\).
+
+We use two analytic bounds from [2, Lemma 1] and [3, Lemma 3]. Conditional on the projection, \(4K\,\E_{\rm facet}L\) is at least \(K+2+(K\bmod2)\). It is also at least \(4K\) for \(x=0\), \(2K+2\) for \(x=1\), and \(2K+6-3x\) for \(x\ge2\). In the last bound, a site hit twice uses at least two links, so the occupancy penalty of [3] is at most \(3x\).
+
+\lead{Order of sampling}
+Condition on \(x\) and on the \(K-x\) retained positive edges. The contracted sites, masses and branches are now fixed. If a site holds \(a\) of the \(b\) original links, its probabilities of zero and one hits are
+\[
+ u=\binom{b-a}{x}\big/\binom bx,\qquad
+ w=a\binom{b-a}{x-1}\big/\binom bx.
+\]
+Use zero for impossible binomial coefficients. The remaining draw is uniform among the \(x\)-subsets of links. No independence across sites is assumed.
+\newpage
+
+\section{A weighted branch inequality}
+Put \(\phi(t)=\min(1,\max(0,t))\) and \(H_v=\sum_i\phi(r_i)\). The two masses on opposite sides of any edge sum to one, so \(\sum_v H_v=m-1\).
+
+\claim{Lemma 3}{Local inequality.}
+For \(\theta>0\), in the conditional experiment of page 3,
+\[
+ \E\ell_v+\theta H_v\ \ge\
+ \min\{Ku+w,\ \theta+u,\ d\theta/(d-1)\}.
+\]
+Omit the last term if \(d\le1\).
+
+\pf
+For \(d=0\) the contribution is \(Ku+w\). If some \(r_i\ge1\), its charge is \(\theta\). Its branch term is \(u[1-\sum_{j\ne i}r_j]_+\). Together with the other charges this supplies at least \(\min(u,\theta)\), or \(u\) if there is no other branch. Use \(2\theta\ge d\theta/(d-1)\) when \(d\ge2\).
+
+Otherwise \(\sum r_i\le H_v\), even for signed masses. The left side is at least
+\[
+ ((K-d)u+w)\pos{1-H_v}
+    +u\pos{d-(d-1)H_v}+\theta H_v .
+\]
+The possible minima occur at \(0,1\) and, for \(d\ge2\), \(d/(d-1)\). This yields the claim. \hfill\qedsymbol
+
+\claim{Corollary 4}{A bound independent of the tree.}
+Suppose \(m\ge2\), \(A,c\ge0\), and every site satisfies
+\[
+              u\ge A-ca,\qquad Ku+w\ge\theta+A-ca .
+\]
+Then
+\[
+ \sum_v\E\ell_v\ge\theta+mA-bc-(m-2)\Delta,\qquad
+ \Delta=\max\left(\{0\}\cup
+ \left\{\frac{Ak-\theta}{k^2}:1\le k\le m-2\right\}\right).
+\]
+Here \(k\) is integral. One may always replace \(\Delta\) by \(A^2/(4\theta)\).
+
+\pf
+At degree \(d=k+1\ge2\), the possible loss from \(\theta+A-ca\) is at most \([A-\theta/k]_+\le k\Delta\). Sum using \(\sum_v(d_v-1)=m-2\), \(\sum a=b\) and the edge charges. Completing the square gives the last bound. \hfill\qedsymbol
+\newpage
+\section{A uniform bound for large projections}
+\claim{Lemma 5}{For \(K\ge36\) and \(n\ge K^2/3\),}
+\[
+                         4\,\E L\ge390/323+3/n .
+\]
+\pf
+For \(11\le x<K\) put \(z=xa/(b-x+1)\). Sampling without replacement gives
+\[
+ u\ge [1-z/x]_+^x\ge[1-z/11]_+^{11}.
+\]
+The first inequality bounds each successive avoidance factor. The second follows from monotonicity in the exponent, or Bernoulli's inequality. For \(t=1,36\) the minimum over \(z\ge0\) of \(t[1-z/11]_+^{11}+2z/5\) is
+\[
+           \tfrac25\left(11-10(2/(5t))^{1/10}\right).
+\]
+The two minima exceed \(3/4,7/4\), respectively. Raise \(73/80,53/80\) to the tenth power to check. Apply Corollary 4 with \(\theta=1\), \(A=3/4\), \(ca=2z/5\) and loss \(9/64\). This gives
+\[
+ 2K\,\E[L\mid x]\ge x+\frac{39m}{64}+\frac{41}{32}
+                    -\frac{2bx}{5(b-x+1)}.                  \tag{1}
+\]
+For \(x=K\) the right side is at most \(K\). For \(x\le10\) it is at most \(39(K+1)/64+41/32\le K-12\). The elementary bounds on page 3 give at least \(K-12\) in these cases.
+
+With \(\beta=b/n\), the hypergeometric law and
+\(\binom bx x/(b-x+1)=\binom b{x-1}\) give
+\(\E[bx/(b-x+1)]\le bK/(n-K+1)\) by the binomial convolution. Hence
+\[
+ 4\,\E L\ge\frac{39}{32}+\frac{121}{32K}
+       +\left(\frac{25}{32}-\frac{4n}{5(n-K+1)}\right)\beta
+ \ge\frac{39}{32}-\frac{3\beta}{160}+\frac4n .
+\]
+Indeed \(K/n\le1/12\) and \(K^2/n\le3\), so
+\(121/32-4K(K-1)/(5(n-K+1))\ge121/32-144/55>4K/n\).
+Average this bound with \(4\,\E L\ge2\beta\) using weights \(320/323\) and \(3/323\). The coefficient of \(\beta\) cancels. \hfill\qedsymbol
+\newpage
+
+\section{How to combine different depths}
+Choose a uniform primary facet. Never measure edges internal to the exterior. Within the facet, split a block by measuring every edge of one unused axis in that block. Use one uniform random ordering of internal axes, taking the next axis at each depth. Randomise the zero and one bits by independent flips. A terminal block at depth \(j\) has weight \(y=2^{-j}\).
+
+At this block keep \(K-1-j\) more uniform axes from those left, where \(j+1\le K\le n\). Measure their internal edges. Write \(k=n-K\). A prescribed fraction \(\lambda\) of primary crossings can also be measured, classified by their endpoint in the facet. With weights summing to one, the cost is
+\[
+                 h=\sum_i y_i(k_i-2\lambda_i).
+\]
+Each full internal direction contributes \(y_i2^{n-2}\) edges and the crossing class has \(y_i2^{n-1}\) edges. Each split direction is counted over its descendants.
+
+\claim{Lemma 6}{Averaging.}
+The resulting \(S\) equals the weighted mean of scores for constant experiments \((K_i,\lambda_i)\) across the entire facet.
+
+\pf
+Fix the primary facet and axis ordering. The positive tree meets the facet in a connected set whenever it meets it at all. No axis repeats on a path. Measure a split and the two child contributions separate. The sole possible exterior attachment can join just one block. Assign any detached exterior contribution to the block containing its interior endpoint. When the primary edge is a link and the positive tree is outside, assign the whole contribution to the block of the negative endpoint.
+
+For a prescribed leaf at depth \(j\), consider splitting the entire facet to that depth and using its prescription everywhere. The contribution at that leaf is unchanged in law. The ancestor splits separate it from every other block. Uniform bit flips make its expected share \(2^{-j}\). In this comparison we can use the same extra directions everywhere, preserving each block marginal. Averaging the axis ordering gives the uniform \(K\)-axis experiment of page 3. Summing proves the claim. \hfill\qedsymbol
+
+A single partially read direction gives affine interpolation since the test uses it at most once. The same holds for primary crossings. To give several blocks a common crossing rate, sample a fixed total uniformly from their union. In every construction only one of these two adjustments is needed at a time. Its size is the integral difference from a whole-block cost.
+\newpage
+
+\section{Proof of Theorem 1}
+For \(-1\le h\le2\) use the analytic argument of [1, pp. 6--7] and [2, p. 4]. For \(n\le7\) this meets the initial interval \(p\le n/(4(n-1))\) of [1]. It remains to cover \(2\le h\le9/4\). Use no primary crossings. By page 3, a constant block omitting \(k\) directions gives
+\[
+                      S\ge\frac{n(2+((n-k)\bmod 2))}{n-k}.
+\]
+For \(8\le n\le15\) use four blocks. For even \(n\) take omissions \((1,1,3,3)\) and increase the last count to 4. For odd \(n\) use \((2,2,4,0)\) and increase the last to 1. Initially the mean bound is at least 3. At the end it is smallest at \(n=14\) or \(15\) in the respective classes, where it exceeds \(13/4\) by substitution. Interpolate.
+
+\lead{General construction}
+Use \(C=2^j\) equal blocks. Choose a projection size \(K\ge j+1\) and give
+\[
+       r=\left\lfloor\frac{C(h-1)}{n-K-1}\right\rfloor
+\]
+blocks \(n-K\) omissions each. The rest need mean
+\(1+[C(h-1)-r(n-K-1)]/(C-r)\) between 1 and 2. Indeed the choices below have \(r\le5C/8\) and \(n-K-1<C/8\). Use counts 1 and 3 for even \(n\), 0 and 2 for odd \(n\), with at most one intermediate block. The ordinary scores are at least 3 except for a total loss of at most 1 before averaging.
+
+For \(16\le n<448\) take \(C=4096,\ K=13\). The special score is at least \(3n/13\). Thus
+\[
+ S\ge3+\tfrac3{13}(h-1-448/4096)-1/4096\ge1+h.
+\]
+For \(n\ge448\) take the least power \(C\ge128n\) and \(K=\max(36,j+1)\). Then \(n\ge K^2/3\), since for \(K>36\) one has \(n>2^{K-9}\). Lemma 5 gives special score at least \(3+67n/323\), so
+\[
+ S\ge3+\tfrac{67}{323}(h-1-1/128)-1/C\ge1+h.
+\]
+Both affine comparisons are tightest at \(h=9/4\). \hfill\qedsymbol
+\newpage
+\section{Three supporting lines}
+We need estimates for small special blocks in Theorem 2. A useful fact is that for a uniform sample of fixed size from a population of size \(l\) with \(i\) marked items, the expectation of a convex sequence evaluated at the marked count is convex in \(i\). Couple by marking the first \(i\) items. The second difference is zero unless both new items are sampled, in expectation by exchangeability. When both are sampled it is a second difference of the sequence.
+
+\lead{Six retained axes}
+We first improve the bound conditional on \(x=3,4\) for \(K=6,\ b\ge14\). In the link draw, first select 14 of the \(b\) links uniformly. If \(a'\) come from the given site, \(\E(a'/14)=a/b\). It therefore suffices to prove the following affine bounds at population size 14. In this paragraph set \(b=14\) and use \(a\) for the count there.
+
+For \(x=3\), \(u+3a/14\ge1\) by the union bound. Moreover
+\[
+ 6u+w+3a/14\ge213/91>7/3 .
+\]
+The expression is convex in \(a\), since the payoff \(6,1,0,0\) is convex. The minimum occurs at \(a=9\), by substitution at 8, 9 and 10 using page 3. Thus take \(A=1,\theta=4/3,c=3/b\) in Corollary 4 for the original population. With \(m=4\), \(\Delta=1/6\), we have \(4K\,\E[L\mid x]\ge10\).
+
+For \(x=4\), the same convexity argument gives
+\[
+ u+5a/28\ge155/182>5/6,\qquad
+ 6u+w+5a/28\ge240/143>5/3 .
+\]
+Check the adjacent differences at 2 and 8, respectively. Take \(A=\theta=5/6,\ c=5/(2b)\). Now \(m=3,\Delta=0\), so \(4K\,\E[L\mid x]\ge29/3\).
+
+\lead{Why the order matters}
+All these bounds use the same site masses for every link draw. Optimising the masses separately after observing the retained links would give the adversary information unavailable when it chose the prior. Page 4 exploits precisely this restriction.
+\newpage
+
+\section{From three local estimates to all dimensions}
+\claim{Lemma 7}{For \(n\ge42\) and \(K=5,6,7\), a constant experiment with no primary crossings satisfies \(S\ge ng_K-s_KD\), where}
+\[
+ (g_5,s_5)=(183/200,3/4),\qquad (g_6,s_6)=(163/200,3/5),
+ \qquad (g_7,s_7)=(3/5,1/2).
+\]
+\pf
+First take \(n=42\). For any convex lower bound \(f(x)\) on \(4K\,\E[L\mid x]\) put
+\[
+ B_f(b)=\frac{\sum_{x=0}^K f(x)\binom bx\binom{42-b}{K-x}}
+                   {K\binom{42}K}+s_K\frac{2b-42}{42}.
+\]
+It is convex by page 8. We need \(B_f\ge1+g_K\). Set \(f(0)=4K,\ f(1)=2K+2\) in all cases. For \(x\ge2\) start with
+\[
+ f(x)=\max\{2x,\ K+2+(K\bmod2),\ c_K-2x\},\qquad
+ (c_5,c_6,c_7)=(14,15,17).
+\]
+These are convex sequences below the bounds of page 3. For \(K=6,\ b\ge14\) use the stronger convex sequence
+\[
+      f(x)=\max\{2x,\ 29/3,\ 16-2x\}\qquad(x\ge2).
+\]
+At \(x=2\) use page 3, at 3 and 4 use page 8.
+
+Only adjacent differences are needed to verify the supporting lines. For \(K=5\), substitution at \(b=21,22,23\) gives the minimum \(28593/14924\) at 22. For \(K=7\) the minimum is \(31562/19721\) at 21. For \(K=6\) the stronger expression has minimum \(214775/118326\) at 21. The weaker expression decreases through 13, where its value is \(590279/318570\). These four fractions suffice.
+
+For \(n>42\), first project onto 42 uniform axes. Projecting again gives exactly the uniform \(K\)-axis law. The first projection retains \(b'\) links with \(\E[(2b'-42)/42]=D/n\). Average the bound on \(4\,\E L\), then multiply by \(n\) and subtract \(n\). \hfill\qedsymbol
+\newpage
+
+\section{Controlling the crossing edges}
+Use one or two special blocks. A block of type \(K\) has depth \(K-1\), weight \(y_K=2^{1-K}\), no additional internal measurements and no primary crossings. Split the remaining parts to depth 9. Such a partition exists for the choices below. For instance, for types 6 and 7 take disjoint prefixes of lengths 5 and 6. Define
+\[
+ \rho=1-\sum y_K,\quad B=\sum y_K s_K,\quad A=\rho-B,\]\[
+ H=\sum y_K(n-K),\quad G=\sum y_Kg_K,\quad
+ T=nG+2A-1-H .
+\]
+
+\lead{Moving below \(H\)}
+In the ordinary blocks take all internal edges and a fraction \(v/(2\rho)\) of the crossings. Then \(h=H-v\). Without crossings the ordinary constant experiment gives \(S\ge\max(D,2)\). With all crossings measured it gives \(S\ge-D\) regardless of its internal measurements. Indeed, for each positive primary axis the two possible exterior branches are clean and their signed masses sum to one. The two positive parts sum to at least one, whence \(4n\,\E L\ge2(n-b)\). By Lemmas 6 and 7,
+\[
+ S\ge nG-BD+(\rho-v/2)\max(D,2)-(v/2)D
+     \ge nG+2(A-v)
+\]
+for \(0\le v\le A\), since the minimum occurs at \(D=2\). Thus \(0\le v\le\min(A,T)\) suffices.
+
+\lead{Moving above \(H\)}
+Now omit an average of \(t=(h-H)/\rho\) internal directions in ordinary blocks and take no primary crossings. For \(0\le t\le2\) the ordinary average is at least \(\max(D,L_0)\), with
+\[
+ L_0=\begin{cases}
+ 2+(1+3/n)t-1/(256\rho)&0\le t\le1,\\
+ 3-1/(256\rho)&1<t\le2 .
+ \end{cases}
+\]
+For even \(n\), mix 0 and 1 omissions below 1, then 1 and 3. For odd \(n\) mix 0 and 2, using \(3n/(n-2)\ge3+6/n\). Interpolate in at most one depth-nine block. Its parity bound can lose less than 2 from the line joining the prescribed endpoints. Minimising at \(D=L_0\) yields \(S\ge nG+A L_0\).
+\newpage
+
+\section{Joining the intervals}
+For \(n\le42\), \(39n/512-1\le9/4\), so Theorem 1 proves Theorem 2 directly. Let \(43\le n\le95\). Use subscripts \(6,67,5\) for the designs with special types \(\{6\},\{6,7\},\{5\}\), respectively. The target endpoint is \(h=39n/512-1\).
+
+\lead{The common interval}
+For all three designs page 10 covers
+\[
+                            H-T\le h\le H+\rho .
+\]
+Indeed \(0<T\le A\). Above \(H\) the slack for \(0\le t\le1\) is at least
+\[
+                 T-1/256+(3A/n-B)t .
+\]
+Here \(T\) decreases with \(n\). At \(n=95\) its three values in the stated order are \(689/1280,\ 9/1280,\ 377/640\). For the first two designs \(3A/95>B\). For the third, \(T>B+1/256\) suffices. The inequalities \(T\le A\) follow at \(n=43\).
+
+\lead{No gap}
+For the first design one can go further, through \(H_{67}\). In fact \(H_{67}-H_6=(n-7)/64\le2\rho_6\), and the \(t>1\) bound gives sufficient slack because
+\[
+ T_6+A_6-1/256-(H_{67}-H_6)\ge7/64 .
+\]
+The remaining comparisons are
+\[
+ H_6-T_6\le2871/1280<9/4,\qquad
+ H_5-T_5-H_{67}\le563/640<61/64=\rho_{67},
+\]
+\[
+                  H_5+\rho_5-(39n/512-1)\ge167/512 .
+\]
+Each comparison is affine and tightest at \(n=95\). The three intervals therefore join Theorem 1 to the desired endpoint. Theorem 2 follows. \hfill\qedsymbol
+
+\lead{A further interval for \(96\le n\le140\)}
+Use type 5 alone. Its \(T=35/32-17n/3200\) stays between \(7/20\) and \(3/5\), which suffices through \(H+\rho\). The second case on page 10 reaches \(H+T+A-1/256\), since \(T+A-1/256<2\rho\). This last endpoint exceeds \(39n/512-1\) even at \(n=140\), where the difference is smallest. Converting \(H-T\) to \(p\) gives the analytic interval
+\[
+             473/1024\le p\le(2983n+1300)/(6400n) .
+\]
+
+\lead{What is still missing}
+At \(n=96\) the slack \(T_{67}\) becomes negative. This is a failure of a sufficient estimate. No lower bound above the pair value follows. More generally the desired endpoint grows linearly with \(n\), while the interval of Theorem 1 has fixed width in \(h\). A proof for the full first half must overcome this separation or use a different argument.
+\newpage
+\section{A limit of growing projections}
+Consider the block designs of page 6, including mixtures with the same budget. Conditional on the design, sample a block by its volume. Let \(K\) be its number of retained axes, including the primary one. Interpret a partially read direction by its affine mixture of two adjacent counts. Take uniform crossing samples, independently of the remaining internal choices given their rates. A common fixed crossing count shared by ordinary blocks is allowed.
+
+\claim{Theorem 8}{An obstruction for decomposability.}
+Suppose \(p_n=q_n/M\to p<1/2\) and for each fixed \(c\) the total expected weight of blocks with \(K\le c\) tends to zero. Then for all sufficiently large \(n\) these batch laws fail to attain \((1-p_n)/2\), even with their best answer rules.
+
+\lead{A necessary condition}
+Use the symmetric laws of page 2. In a realisable tree where every positive vertex has a link, put \(z=(1-p_n)/2\). If worst error is at most \(z+e\), compare any positive parent with one negative leaf. On missing their link both inputs give identical observations. The probability of answering negative at the parent while missing that link is at least \(2z-(z+e)=z-e\). Thus the probability of answering negative there while measuring that link is at most \(2e\).
+
+Write \(C\) for the probability that a distinguished positive hub belongs to a clean component. In a dirty component its answer also applies to a parent of some measured link. A union bound over the \(b\) links gives
+\[
+                            z-e\le C+2be .                    \tag{2}
+\]
+In particular attaining the pair bound requires \(C\ge z\). This is the argument of [2, p. 7] applied to a different tree and a larger class of laws.
+
+\lead{A path with an endpoint hub}
+Choose integers \(k_n\to\infty\), \(k_n\le n\), so that the weight with \(K<k_n\) is \(o(1)\). Such a slowly increasing sequence exists by the hypothesis. Choose \(t\) of the same parity as \(n\) within two of \(n/\sqrt{k_n}\). Set \(l=(n-t)/2\). Take a positive path of \(l\) edges starting at the hub. Put \(t\) links at the hub and one at each other site. Then \(b=l+t\le n-2\) eventually, so [1] realises the test. Give unit mass to the hub and zero elsewhere. Now \(\E L=C\).
+\newpage
+
+\section{A finite lower bound on occupancy}
+Fix \(K\). The chance that none of the \(t\) hub links survives projection is at most \(\eta=(1-t/n)^K\). Let \(U\) count projected nonhub sites with at least one retained link. When the primary crossings are all missed, page 3 gives
+\[
+                  4C\le2-2\E U/K+2\eta+2/K .                \tag{3}
+\]
+Indeed each unoccupied nonhub site contributes exactly one to \(\ell\), through its branch toward the hub. An occupied one contributes zero. The hub contributes at most \(K\) if unoccupied and at most one otherwise. Use \(x+m-1=K\).
+
+\lead{A subsequence of alternating letters}
+Order the path edges and their links in the sequence
+\[P_1,L_1,P_2,L_2,\ldots,P_l,L_l,\]
+where \(P_i\) is the edge leading to site \(i\) and \(L_i\) its link. A contracted nonhub site starts at a retained \(P\) and ends before the next retained \(P\). Thus consecutive \(P,L\) pairs in the retained subsequence count \(U\) exactly.
+
+Write \(d=2l=n-t\), \(\tau=t/n\) and \(\alpha=K/n\). Given that \(r\) of the \(d\) letters survive, their positions are uniform. For \(r\ge2\) the skipped counts are a uniform weak composition of \(d-r\) into \(r+1\) gaps. For each internal gap the probability \(p_i\) of skipping \(i\) positions is \(\binom{d-i-1}{r-1}/\binom dr\). Thus
+\[
+ \frac{p_{i+1}}{p_i}=\frac{d-r-i}{d-1-i}\le\frac{d-r}{d-1}.
+\]
+Pair even gaps with the following odd gaps. A change of letter occurs on an even gap, with probability at least \((d-1)/(2d-r-1)\). The counts of the two kinds of changes differ by at most one. Hence
+\[
+ 2\E[U\mid r]\ge\frac{(r-1)(d-1)}{2d-r-1}-1 .
+\]
+This holds also for \(r=0,1\). The right side is convex in \(r\), so use \(\E r=Kd/n\). With \(a=(d-1)/(2d-1-Kd/n)\), we obtain
+\[
+ 2\E U/K\ge (1-\tau-1/K)a-1/K
+   \ge\frac1{2-\alpha}-\tau-\frac2K-\frac1{d-1}.            \tag{4}
+\]
+Indeed \(a\le1\) and \(0\le 1/(2-\alpha)-a\le1/(d-1)\).
+\newpage
+
+\section{The deficit after mixing}
+\lead{Proof of Theorem 8, continued}
+With all primary crossings measured, a hub inside the facet is dirty whenever a hub link survives. Outside, a measured primary link makes the whole exterior dirty. Thus \(C\le(n-b)/(2n)+\eta\), giving \(4C\le1-\tau+2\eta\). At zero crossings combine (3) and (4). Since \(f(\alpha)=2-1/(2-\alpha)\ge1\), interpolation yields at every crossing rate
+\[
+              4C\le f(\alpha)+\tau+1/(d-1)+4/K+2(1-\tau)^K .
+\]
+
+Average over the blocks and the mixture by Lemma 6. The cost identity gives
+\(\E\alpha=2p_n+(1-2\E\lambda)/n\). On \([0,1]\), \(f\) is concave with derivative of magnitude at most one. Thus for \(p_n\le1/2\), Jensen's inequality gives the following finite estimate for any \(1\le t\le n-4\) of the same parity as \(n\),
+\[
+ \begin{aligned}
+ 4(z-C)&\ge\frac{(1-2p_n)^2}{2-2p_n}-E_n,\\
+ E_n&=\tau+1/n+1/(d-1)+4\E(1/K)+2\E[(1-\tau)^K] .
+ \end{aligned}                                                \tag{5}
+\]
+With the choice of page 12, \(\tau\to0\) and \(k_n\tau\to\infty\). On \(K\ge k_n\) the final two terms vanish uniformly. The complementary probability tends to zero, so \(E_n\to0\). Equation (2) forces strictly positive excess risk for large \(n\). \hfill\qedsymbol
+
+\lead{A finite example}
+Take \(n=10^6,\ p_n=47/100,\ t=1000\). If every block has \(K\ge10000\), then \((999/1000)^{10000}<1/20000\) and (5) gives \(4(z-C)>9/5000\). Thus the excess risk is greater than \(9/[20000(1+2b)]\), with \(b=500500\).
+
+\lead{Consequence}
+At fixed limiting density below half, optimal designs of this form would have to keep a positive fraction of their weight on projections of bounded size. Otherwise one could take a subsequence satisfying the hypothesis. This obstruction does not apply to unrestricted sampling schemes or to the shrinking band of Theorem 1. It gives no constant lower bound on excess risk.
+\newpage
+
+\section{What can be checked directly}
+\lead{A budget from the previous gap}
+In dimension 80 the following budget measures about \(46.5\%\) of the edges.\[q=22486020244832102649534873.\] Then \(h\) is close to \(4.6\). Use one type-5 block. Its weight is \(1/16\), so \(H=75/16\) and \(T=107/160\). Read every internal edge of the ordinary blocks, including the splits, and a fraction \((H-h)/(2\rho)\) of their primary crossings. This is between zero and one and the required crossing count is an integer. The guaranteed error is exactly \((M-q)/(2M)\), about \(26.75\%\). The old upper bound was \(551/2048\).
+
+\lead{Reproducibility}
+From the repository root run
+\begin{center}
+\small\code{python3 studies/branch-weights/code/check.py}
+\end{center}
+The program checks the scalar inequalities using rational numbers. The supporting-line checks evaluate neighbouring differences rather than minimising over dimensions, schedules or trees. A separate seeded test in \code{stress.py} checks the block identity on signed trees and the path bound by direct sampling. The proofs do not depend on the test outcomes.
+
+\lead{Dependencies}
+The tree reduction, the initial interval and the midpoint are from [1]. The parity bound and the old analytic upper band are from [2]. The elementary occupancy bound is from [3]. Only the full-range corollary adds the finite prefix certificates of [2].
+
+\begingroup\small\raggedright
+\textbf{Status.} Research draft for independent review. The results make no priority claim. The general conjecture is open.\par
+\textbf{Contributions.} Artem Prianishnikov initiated and directed the project, proposed randomised tests and requested a dimension-independent argument. OpenAI's ChatGPT developed the mathematics, wrote and ran the checks and prepared this note.\par
+\textbf{[1]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/cube-risk}{\emph{A finite formula for the minimax error on cube orientations}}, Square Sinks, study 04, pp. 2--3 and 6--7.\par
+\textbf{[2]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/half-cube}{\emph{Half Cube}}, Square Sinks, study 05, pp. 2--6.\par
+\textbf{[3]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/link-counts}{\emph{Counting links in a random projection}}, Square Sinks, study 06, Lemma 3, pp. 3--4.
+\endgroup
+\end{document}

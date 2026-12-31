@@ -24,6 +24,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: quick full pairs five risk lab
 
 quick:
+	$(PYTHON) studies/branch-weights/code/check.py
 	$(PYTHON) studies/link-counts/code/stress_links.py
 	$(PYTHON) examples/three_bit.py
 	$(PYTHON) studies/before-the-profile/reproduce.py --quick
@@ -69,4 +70,9 @@ links:
 	$(PYTHON) studies/link-counts/code/verify.py
 	$(PYTHON) studies/link-counts/code/stress_links.py
 
-coverage: half links
+.PHONY: branches
+branches:
+	$(PYTHON) studies/branch-weights/code/check.py
+	$(PYTHON) studies/branch-weights/code/stress.py
+
+coverage: half links branches

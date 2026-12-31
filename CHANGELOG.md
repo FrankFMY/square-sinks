@@ -1,5 +1,11 @@
 # Square Sinks releases
 
+## Working draft after v0.3 · 31 December 2026
+
+[Weighted branches](studies/branch-weights/README.md) adds an analytic interval near one half for every dimension, covers the interval from 473/1024 to 1/2 through dimension 95 and extends the prefix for dimensions 96–140. With the earlier finite certificates the full first half is now covered through dimension 95. The first unresolved interval in the reported coverage is in dimension 96.
+
+The path argument in Theorem 8 rules out a class of growing projections at fixed densities below half. The general conjecture remains open. The Python and first-half HTML calculators include these results. The old papers and certificate files are preserved. Run `make branches` to check the new scalar arguments and seeded examples.
+
 ## v0.3 · 31 December 2026
 
 [Compare against v0.2](https://github.com/FrankFMY/square-sinks/compare/v0.2...v0.3)

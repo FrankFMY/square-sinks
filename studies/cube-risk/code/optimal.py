@@ -55,7 +55,7 @@ def generic_bounds(n,q):
     upper=delta*F(n*v,n*v+2*m)
     if 2*q<=M:
         # A smaller exact batch can be padded, ignoring the extra observations.
-        prefix=min(q,473*M//1024)
+        prefix=min(q,prefix_end(n)*M//1)
         upper=min(upper,F(M-prefix,2*M))
     return lower,upper
 
@@ -124,18 +124,25 @@ def known():
     return rows
 
 
+def prefix_end(n):
+    """Guaranteed low-budget endpoint, combining studies 05 and 07."""
+    if n <= 95:
+        return F(1,2)
+    if n <= 140:
+        return F(2983*n+1300,6400*n)
+    return F(473,1024)
+
+
 @cache
 def upper_band(n):
     """Lower endpoint of the certified band ending at one half."""
-    if n <= 79:
+    if n <= 95:
         return F(0)
     if n <= 100:
         path=DATA.parents[1]/'link-counts'/'data'/'coverage.csv'
         with path.open() as src:
             return next(F(row['band_start']) for row in csv.DictReader(src) if int(row['n'])==n)
-    j=(n-1).bit_length()
-    K=j+1+j%2
-    return F(n-3-F(1,2*K),2*n)
+    return F(4*n-13,8*n)
 
 
 def fast(n,q):
@@ -152,15 +159,17 @@ def fast(n,q):
         return d/2,'complete or single boundary'
     if (n-1)*(1<<n)//4<=q<=M//2:
         return d/2,'facet and cut'
-    if n<=7 and face_cut(n)<q<M//2:
-        return d/2,'prefix-mask certificate'
     if quarter_band(n,q):
         return d/2,'codimension-two face'
     if q<(1<<n)//4:
         return d/2,'codimension-three face'
     if 2*q<=M:
-        if n<=49 or 1024*q<=473*M:
+        if 8*n*q>=(4*n-13)*M or (n<=95 and 1024*q>=473*M):
+            return d/2,'weighted branch theorem'
+        if 1024*q<=473*M:
             return d/2,'half-cube certificate'
+        if q<=M*prefix_end(n):
+            return d/2,'type-5 interval'
         if q>=upper_band(n)*M:
             return d/2,'link-count bound'
         # No first-half shortcut applies. Skip the sparse-omission tests.

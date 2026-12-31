@@ -10,7 +10,7 @@ How well can we decide whether a unique-sink orientation of a labelled Boolean c
 - [Exact games](data/games.csv) · [designs and dual witnesses](data/games.json) · [prefix constructions](data/prefix.csv) · [five-dimensional curve](data/q5.csv)
 - [Earlier project release](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) · the order of information differs from the earlier query model
 
-> **v0.3 update.** The original PDF records the results of study 04. The [next study](../half-cube/README.md) and [link-count bounds](../link-counts/README.md) extend the exact first half through dimension 79. The Python shortcut and offline calculator include these extensions. Keep the sibling directory `studies/link-counts/data` available for dimensions 80–100.
+> **Historical v0.3 update.** The original PDF records the results of study 04. The [next study](../half-cube/README.md) and [link-count bounds](../link-counts/README.md) extend the exact first half through dimension 79. [Study 07](../branch-weights/README.md) extends coverage through dimension 95. The Python shortcut includes these results. Keep the sibling directory `studies/link-counts/data` available for dimensions 96–100.
 
 ## Main results of the original note
 

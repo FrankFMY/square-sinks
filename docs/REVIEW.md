@@ -8,15 +8,16 @@ Fix a dimension n ≥ 3. Let M = n · 2ⁿ⁻¹ be the number of cube edges. The
 
 **Conjecture.** The minimax error equals (M − q)/(2M) for every integer q between 0 and M/2.
 
-The former dimension-eight gap in v0.2 is resolved. In particular $R_8(301)=723/2048$. The [projection certificates](../studies/half-cube/README.md) give the prefix through $473/1024$ in all dimensions. The [link-count proof](../studies/link-counts/docs/Link-Counts.pdf) extends the band near one half. With the additional [rational schedules](../studies/link-counts/data/schedules.json), the full first half is covered up to dimension 79.
+The former dimension-eight and dimension-80 gaps are resolved. [Study 07](../studies/branch-weights/docs/Branch-Weights.pdf) reaches the interval from $473/1024$ to $1/2$ analytically through dimension 95 and extends the interval near one half for all $n\ge3$. The [projection certificates](../studies/half-cube/README.md) still give the earlier prefix. The combined result for every budget through dimension 95 therefore has a computer-assisted part.
 
-The first remaining gap in our results occurs for $n=80$ and $473/1024 < q/M < 134564197/286560736$. One example is $q=22486020244832102649534873$, close to 46.5% of the edges. The risk is between $(M-q)/(2M)$ and $551/2048$. The upper bound follows by padding the earlier prefix and ignoring the extra observations. A matching design with a verified decision rule or a lower bound strictly above the pair bound would decide this instance. A failure of one family of designs alone cannot refute the conjecture.
+The first remaining gap in the reported ranges is at $n=96$ and $71917/153600 < q/M < 17431949333/36878459072$. The left endpoint comes from study 07, page 11. The right endpoint comes from the [study 06 schedule](../studies/link-counts/data/coverage.csv). At $q=1787387346321803456110351519580$, about 47% of the edges, we obtain an interval from about 26.50% to 26.59% by ignoring observations beyond the extended prefix for the upper bound.
 
-Three points are especially useful for review.
+Four points are especially useful for review.
 
-1. Does the component marking rule on page 5 of [study 05](../studies/half-cube/docs/Half-Cube.pdf) preserve equal probabilities when a projected component has multiple exits?
-2. Check the pruning, branch charges and population balancing in Lemma 3 on pages 3–4 of [study 06](../studies/link-counts/docs/Link-Counts.pdf). Can the occupancy bound be sharpened for large projections?
-3. Is there a construction reaching the prefix without a finite list of projected masks? A counterexample must address all admissible batch laws. The obstruction in study 05 applies only to a particular law.
+1. In [study 07, pp. 3–5](../studies/branch-weights/docs/Branch-Weights.pdf), is the conditional draw of links applied with the same masses throughout? Does the degree penalty cover every signed branch pattern?
+2. In Lemma 6, can a primary crossing affect two different blocks when the two blocks have unequal depths? The proof assigns the exterior contribution to the block of the unique interior endpoint.
+3. In Theorem 8, check the occupancy count on a retained subsequence and the limit as the retained fraction tends to zero. This argument excludes a class of designs. A counterexample to the conjecture must address **every** admissible batch law.
+4. Is there a construction reaching the initial range without finite projection certificates? Can a nonvanishing fraction of bounded projections be combined with a design outside the obstruction in Theorem 8?
 
 [Track the conjecture in issue 1](https://github.com/FrankFMY/square-sinks/issues/1).
 
