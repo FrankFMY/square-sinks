@@ -6,6 +6,8 @@
 
 How accurately can we test decomposability when we must choose the measurements before seeing the free square profile? Let $M=n2^{n-1}$, let $q$ count measured edges and put $p=q/M$. Two opposite answers can differ on just one edge. The least frequently queried edge is missed with probability at least $1-p$, giving the lower bound $(1-p)/2$ on the worst-case error.
 
+> [Study 08](../white-regions/README.md) supersedes the coverage below. It reaches 114 analytically and 119 using the earlier prefix. This note retains the original results of study 07.
+
 ## Where the lower bound is attained
 
 | Dimension | Interval in $p$ | Proof |
@@ -38,7 +40,7 @@ python3 studies/cube-risk/code/optimal.py 80 22486020244832102649534873
 python3 studies/cube-risk/code/optimal.py 96 1787387346321803456110351519580
 ~~~
 
-The first example has exact error about 26.75%. For the second, the known interval runs from about 26.50% to 26.59%.
+The first example has exact error about 26.75%. For the second, study 07 gave an interval of about 26.50% to 26.59%. The updated calculator now gives an exact value near 26.50%.
 
 - [check.py](code/check.py) verifies the rational inequalities, adjacent slopes, overlap margins and integral query count for the example on page 15. It also checks the finite obstruction on page 14. It reads no stored certificates.
 - [stress.py](code/stress.py) independently builds 5,000 local examples, 2,000 signed trees with unequal block depths and 1,000 path examples using seed 31072026. These checks can expose mistakes. They do not prove the general statements.

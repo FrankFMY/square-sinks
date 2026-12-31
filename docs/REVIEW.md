@@ -8,16 +8,16 @@ Fix a dimension n ≥ 3. Let M = n · 2ⁿ⁻¹ be the number of cube edges. The
 
 **Conjecture.** The minimax error equals (M − q)/(2M) for every integer q between 0 and M/2.
 
-The former dimension-eight and dimension-80 gaps are resolved. [Study 07](../studies/branch-weights/docs/Branch-Weights.pdf) reaches the interval from $473/1024$ to $1/2$ analytically through dimension 95 and extends the interval near one half for all $n\ge3$. The [projection certificates](../studies/half-cube/README.md) still give the earlier prefix. The combined result for every budget through dimension 95 therefore has a computer-assisted part.
+[Study 08](../studies/white-regions/docs/White-Regions.pdf) gives a table-free argument through dimension 114. Including the earlier [projection certificates](../studies/half-cube/README.md) gives complete first-half coverage through 119. The first interval left in the combined results is at $n=120$ and $7213/15360 < q/M < 1442797/3072000$. At $q=37454594446814540087197521292106693345$ the error lies between 26.518579% and 26.520183%, rounded outward.
 
-The first remaining gap in the reported ranges is at $n=96$ and $71917/153600 < q/M < 17431949333/36878459072$. The left endpoint comes from study 07, page 11. The right endpoint comes from the [study 06 schedule](../studies/link-counts/data/coverage.csv). At $q=1787387346321803456110351519580$, about 47% of the edges, we obtain an interval from about 26.50% to 26.59% by ignoring observations beyond the extended prefix for the upper bound.
+Suggested independent checks follow the argument in study 08.
 
-Four points are especially useful for review.
-
-1. In [study 07, pp. 3–5](../studies/branch-weights/docs/Branch-Weights.pdf), is the conditional draw of links applied with the same masses throughout? Does the degree penalty cover every signed branch pattern?
-2. In Lemma 6, can a primary crossing affect two different blocks when the two blocks have unequal depths? The proof assigns the exterior contribution to the block of the unique interior endpoint.
-3. In Theorem 8, check the occupancy count on a retained subsequence and the limit as the retained fraction tends to zero. This argument excludes a class of designs. A counterexample to the conjecture must address **every** admissible batch law.
-4. Is there a construction reaching the initial range without finite projection certificates? Can a nonvanishing fraction of bounded projections be combined with a design outside the obstruction in Theorem 8?
+1. On pp. 3–4, can an adjacent special region change a component's exit count? Check projected sites containing negative leaves and the sign of the exterior correction in (4).
+2. On p. 5, verify the degree inequality for arbitrary signed masses, including ties for maximum degree. Can the degree estimate be strengthened after averaging the projection?
+3. On pp. 6–8, check that the first draw of links takes place after fixing all masses. Verify convexity at the join to the improved terms and the neighbouring supporting slopes.
+4. On pp. 9–11, check the exact cost of a partially sampled direction and both carries in the binary partition. Are there dimension-independent alternatives to the final overlap?
+5. On p. 12, test the necessity of the white exit conditions outside the exceptional event. Could correlations between axes avoid this obstruction and also the distinct obstruction in [study 07, Theorem 8](../studies/branch-weights/docs/Branch-Weights.pdf)? A refutation must address every admissible law.
+6. In Theorem 7, verify the uniform placement of each spoke's tip direction after conditioning on its starting edge. Can one strengthen the union bound using correlations between neighbouring sites? Check the parity construction on p. 15 against the feasible upper bound at the same budget.
 
 [Track the conjecture in issue 1](https://github.com/FrankFMY/square-sinks/issues/1).
 

@@ -2,7 +2,7 @@
 
 **How much does it cost to choose measurements before you know what to look for?**
 
-[Русский обзор](docs/README.ru.md) · [Latest proof](studies/branch-weights/docs/Branch-Weights.pdf) · [General formula](studies/cube-risk/docs/Cube-Risk.pdf) · [Reproduce the results](#reproduce-the-results) · [Review questions](docs/REVIEW.md) · [Version history](CHANGELOG.md)
+[Русский обзор](docs/README.ru.md) · [Latest proof](studies/white-regions/docs/White-Regions.pdf) · [General formula](studies/cube-risk/docs/Cube-Risk.pdf) · [Reproduce the results](#reproduce-the-results) · [Review questions](docs/REVIEW.md) · [Version history](CHANGELOG.md)
 
 Suppose an unknown orientation of a Boolean cube has exactly one sink in each face. You will be given the sinks of all labelled squares for free. You can also measure the directions of a limited number of edges. Can you decide whether every face of positive dimension has an axis along which all its arrows agree?
 
@@ -20,20 +20,21 @@ The cube is fixed before the algorithm draws its random choices. The square data
 
 For edges chosen **before** the square data, let $M=n2^{n-1}$, $q$ be the number of measured edges and $m=M-q$. The error $R_n(q)$ is the smallest possible worst-case error when deciding decomposability.
 
-**For dimensions 3 through 95, every budget up to half of the edges has a simple answer.** The optimal error is half the fraction of edges left unread.
+**For dimensions 3 through 114, an analytic proof covers every budget up to half the edges.** The optimal error is half the fraction of edges left unread.
 
-$$R_n(q)=\frac{M-q}{2M},\qquad 3\le n\le95,\quad 0\le q\le M/2.$$
+$$R_n(q)=\frac{M-q}{2M},\qquad 3\le n\le114,\quad 0\le q\le M/2.$$
 
 Two inputs can have the same square sinks and disagree on the answer after reversing a single edge. If that edge is missed, no decision can distinguish the pair. The challenge is attaining the resulting lower bound for all inputs with the same random sampling strategy.
 
 | Domain | Result | Evidence |
 | --- | --- | --- |
-| Every $n\ge3$ | Exact for $0\le q/M\le473/1024$ | [Projection certificates, pp. 5–6](studies/half-cube/docs/Half-Cube.pdf) |
-| Every $n\ge3$ | Exact from $\max(0,1/2-13/(8n))$ to $1/2$ | [Analytic proof, pp. 2–7](studies/branch-weights/docs/Branch-Weights.pdf) |
-| $3\le n\le95$ | The entire interval from $473/1024$ to $1/2$ follows analytically. Combining it with the first row covers every budget up to half. | [Study 07, pp. 8–11](studies/branch-weights/docs/Branch-Weights.pdf) |
-| $96\le n\le140$ | The low-budget range extends to $(2983n+1300)/(6400n)$. | [Single special block, p. 11](studies/branch-weights/docs/Branch-Weights.pdf) |
+| Every $n\ge3$ | $0\le q/M\le7/16$ | [White regions, pp. 2–5](studies/white-regions/docs/White-Regions.pdf) |
+| Every $n\ge3$ | $15/32-1/40000\le q/M\le15/32$ | [Five retained axes, pp. 6–11](studies/white-regions/docs/White-Regions.pdf) |
+| Every $n\ge3$ | $\max(0,1/2-13/(8n))\le q/M\le1/2$ | [Branch weights, pp. 2–7](studies/branch-weights/docs/Branch-Weights.pdf) |
+| $3\le n\le114$ | Every budget up to half | [Analytic argument, study 08](studies/white-regions/README.md) |
+| $115\le n\le119$ | Every budget up to half | Study 08 plus [finite projection certificates](studies/half-cube/README.md) up to $473/1024$ |
 
-**Open problem.** The first interval left in our combined results is in dimension 96, with $71917/153600 < q/M < 17431949333/36878459072$ (about 46.82% to 47.27%). The formula on the whole first half in arbitrary dimension remains a conjecture. [Theorem 8](studies/branch-weights/docs/Branch-Weights.pdf) rules out one class of block designs at fixed densities below half. [Review the argument](docs/REVIEW.md) or [discuss the conjecture](https://github.com/FrankFMY/square-sinks/issues/1).
+**Open problem.** The first interval left in the combined results is in dimension 120, with $7213/15360 < q/M < 1442797/3072000$. The formula on the whole first half in arbitrary dimension remains a conjecture. [Theorem 8 of study 07](studies/branch-weights/docs/Branch-Weights.pdf) and [Theorem 3 of study 08](studies/white-regions/docs/White-Regions.pdf) exclude two specific families of sampling strategies. [Study 08, Theorem 7](studies/white-regions/docs/White-Regions.pdf) also gives a necessary condition for any batch law, using the measured degrees of neighbouring vertices. [Review the argument](docs/REVIEW.md) or [discuss the conjecture](https://github.com/FrankFMY/square-sinks/issues/1).
 
 ### Beyond half the edges
 
@@ -51,14 +52,15 @@ Two inputs can have the same square sinks and disagree on the answer after rever
 | 05 · Half Cube | How far can small projections certify the linear rule? | [8 pages](studies/half-cube/docs/Half-Cube.pdf) | [Projection weights and checks](studies/half-cube/README.md) |
 | 06 · Link Counts | Can we work with link counts instead of listing trees? | [6 pages](studies/link-counts/docs/Link-Counts.pdf) | [Rational intervals and verifier](studies/link-counts/README.md) |
 | 07 · Branch Weights | Which budgets can be handled without a table, and why can growing projections fail? | [15 pages](studies/branch-weights/docs/Branch-Weights.pdf) | [Analytic bounds and checks](studies/branch-weights/README.md) |
+| 08 · White Regions | What if we measure half of each boundary? | [15 pages](studies/white-regions/docs/White-Regions.pdf) | [Proof checks and counterexample for one law](studies/white-regions/README.md) |
 
 **Offline calculators in Russian.** Download the raw HTML file and open it locally with JavaScript enabled.
 
-- [Half-Cube-Lab.html](studies/half-cube/docs/Half-Cube-Lab.html) covers the first half in dimensions 3–128 and highlights unresolved intervals.
+- [Half-Cube-Lab.html](studies/half-cube/docs/Half-Cube-Lab.html) covers the first half in dimensions 3–128 and has a switch to use analytic proofs alone.
 - [Cube-Risk-Lab.html](studies/cube-risk/docs/Cube-Risk-Lab.html) accepts every budget in dimensions 3–30 and distinguishes exact values from bounds.
 - [Five-Bit-Lab.html](studies/five-bit-curve/docs/Five-Bit-Lab.html) compares optimal and uniform sampling at every five-dimensional budget.
 
-## Try four budgets
+## Try five budgets
 
 Use Python 3.10+ and the standard library from the repository root.
 
@@ -67,9 +69,10 @@ python3 studies/cube-risk/code/optimal.py 6 188
 python3 studies/cube-risk/code/optimal.py 8 301
 python3 studies/cube-risk/code/optimal.py 80 22486020244832102649534873
 python3 studies/cube-risk/code/optimal.py 96 1787387346321803456110351519580
+python3 studies/cube-risk/code/optimal.py 120 37454594446814540087197521292106693345
 ```
 
-The first answer is **11/864**. The second is now exactly **723/2048**, resolving an example from v0.2. The third is now exact at approximately **26.75%**, resolving the dimension-80 example from v0.3. The fourth gives bounds of approximately **26.50% to 26.59%**. To reconstruct the six-dimensional game from scratch, run `python3 studies/cube-risk/code/solve.py 6 4`. Its second argument counts *omitted* edges.
+The first answer is **11/864**. The second is now exactly **723/2048**, resolving an example from v0.2. The third is now exact at approximately **26.75%**, resolving the dimension-80 example from v0.3. The fourth now has exact error about **26.50%**. The fifth gives bounds of approximately **26.518579% to 26.520182%**. To reconstruct the six-dimensional game from scratch, run `python3 studies/cube-risk/code/solve.py 6 4`. Its second argument counts *omitted* edges.
 
 ## The original experiment
 
@@ -106,7 +109,7 @@ make quick
 make full
 ```
 
-The integrity check uses SHA-256. The quick checks use Python only. The full run includes the original census, both five-dimensional certificate searches, 35 general games, the projection and link-count certificates, the new branch inequalities and both calculator tests. Use Linux with GNU Make, Python 3.10+, GCC with C++17 and Node.js 18+. Use normal Python with assertions enabled. See the [reproduction guide](docs/REPRODUCE.md) for individual commands and the distinction between discovery and verification.
+The integrity check uses SHA-256. The quick checks use Python only. The full run includes the original census, both five-dimensional certificate searches, 35 general games, the projection and link-count certificates, the branch and white-region inequalities and both calculator tests. Use Linux with GNU Make, Python 3.10+, GCC with C++17 and Node.js 18+. Use normal Python with assertions enabled. See the [reproduction guide](docs/REPRODUCE.md) for individual commands and the distinction between discovery and verification.
 
 | Dimension | Labelled USOs | Distinct square lists | Lists with both decomposable and non-decomposable completions | Lists requiring two adaptive queries for decomposability |
 | ---: | ---: | ---: | ---: | ---: |
@@ -121,4 +124,4 @@ The orientation totals are established counts. The finite checks test the argume
 
 [Artem Prianishnikov](https://github.com/FrankFMY) initiated and directed the project, proposed randomised tests and requested repeated checks. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the experiments and prepared the text and figures. The verification scripts are included so that readers can evaluate the results directly.
 
-For [study 07](studies/branch-weights/README.md), cite the commit and theorem alongside the [repository metadata](CITATION.cff). The latest tagged snapshot is [v0.3](https://github.com/FrankFMY/square-sinks/releases/tag/v0.3). Earlier snapshots remain available in [v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) and [v0.2](https://github.com/FrankFMY/square-sinks/releases/tag/v0.2).
+For [study 07](studies/branch-weights/README.md) or [study 08](studies/white-regions/README.md), cite the commit and theorem alongside the [repository metadata](CITATION.cff). The latest tagged snapshot is [v0.3](https://github.com/FrankFMY/square-sinks/releases/tag/v0.3). Earlier snapshots remain available in [v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) and [v0.2](https://github.com/FrankFMY/square-sinks/releases/tag/v0.2).

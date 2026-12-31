@@ -2,6 +2,10 @@
 
 ## Working draft after v0.3 · 31 December 2026
 
+[White regions](studies/white-regions/README.md) extends the analytic first half through dimension 114 and the combined result through 119. It gives a degree bound for boundary sampling, a strengthened projection bound and a path obstruction for a single small white region. A separate necessary condition applies to arbitrary batch laws and excludes a parity construction at the open budget. The first gap in the reported ranges moves to dimension 120. Run `make gates` to reproduce the new checks. The first-half calculator now has an analytic-only switch. The command-line tool can use several disjoint intervals and finds an induced-edge prefix in one pass over its bits.
+
+### Earlier update on the same day
+
 [Weighted branches](studies/branch-weights/README.md) adds an analytic interval near one half for every dimension, covers the interval from 473/1024 to 1/2 through dimension 95 and extends the prefix for dimensions 96–140. With the earlier finite certificates the full first half is now covered through dimension 95. The first unresolved interval in the reported coverage is in dimension 96.
 
 The path argument in Theorem 8 rules out a class of growing projections at fixed densities below half. The general conjecture remains open. The Python and first-half HTML calculators include these results. The old papers and certificate files are preserved. Run `make branches` to check the new scalar arguments and seeded examples.

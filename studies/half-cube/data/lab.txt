@@ -1,1 +1,1 @@
-988 exact boundary and sample tests in dimensions 3 to 128
+1950 first-half calculator tests in two modes, dimensions 3 to 128

@@ -28,14 +28,20 @@ def induced(v):
 
 
 def prefix_size(n,m):
-    left,right=0,1<<n
-    while left<right:
-        mid=(left+right)//2
-        if induced(mid)>=m:
-            right=mid
-        else:
-            left=mid+1
-    return left
+    """Find the smallest prefix inducing at least m edges in n bit steps."""
+    if m <= 0:
+        return 0
+    v = count = ones = 0
+    for bit in reversed(range(n)):
+        # The next aligned block adds its internal edges and one copy
+        # of its size for every set bit in the already accepted prefix.
+        size = 1 << bit
+        extra = (bit*size)//2 + ones*size
+        if count + extra < m:
+            v += size
+            count += extra
+            ones += 1
+    return v+1
 
 
 def generic_bounds(n,q):
@@ -55,7 +61,7 @@ def generic_bounds(n,q):
     upper=delta*F(n*v,n*v+2*m)
     if 2*q<=M:
         # A smaller exact batch can be padded, ignoring the extra observations.
-        prefix=min(q,prefix_end(n)*M//1)
+        prefix=last_proved(n,q,M)
         upper=min(upper,F(M-prefix,2*M))
     return lower,upper
 
@@ -124,25 +130,55 @@ def known():
     return rows
 
 
-def prefix_end(n):
-    """Guaranteed low-budget endpoint, combining studies 05 and 07."""
-    if n <= 95:
-        return F(1,2)
-    if n <= 140:
-        return F(2983*n+1300,6400*n)
-    return F(473,1024)
-
-
 @cache
+def first_half_bands(n, analytic_only=False):
+    """Closed density intervals certified by studies 05, 07 and 08."""
+    if n < 3:
+        raise ValueError('Require dimension at least 3')
+    if n <= 114:
+        return ((F(0), F(1,2)),)
+    end = F(7,16) if analytic_only else F(473,1024)
+    spans = [(F(0),end), (F(4*n-13,8*n),F(1,2))]
+    slope = {5:F(3,4), 6:F(3,5), 7:F(1,2), 8:F(1,2)}
+    gain = {5:F('1.0008'), 6:F('.841'), 7:F('.720'), 8:F('.463')}
+    # Study 08, Lemma 6. The second group adds a type-5 prefix.
+    for extra in ((), (5,)):
+        for group in ((7,), (6,), (6,8), (6,7), (5,)):
+            types = group+extra
+            rho = 1-sum(F(1, 2**(k-1)) for k in types)
+            B = sum(slope[k]/2**(k-1) for k in types)
+            A = rho-B
+            H = sum(F(n-k,2**(k-1)) for k in types)
+            T = n*sum(gain[k]/2**(k-1) for k in types) + 2*A-1-H
+            eta = F(1,512)
+            if T < B+eta:
+                continue
+            left = H-min(A,T)
+            width = min(2*rho,T+A-eta)
+            if types == (5,):
+                width = max(width,T)  # p. 11, arbitrary ordinary omissions
+            spans.append(((n-1-H-width)/(2*n),(n-1-left)/(2*n)))
+    merged = []
+    for a,b in sorted(spans):
+        if merged and a <= merged[-1][1]:
+            merged[-1] = merged[-1][0],max(b,merged[-1][1])
+        else:
+            merged.append((a,b))
+    return tuple(merged)
+
+
+def prefix_end(n):
+    return first_half_bands(n)[0][1]
+
+
 def upper_band(n):
-    """Lower endpoint of the certified band ending at one half."""
-    if n <= 95:
-        return F(0)
-    if n <= 100:
-        path=DATA.parents[1]/'link-counts'/'data'/'coverage.csv'
-        with path.open() as src:
-            return next(F(row['band_start']) for row in csv.DictReader(src) if int(row['n'])==n)
-    return F(4*n-13,8*n)
+    return first_half_bands(n)[-1][0]
+
+
+def last_proved(n,q,M):
+    """Largest certified integer budget not exceeding q on the first half."""
+    return max(min(q,b*M//1) for a,b in first_half_bands(n)
+               if a*M <= min(q,b*M//1))
 
 
 def fast(n,q):
@@ -164,14 +200,14 @@ def fast(n,q):
     if q<(1<<n)//4:
         return d/2,'codimension-three face'
     if 2*q<=M:
-        if 8*n*q>=(4*n-13)*M or (n<=95 and 1024*q>=473*M):
+        if 8*n*q >= (4*n-13)*M:
             return d/2,'weighted branch theorem'
-        if 1024*q<=473*M:
+        if 16*q <= 7*M:
+            return d/2,'white regions'
+        if any(a*M <= q <= b*M for a,b in first_half_bands(n, True)):
+            return d/2,'white regions and bounded projections'
+        if 1024*q <= 473*M:
             return d/2,'half-cube certificate'
-        if q<=M*prefix_end(n):
-            return d/2,'type-5 interval'
-        if q>=upper_band(n)*M:
-            return d/2,'link-count bound'
         # No first-half shortcut applies. Skip the sparse-omission tests.
         return None,'general finite game required'
     if n<=6 and m>=k and 2*comb(m-1,k-1)>=comb(M-1,k-1):

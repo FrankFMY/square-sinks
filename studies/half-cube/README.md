@@ -6,7 +6,7 @@
 
 The unknown input is a unique-sink orientation of the Boolean cube. The algorithm commits to exactly $q$ edge queries before it receives any information. It then gets their directions and the sinks of all labelled squares. It must decide decomposability. Randomisation is allowed at both stages. The free square profile is exact and promised to be realisable.
 
-> **Update from [study 06](../link-counts/README.md).** The later argument resolves the gap in dimension 50 and extends complete first-half coverage through dimension 79. The two PDFs here retain the original study 05 results. The downloadable calculator now includes [study 07](../branch-weights/README.md), with complete coverage through dimension 95.
+> **Update from [study 06](../link-counts/README.md).** The later argument resolves the gap in dimension 50 and extends complete first-half coverage through dimension 79. The two PDFs here retain the original study 05 results. The downloadable calculator now includes [study 08](../white-regions/README.md), with analytic coverage through dimension 114 and combined coverage through 119.
 
 ## Main claims of study 05
 
@@ -49,7 +49,7 @@ The optional [build.py](code/build.py) can regenerate feasible witnesses with Nu
 
 Open [Half-Cube-Lab.html](docs/Half-Cube-Lab.html) locally in a modern browser. It uses integer arithmetic for inputs and decisions. The percentage display rounds. In an open interval it returns a valid upper bound by ignoring extra observations beyond the last proved lower-budget endpoint. It covers dimensions 3 to 128, restricted to the first half of the budget range. The full problem includes larger budgets.
 
-To reproduce the documents, compile [Half-Cube.tex](docs/Half-Cube.tex) twice with XeLaTeX and Latin Modern. Run [brief_ru.py](docs/brief_ru.py) in the docs directory with ReportLab and PLEX_DIR pointing to the regular and bold IBM Plex Sans TTFs named in the script. Rebuild the calculator with `python3 docs/lab.py`. This step and the JavaScript test use the [study 06 table](../link-counts/data/coverage.csv) in the sibling directory. The optional `node code/lab_test.js` runs 1,346 numeric cases and input-event checks using a lightweight DOM stub. This test does not render a browser.
+To reproduce the documents, compile [Half-Cube.tex](docs/Half-Cube.tex) twice with XeLaTeX and Latin Modern. Run [brief_ru.py](docs/brief_ru.py) in the docs directory with ReportLab and PLEX_DIR pointing to the regular and bold IBM Plex Sans TTFs named in the script. Rebuild the calculator with `python3 docs/lab.py`. The offline calculator requires no data files. The optional `node code/lab_test.js` compares both modes with the sibling Python calculator in 1,950 numeric cases and checks input events using a lightweight DOM stub. This test does not render a browser.
 
 ### Provenance
 

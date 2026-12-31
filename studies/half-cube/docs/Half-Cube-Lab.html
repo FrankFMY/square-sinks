@@ -9,12 +9,12 @@ h1{font-size:clamp(29px,4.4vw,47px);line-height:1.11;letter-spacing:-.04em;margi
 .grid{display:grid;grid-template-columns:1fr 1.12fr;gap:15px;margin-top:24px}section{padding:24px;background:#fff;border:1px solid #cfdbd6;border-radius:12px;min-width:0}.fields{display:grid;grid-template-columns:1fr 2.2fr;gap:10px}label{font-weight:620;font-size:14px}input{width:100%;margin-top:7px;padding:11px 9px;border:1px solid #aac2bd;background:#fcfcf8;border-radius:6px;min-width:0;color:inherit;font:600 16px/1.2 ui-monospace,monospace}input[type=range]{accent-color:#00675e;padding:0;cursor:pointer;margin:14px 0 0}
 output,span,div{overflow-wrap:anywhere}button{font:600 13px/1.4 system-ui;padding:7px 11px;border:1px solid #b6ccc6;border-radius:17px;color:#00675e;background:#fff;cursor:pointer}button:hover,button:focus{background:#e2f5ee}.samples{display:flex;flex-wrap:wrap;gap:6px;margin-top:17px}
 #result{background:#e2f1e9;color:#005e55;border-color:#bad5c9}#result.partial{color:#914221;background:#ffefe2;border-color:#edc8a9}#title{color:inherit}#error{font-size:clamp(28px,3.8vw,40px);font-weight:700;letter-spacing:-.045em;line-height:1.16;margin:16px 0 10px}#fraction{font:600 15px/1.5 ui-monospace,monospace}#reason{color:#25444b;font-size:15px;margin:17px 0 0}.map{margin-top:15px}h2{font-size:20px;letter-spacing:-.035em;margin:0}
-#bar{height:16px;position:relative;background:#00766a;border-radius:4px;margin:23px 0 7px}#gap{background:#cd5427;position:absolute;top:0;bottom:0}#point{width:3px;height:34px;background:#142b36;position:absolute;top:-9px;box-shadow:0 0 0 1px #fff}
+#bar{height:16px;position:relative;background:#00766a;border-radius:4px;margin:23px 0 7px}.mode{display:flex;align-items:center;gap:8px;margin:12px 0;color:#00675e}.mode input{width:auto;accent-color:#00675e;margin:0}#coverage{white-space:pre-line}#point{width:3px;height:34px;background:#142b36;position:absolute;top:-9px;box-shadow:0 0 0 1px #fff}
 #coverage{margin-top:17px;font-size:15px}footer{margin-top:24px;font-size:10px}details{margin-top:18px;font-size:15px}summary{cursor:pointer;font-weight:600}summary+p{margin-top:13px}.cap{letter-spacing:.9px}
 @media(max-width:720px){main{padding:16px 12px}.grid{grid-template-columns:1fr}.grid,section{gap:12px}section{padding:17px}header{font-size:10px}.cap{font-size:11px}.row{gap:7px}.fields{grid-template-columns:95px minmax(0,1fr)}}
 </style></head>
 <body><main>
-<header><b>Square Sinks &nbsp; / &nbsp; 05–07</b><span>31.12.2026 &nbsp; · &nbsp; Черновик</span></header>
+<header><b>Square Sinks &nbsp; / &nbsp; 05–08</b><span>31.12.2026 &nbsp; · &nbsp; Черновик</span></header>
 <h1>Какова минимальная ошибка?</h1>
 <p class="lead">Выбираем рёбра до того, как узнаем их направления и стоки всех квадратов. Проверяем разложимость ориентации куба. Здесь можно исследовать бюджеты от нуля до половины рёбер.</p>
 <div class="grid">
@@ -24,22 +24,53 @@ output,span,div{overflow-wrap:anywhere}button{font:600 13px/1.4 system-ui;paddin
 <input type="range" min="0" max="100000" value="0" aria-label="Доля измеренных рёбер" id="range">
 <div class="row"><small id="part"></small><small>Предел 50%</small></div>
 <p class="note" id="count"></p>
-<div class="samples"><button data-n="8" data-q="301">8 · 301 ребро</button><button data-n="33" data-q="21474836480">33 · сложный пример</button><button data-n="50" data-q="13021889802200789">50 · решено</button><button data-n="80" data-q="22486020244832102649534873">80 · решено</button><button data-n="96" data-q="1787387346321803456110351519580">96 · пробел</button><button id="half">Половина</button></div>
+<div class="samples"><button data-n="8" data-q="301">8 · 301 ребро</button><button data-n="33" data-q="21474836480">33 · сложный пример</button><button data-n="50" data-q="13021889802200789">50 · решено</button><button data-n="80" data-q="22486020244832102649534873">80 · решено</button><button data-n="96" data-q="1787387346321803456110351519580">96 · решено</button><button data-n="120" data-q="37454594446814540087197521292106693345">120 · пробел</button><button id="half">Половина</button></div>
 </section>
 <section id="result" aria-live="polite"><div class="cap" id="title"></div><div id="error"></div><div id="fraction"></div><p id="reason"></p></section>
 </div>
 <section class="map"><div class="row"><h2>Где доказана точная формула</h2><small>Доля всех рёбер</small></div>
-<div id="bar"><div id="gap"></div><div id="point"></div></div>
+<label class="mode"><input id="analytic" type="checkbox"> Только аналитические доказательства</label>
+<div id="bar"><div id="point"></div></div>
 <div class="row"><small>0%</small><small>25%</small><small>50%</small></div><div id="coverage"></div>
 </section>
 <details><summary>Как читать результат</summary>
 <p>У куба размерности n есть M = n · 2ⁿ⁻¹ рёбер. На каждом ребре стоит стрелка. В каждой грани есть единственный сток. Разложимость означает, что в любой грани положительной размерности найдётся ось, по которой все стрелки направлены одинаково.</p>
 <p>На зелёных участках оптимальная ошибка равна (M − q) / (2M). В оранжевой зоне это нижняя граница. Верхнюю здесь даёт стратегия для последнего доказанного меньшего бюджета. Оставшиеся измерения можно провести и не использовать. Проценты округлены, дроби точны.</p>
-<p>Размерность можно менять от 3 до 128. До 95 включительно доказана вся первая половина. В размерностях 96–100 учтены также прежние оценки из работы 06. Оранжевый участок показывает границы текущего доказательства. Ползунок округляет бюджет до целого числа рёбер. Поле выше позволяет ввести точное значение.</p>
+<p>Размерность можно менять от 3 до 128. До 114 включительно вся первая половина доказана аналитически. С учётом сертификатов работы 05 граница доходит до 119. Переключатель исключает результаты, которые опираются на эти сертификаты. Узкие пробелы на шкале могут занимать меньше пикселя. Их точные границы указаны в тексте. Ползунок округляет бюджет до целого числа рёбер. Поле выше позволяет ввести точное значение.</p>
 </details><footer><span>Артём Прянишников &nbsp; · &nbsp; Square Sinks</span><span>Математика и код с использованием ChatGPT</span></footer>
 </main><script>
 "use strict";
-const bands={"96": "17431949333/36878459072", "97": "40096498211849/85427501213600", "98": "38805441603/82047982720", "99": "516733828759/1100222521728", "100": "179565595/379451584"};
+// Fixed-point h with denominator 1,280,000, divisible by every block cost.
+function intervals(n, M, analytic) {
+ if(n<=114) return [[0n,M/2n]];
+ const d=BigInt(n), unit=1280000n, eta=unit/512n;
+ const spans=[[0n,analytic?7n*M/16n:473n*M/1024n],[(4n*d-13n)*M/(8n*d),M/2n]];
+ const gains={5:10008n,6:8410n,7:7200n,8:4630n};
+ const slopes={5:15n,6:12n,7:10n,8:10n};
+ const min=(a,b)=>a<b?a:b;
+ for(const extra of [[],[5]]) for(const group of [[7],[6],[6,8],[6,7],[5]]){
+  const blocks=group.concat(extra);
+  let rho=unit, B=0n, H=0n, G=0n;
+  for(const k of blocks){
+   const y=unit/2n**BigInt(k-1);
+   rho-=y; B+=y*slopes[k]/20n; H+=y*(d-BigInt(k)); G+=y*gains[k]/10000n;
+  }
+  const A=rho-B,T=d*G+2n*A-unit-H;
+  if(T<B+eta) continue;
+  let width=min(2n*rho,T+A-eta);
+  if(blocks.length===1 && blocks[0]===5 && T>width) width=T;
+  const scale=2n*d*unit, mid=(d-1n)*unit-H;
+  spans.push([((mid-width)*M+scale-1n)/scale,(mid+min(A,T))*M/scale]);
+ }
+ const merged=[];
+ for(const [a,b] of spans.sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0)){
+  let last=merged.at(-1);
+  if(!last||a>last[1]+1n) merged.push([a,b]);
+  else if(b>last[1]) last[1]=b;
+ }
+ return merged;
+}
+
 const $=s=>document.getElementById(s);
 const int=x=>x.toLocaleString("ru-RU");
 function gcd(x,y){while(y){[x,y]=[y,x%y]}return x}
@@ -53,21 +84,27 @@ function update(){
  $("range").disabled=!M;
  document.querySelector(".map").hidden=!valid;
  if(!valid){$("result").className="partial";$("title").textContent="Проверьте ввод";$("error").textContent="";$("part").textContent="";$("fraction").textContent="";$("reason").textContent=M?"Введите целое число от 0 до "+int(M/2n)+".":"Допустимая размерность от 3 до 128.";return}
- const d=BigInt(n), lo=n<=95?M/2n:(2983n*d+1300n)*M/(6400n*d);
- const [a,b]=bands[n]?bands[n].split("/").map(BigInt):[4n*d-13n,8n*d];
- let hi=n<=95?0n:(M*a+b-1n)/b, all=lo+1n>=hi;
- let known=all||q<=lo||q>=hi;
+ const analytic=!!$("analytic").checked, spans=intervals(n,M,analytic);
+ const all=spans.length===1, known=spans.some(([a,b])=>a<=q&&q<=b);
+ const lo=spans.filter(([a])=>a<=q).at(-1)[1];
  $("range").value=String((200000n*q+M/2n)/M);
  $("part").textContent="Измерено "+pct(q,M);
  $("result").className=known?"":"partial";
  $("title").textContent=known?"Оптимальная ошибка":"Доказанные границы ошибки";
  $("error").textContent=known?"≈ "+pct(M-q,2n*M):"≈ "+pct(M-q,2n*M)+" – "+pct(M-lo,2n*M);
  $("fraction").textContent=known?rat(M-q,2n*M):rat(M-q,2n*M)+" ≤ R ≤ "+rat(M-lo,2n*M);
- $("reason").textContent=!known?"Для этого бюджета гипотеза остаётся открытой. Точные дроби задают границы возможного значения.":n===33&&q===21474836480n?"Измерить десять полных направлений в случайной грани недостаточно. Другая стратегия достигает указанной ошибки.":n===8&&q>=293n&&q<=447n?"Этот бюджет входил в прежний пробел. Все 155 случаев теперь закрыты.":"Минимальная ошибка равна половине доли пропущенных рёбер.";
- $("gap").style.left=200*Number(lo)/Number(M)+"%";$("gap").style.width=all?"0":200*Number(hi-lo)/Number(M)+"%";
- $("point").style.left="calc("+200*Number(q)/Number(M)+"% - 1.5px)";
- $("coverage").textContent=all?"Для n = "+n+" весь диапазон от 0 до "+int(M/2n)+" измерений покрыт доказательством.":"Оранжевый участок пока открыт. В нём от "+int(lo+1n)+" до "+int(hi-1n)+" измерений включительно. Зелёные участки решены.";
+ $("reason").textContent=!known?"Выбранные доказательства для этого бюджета дают только границы. Точные значения указаны дробями.":n===33&&q===21474836480n?"Измерить десять полных направлений в случайной грани недостаточно. Другая стратегия достигает указанной ошибки.":n===8&&q>=293n&&q<=447n?"Этот бюджет входил в прежний пробел. Все 155 случаев теперь закрыты.":"Минимальная ошибка равна половине доли пропущенных рёбер.";
+ const pos=x=>200*Number(x)/Number(M)+"%";
+ const stops=spans.map(([a,b])=>"#00766a "+pos(a)+" "+pos(b));
+ $("bar").style.background="linear-gradient(to right, "+stops.map((v,i)=>i===0?v:"#cd5427 "+pos(spans[i-1][1])+" "+pos(spans[i][0])+", "+v).join(", ")+")";
+ $("point").style.left="calc("+pos(q)+" - 1.5px)";
+ const gaps=spans.slice(1).map(([a],i)=>{
+  let start=spans[i][1]+1n, end=a-1n;
+  return pct(start,M)+" – "+pct(end,M)+"   ·   "+int(start)+" ≤ q ≤ "+int(end);
+ });
+ $("coverage").textContent=all?"Для n = "+n+" весь диапазон от 0 до "+int(M/2n)+" измерений покрыт доказательством.":"За пределами выбранных доказательств остаются следующие бюджеты.\n"+gaps.join("\n");
 }
+$("analytic").onchange=update;
 $("n").oninput=update;$("q").oninput=update;
 $("range").oninput=()=>{$("q").value=String((size()*BigInt($("range").value)+100000n)/200000n);update()};
 $("half").onclick=()=>{$("q").value=String(size()/2n);update()};

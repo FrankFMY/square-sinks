@@ -6,7 +6,7 @@
 
 An unknown orientation of a labelled Boolean cube has exactly one sink in each nonempty face. Choose exactly $q$ distinct edges before seeing any data. Then read their directions and the sinks of all squares. Decide whether each positive-dimensional face has an axis with every arrow pointing the same way. The input is fixed before the random choices. Randomisation is allowed at both stages.
 
-> [Study 07](../branch-weights/README.md) resolves the dimension-80 gap, extends first-half coverage through dimension 95 and updates the calculators. The paper and the interval data below retain their original scope.
+> [Study 07](../branch-weights/README.md) resolves the dimension-80 gap, extends first-half coverage through dimension 95 and updates the calculators. [Study 08](../white-regions/README.md) extends the analytic proof through 114 and the combined result through 119. The paper and the interval data below retain their original scope.
 
 ## Results in v0.3
 
@@ -38,7 +38,7 @@ sha256sum -c SHA256SUMS
 | --- | --- | --- |
 | [Schedule verifier](code/verify.py) | [1,418 segments and 202,488 endpoint inequalities](data/check.txt), dimensions 50–100 | Reads the schedules, recomputes scores and compares the entire CSV. Does not call the search. Both use [score.py](code/score.py). |
 | [Direct checks](code/stress_links.py) | [1,257 population cases, 5,076 signed examples, 9,985 dimension checks](data/tests.txt) | Enumerates subsets in small populations, tests the facet bound using direct observation cells with seed 31122026 and checks the auxiliary inequalities through dimension 10,000. Reuses tree utilities from study 05. |
-| [Command-line checks](code/check_cli.py) | [1,585 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against historical and current boundaries, including neighbours one edge away, and selected dimensions through 1,025. |
+| [Command-line checks](code/check_cli.py) | [2,103 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against historical and current boundaries, including neighbours one edge away, and selected dimensions through 10,000. |
 
 From the repository root, `make coverage` also verifies the earlier projection data, the eight-dimensional example and the first-half calculator. The [reproduction guide](../../docs/REPRODUCE.md) lists the full suite.
 
@@ -55,7 +55,7 @@ All partial choices use a uniform subset of the prescribed integer size. The ver
 
 ## Optional regeneration
 
-In a disposable copy run `python3 code/find.py` to replace the schedules, then `python3 code/verify.py --write-table` to regenerate the CSV. These commands are unnecessary for verification. Both offline tools are already included. Rebuild the first-half tool with `python3 ../half-cube/docs/lab.py` after changing the table.
+In a disposable copy run `python3 code/find.py` to replace the schedules, then `python3 code/verify.py --write-table` to regenerate the CSV. These commands are unnecessary for verification. Both offline tools are already included. Rebuild the first-half tool with `python3 ../half-cube/docs/lab.py` after changing the template. The latest tool computes the intervals directly.
 
 In `docs`, compile [Link-Counts.tex](docs/Link-Counts.tex) twice with XeLaTeX and Latin Modern. Run [brief_ru.py](docs/brief_ru.py) with ReportLab and set PLEX_DIR to a directory containing IBMPlexSans_400Regular.ttf and IBMPlexSans_700Bold.ttf.
 
