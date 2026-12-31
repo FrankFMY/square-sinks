@@ -1,0 +1,521 @@
+% Build twice with XeLaTeX, using Latin Modern.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\usepackage{hyperref}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{slate}{HTML}{385461}
+\definecolor{rust}{HTML}{A63F22}
+\definecolor{ink}{HTML}{142734}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Correlated batches and long branches},
+ pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{sea}SQUARE SINKS\quad /\quad STUDY 09}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}31 DEC 2026\quad ·\quad REVIEW DRAFT}
+\renewcommand{\headrule}{\color{sea}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Query complexity\quad ·\quad Working paper for independent review}
+\fancyfoot[R]{\sffamily\bfseries\small\color{sea}\thepage}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titlespacing{\section}{0pt}{4pt}{7pt}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\claim}[2]{\par\addvspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\textbf{#2}\enspace\ignorespaces}
+\newcommand{\pf}{\par\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{Q_n}
+\newcommand{\captionline}[2]{\par{\small\color{slate}\sffamily\textbf{\color{sea}Figure #1.}\enspace #2\par}}
+\newcommand{\refline}[3]{\par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[#1]}#2 \href{https://doi.org/#3}{\textsf{doi.org/#3}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.20}\selectfont
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\code}[1]{\texttt{#1}}
+\phantomsection\pdfbookmark[1]{Overview}{opening}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont
+Correlated batches and long branches\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+\href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
+
+\lead{Problem}
+A fixed orientation of the labelled Boolean cube has exactly one sink in each face. Choose a random batch of exactly \(q\) edges before seeing any data. Read their directions and the sinks of all squares. Decide whether each positive-dimensional face has an axis with all its arrows pointing the same way. The answer may be randomised.
+
+Let \(R_n(q)\) denote minimax error. Put \(M=n2^{n-1},\ p=q/M,\ z=(1-p)/2\) and \(\epsilon=1-2p\), for \(n\ge3\). A pair of inputs gives \(R_n(q)\ge z\). Our conjecture is equality for \(0\le p\le1/2\).
+
+\claim{Theorem 1}{Analytic coverage.}
+For every budget in the first half, equality holds through dimension 126. For every dimension it holds on the fixed interval
+\[
+                        15/32-1/3200\le p\le15/32.
+\]
+Pages 12--15 use convexity, parity and a binary partition. No stored certificate or search over tests, budgets or schedules is required.
+
+\claim{Theorem 2}{A limitation even with arbitrary correlations.}
+Suppose \(0<\epsilon\le2^{-96}\) and \((n-1)\epsilon^2\ge2^{20}\). No law attains \(z\) if every batch has some facet with at most a \(2^{-96}\) fraction of its internal edges read. The facet can vary with the batch. The proof on pages 7--11 allows arbitrary dependence among the measurements.
+
+\lead{Why long branches matter}
+One law works for every positive star in the disputed range, including the short tests of [5, Theorem 7]. The same law fails for a tree with six long branches in the regime of Theorem 2. On pages 5--6, three branches also exclude a Hamming-weight construction at two concrete budgets, even with arbitrary choices inside the partially sampled layer.
+
+\lead{Status}
+This is a research draft. The general conjecture remains open. Restrictions on particular laws do not refute it. With finite certificates the first gap is at 278 (pp. 16--18). A separate analytic proof on pp. 19--22 gives matching orders near one half for the class in Theorem 2.
+\newpage
+\section{A stronger necessary condition}
+We use the tree reduction of [1, pp. 2--3]. The possible roots of a mixed square profile reduce to a positive tree \(P\) with \(b\le n-2\) links to negative leaves. Every positive leaf must have a link if the tree is nontrivial. Each edge has its own axis. Such tests are realisable. Reading a tree edge reveals the root's side. In particular two opposite answers may differ on a single edge. Putting this pair on a least frequently queried edge proves the lower bound \(z\).
+
+For lower bounds on a proposed law, symmetrise the whole algorithm by a uniform cube symmetry. Worst error cannot increase. Equivalently, fix the batch, place a distinguished vertex uniformly and assign the distinct test axes by a random permutation. This convention is used throughout. No independence of read edges is assumed.
+
+\lead{Clean components}
+Delete the measured positive edges. A remaining component is clean if every link incident to it was missed. Let \(C\) be the probability that a distinguished positive hub with at least one link is in a clean component. If worst error is \(z+e\), then
+\[
+                    e\ge \frac{\pos{z-C}}{2b-1}.                \tag{1}
+\]
+Indeed, at the hub the joint probability of rejecting and missing one fixed link is at least \(1-p-(z+e)=z-e\), by comparison with the leaf. At any parent the probability of rejecting while measuring a specified link there is thus at most \(2e\). If the hub is rejected on the first event in a dirty component, one of the other \(b-1\) links is measured and its parent receives the same answer. A union bound proves (1). Keeping the first event intact saves two units in the denominator of [5, Theorem 7].
+
+\lead{The sufficient direction}
+For arbitrary real masses \(s_v\) summing to one on the positive sites, put \(L=\sum_{C'\ {\rm clean}}[s(C')]_+\). It suffices that \(\E L\ge z\). As shown in [5, p. 2], it even suffices for masses nonpositive at sites without links. For priors with more negative than positive mass, take the total negative leaf mass at the site minus its own mass and normalise by the overall difference. Rejecting on clean components with positive sum saves the required amount. Apply finite minimax separately on each profile.
+\newpage
+\section{The two-edge test with no replacement}
+Use \(t\ge1\) hub links and \(r\ge2\) spokes ending in a positive site with one link each, \(2r+t=n\). Fix the mask and hub vertex \(v\). Write \(U\) for the set of unread axes there, \(m=|U|\), and let \(g_i\) be the number of unread directions other than \(i\) at the neighbour in direction \(i\), for \(i\in U\). Sort these directions by increasing \(g_i\), breaking ties arbitrarily. If \(j_i\) is the rank, put
+\[
+    w_i=\min\{1,g_i/\max(1,r-j_i+1)\}.
+\]
+\claim{Proposition 3}{A coefficient bound.}
+The conditional clean probability is at most
+\[
+ V(v)=\frac{[x^r y^t]\,(1+x)^{n-m}
+                       \prod_{i\in U}(1+xw_i+y)}
+                    {\binom nr\binom{n-r}t}.                     \tag{2}
+\]
+Use the smaller of this and the bound of [5, Theorem 7] pointwise before averaging and applying (1).
+
+\pf
+First choose the axes of the spokes, then those of the direct hub links, which must all lie in \(U\). The other \(r\) axes are assigned to the tip links without replacement. Expose the tips of unread spokes first in rank order. At least \(\max(1,r-j_i+1)\) choices remain, at most \(g_i\) of which can work. Multiplying the conditional bounds and averaging gives (2). \hfill\qedsymbol
+
+\lead{Strict improvement}
+Consider \(n=5,r=2,t=1\), one measured axis at the hub, one unread neighbour with \(g=0\) and three with \(g=4\). This local pattern is possible since the tip edges are distinct. The earlier conditional upper bound is \(3/5\). Equation (2) gives \(1/2\). Indeed, the joint probability of a missed direct link and a dangerous spoke is \((2/5)(3/4)=3/10\). Subtract this from \(4/5\).
+
+\lead{Computation}
+Multiplying the factors and retaining degrees at most \(r,t\) takes \(O(nrt)\) arithmetic operations. This is a local statistic. It does not provide an efficient average over all vertices of an arbitrary cube mask.
+\newpage
+\section{Why the short tests cannot suffice}
+\claim{Proposition 4}{A simultaneous solution for positive stars.}
+Let \((n-1)/(3n)\le p\le(n-1)/(2n)\). Choose a random facet and measure \(q\) uniform edges inside it. The law attains \(z\) on the family of all tests in which \(P\) is a star, with arbitrary attachments and possible unused axes. In particular it passes even the exact clean-hub test of page 3 for every \(r,t\).
+
+\pf
+The facet has \(D=(n-1)2^{n-2}\) edges. Write \(a=q/D\ge2/3\), so \(np=(n-1)a/2\). Write \(t\) for the number of links at the centre, \(l_i\ge1\) for their numbers at the tips. If the centre is outside the facet, all tree edges are missed unless the primary axis is a spoke and some link of that tip is read. With \(\pi_l\) the probability of reading at least one of \(l\) designated interior edges,
+\[
+                 2n\,\E L\ge n-\sum_i\pi_{l_i}.
+\]
+Here \(\pi_1=a\) and \(\pi_l\le1\le(l+1)a/2\) for \(l\ge2\). Hence the target \(n-np\) holds if \(t\ge1\) or an axis is unused. It holds also if a tip has at least three links, since that tip alone saves at least \(2a-1\ge a/2\) against the bound \((l+1)a/2\).
+
+The remaining case has no centre link, so its mass is nonpositive and the sum of positive tip masses is at least one. With the centre inside, put a tip link on the primary axis, read its spoke and miss the other links of this tip. It then contributes a clean singleton. In the units \(2n\E L\), the extra coefficient of its positive mass is \(a\) at a single link, and \(2a(1-a)D/(D-1)\) at two links. If all tips have one link, this covers the deficit \(a/2\). If a double tip occurs, the deficit is at most \(a/2-(3a/2-1)=1-a\). Both coefficients cover this amount. A single positive site with links is covered by the exterior event alone. \hfill\qedsymbol
+
+This result concerns one restricted family of profiles. Page 11 shows why passing these tests cannot certify the unrestricted problem.
+\newpage
+\section{An arbitrary choice at a Hamming layer}
+Consider even \(n\), \(k=n/2\), and a random centre for Hamming distance. Classify an edge by the smaller distance of its endpoints. Read every edge above layer \(k\), none below, and any subset in layer \(k\) that fills the budget. The subset may be selected with arbitrary correlations, before or after a random symmetry of the construction.
+
+\claim{Proposition 5}{This class is strictly suboptimal at both budgets below.}
+At \(n=120,\ q=37454594446814540087197521292106693345\) its error exceeds \(26.5229\%\), while the exact optimum rounds to \(26.518579\%\). At \(n=126\) use
+\[
+ q=2516931607301259301752472967305496386276 .
+\]
+The class has error above \(26.5244\%\). The optimum rounds to \(26.518739\%\) by page 15.
+
+\lead{The test}
+Use three positive paths of length \(l=(n-6)/6\) attached to one hub. Put six links at the hub and one at every other site. There are \(b=n-3l\) links. Pair the positive step leaving each site on a path with one link there. Each path consumes \(2l+1\) axes including its terminal link. Three hub links are left over. A clean hub needs each arm to have a measured positive step before any read link, or to have no reads at all.
+
+\lead{Upper bound for a single arm}
+Condition on the mask, hub and unordered sets of axes allocated to the arms and remaining links. Axis orders are independently uniform in each set. At a site of height \(h\) with \(L\) steps left, write \(z'\) for the number of remaining arm coordinates equal to one. Unused bits retain their original values. Write \(A_L(h,z')\) for an upper bound on the clean probability times \(\binom{2L+1}{z'}\), valid for every set of axes with this count.
+
+For the last link take \(A_0(h,j)={\bf1}_{h-j\le k}\) for \(j=0,1\). This allows every undecided edge to be missed. At earlier steps expose the positive and link axes at the same vertex. The next page bounds both choices jointly, before assigning which axis receives which role.
+\newpage
+\section{One quadratic at each step}
+Write \(s=2L+1,\ c_1=z',\ c_0=s-z'\). Let \(u_i\) count unread remaining axes with bit \(i\) at the site. If \(h-i<k\), then \(u_i=c_i\). If \(h-i>k\), then \(u_i=0\). At most one count is free. For positive bit \(i\) and link bit \(j\), put \(a=z'-i-j\). Bound \(A_L(h,z')\) by the maximum over that free integer count of
+\[
+ \sum_{i,j=0}^1
+ \frac{(c_i-u_i)u_j\binom{s-2}{a}
+       +u_i(u_j-{\bf1}_{i=j})A_{L-1}(h+1-2i,a)}
+      {c_i(c_j-{\bf1}_{i=j})}.                                  \tag{3}
+\]
+Omit impossible terms. The two numerators describe a read positive step and an unread link, or two unread edges followed by continuation. A read link always causes failure at this site. Conditioning on the bit pair and multiplying by \(\binom s{z'}\) gives the displayed multiplicities. Equation (3) is quadratic. Check the endpoints and, for a concave quadratic, the two integers around its vertex.
+
+\lead{Combining the arms}
+Write \(A_h(X)=\sum_j A_l(h,j)X^j\) and \(D_h(X)={\bf1}_{h\le k}+X{\bf1}_{h-1\le k}\). Then
+\[
+        C\le 2^{-n}\sum_{h=0}^n [X^h]D_h(X)^3 A_h(X)^3.          \tag{4}
+\]
+Indeed, at a uniform root the bits are independent and fair. Conditioning on height gives the usual binomial weights for the allocation to the four groups. Their denominators cancel against the height probability. Selection of each unread count before seeing the current pair makes (3) valid even for a deterministic irregular boundary.
+
+\lead{Finite arithmetic for Proposition 5}
+Rounding each maximum upward to a multiple of \(10^{-4}\) gives (4) below \(.259763\) at 120 and \(.257720\) at 126. Use (1) with \(b=63,66\), respectively. Theorem 1 supplies the comparison. The file \code{layers.py} implements this recurrence without stored coefficients. These two examples use finite arithmetic and play no role in Theorems 1 and 2. \hfill\qedsymbol
+\newpage
+\section{A bound for long arms in a sparse region}
+For the proof of Theorem 2 fix an arbitrary mask. Choose a facet with very few measurements, calling it the exterior. Let \(d=n-1\) and let \(x\) be the fraction of internal edges read in the exterior. In the other facet, the interior, let \(u(v)\) be the fraction of its \(d\) internal directions unread at \(v\). For a uniform interior vertex write
+\[
+ f=\E u,\qquad A=\{v:u(v)>4/5\},\qquad w=\pr(v\in A).
+\]
+If a fraction \(\lambda\) of primary crossings is read, the total budget implies
+\[
+       f=\epsilon+x+(2\lambda-1+\epsilon)/d .
+\]
+Our assumptions imply \(w\le5f/4\le2^{-94}\) and \(d\ge 2^{212}\). They are deliberately conservative.
+
+\lead{A noise estimate}
+Flip each of \(d\) bits independently with probability \(\theta\in[0,1/2]\), mapping a uniform vertex \(X\) to \(Y\). For any function \(g\) with values in \([0,1]\),
+\[
+                 \E g(X)g(Y)\le(\E g)^{1/(1-\theta)} .         \tag{5}
+\]
+For indicators this is the small-set expansion inequality [6, p. 264]. Here is a proof to make the constants explicit. Set \(\alpha=1/(1-\theta)\). The form on the left is positive semidefinite because the two points can be generated by independent flips of rate \((1-\sqrt{1-2\theta})/2\) from a common uniform point. Use induction on dimension with Cauchy--Schwarz on the cross term. For the two slice means \(a,b\), it suffices to check
+\[
+   (1-\theta)(a^\alpha+b^\alpha)/2+\theta(ab)^{\alpha/2}
+                      \le ((a+b)/2)^\alpha .
+\]
+By homogeneity take \(a=e^t,\ b=e^{-t}\), \(t\ge0\), treating zeros by continuity. Equivalently \(\cosh(\alpha t)-1\le\alpha(\cosh^\alpha t-1)\). Differentiate and put \(s=\tanh t\). The derivative comparison follows from
+\(( (1+s)^\alpha-(1-s)^\alpha )/2\le\alpha s\) by concavity of \(z^{\alpha-1}\). At dimension zero \(g^2\le g^\alpha\), completing the induction.
+\newpage
+\section{Testing pairs of distinct axes}
+At each step of an arm choose two different unused axes by a uniform permutation. One is assigned to the outgoing positive step and one to a link at the same site. Call a prefix quiet if both edges are unread at every step. Until the first pair containing a read edge, the next vertex is obtained by flipping the positive bit. At that first pair a read link is fatal, and at most one assignment of the two axes can work. Conditional on the unordered pair and the past, the assignment is fair.
+
+\lead{Several arms}
+With disjoint sets of axes for several arms, swap the roles at the first nonquiet pair in each arm that has one. These swaps commute. They leave the first affected pairs and all other arms unchanged. If \(J\) arms have such a pair, the conditional fraction of successful placements is at most \(2^{-J}\). The argument uses randomness of the test placement only.
+
+\claim{Lemma 6}{Let \(Q_s\) be a quiet prefix of length \(s\) entirely in the interior, starting at a uniform interior vertex \(X\). Then}
+\[
+ \pr(X\in A,Q_{\lfloor .07d\rfloor})\le w/60,\qquad
+ \pr(X\in A,Q_{\lfloor .03d\rfloor})\le w/5.                     \tag{6}
+\]
+\pf
+Use an auxiliary time \(I\) with law \({\rm Bin}(d,\theta)\), where \(\theta\) is uniform on \([1/16,1/15]\) or \([1/40,1/36]\), respectively. Regardless of success, let \(X_i\) be the point reached by the first \(i\) positive steps. Extend their list to a full uniform permutation when necessary. Then \(X_I\) has exactly the noise law of (5). For a given prefix it is enough to use this extension after its last step.
+
+If \(X_i\notin A\) before step \(s\), at least \(.2d-2i\ge.06d\) remaining directions are read. The expected number of visits outside \(A\) before the first hit, counting the trial at the hit, is at most \(1/.06\), even conditional on \(X\in A\). This follows by summing the conditional probabilities of the disjoint first hits. Every atom of \(I\) is at most \(360/(d+1)\), by integrating the binomial mass over \([0,1]\). Chebyshev gives \(\pr(I\ge s)\le10000/d\) in both cases. Thus the two probabilities in (6) are bounded by
+\[
+             w\left(w^\gamma+16000/d\right),
+       \qquad \gamma=1/15,\ 1/39
+\]
+respectively. Substitute \(w\le2^{-94}\). \hfill\qedsymbol
+\newpage
+\section{The cost of exterior measurements}
+Use six positive paths from the hub. Choose \(t=48\) or 49 so that \(n-t-6\) is even. Put \(t\) extra links at the hub. Distribute \(L=(n-t-6)/2\) paired steps as evenly as possible among the six arms. Add one terminal link on each arm. The test uses all axes, has \(b=t+6+L\) links, and each arm has at least \(.08d\) steps.
+
+\lead{Starting inside}
+Write \(C_{\rm in}\) for the conditional clean probability. At most one arm contains the primary axis. Keep five others, chosen by positions alone after locating that axis. In each, consider the first \(\lfloor .07d\rfloor\) pairs. The marginal internal axes in each prefix are uniform without replacement. By the swap argument, the bound is \(2^{-J}\) if \(J\) of those five prefixes are nonquiet. By convexity it is at most \(1/32+(5-J)/5\). On \(A\) apply (6). Outside \(A\), all internal hub links must be missed. Counting the first link of each arm gives at least \(t+5\ge53\) such links. Sampling without replacement gives
+\[
+  C_{\rm in}\le(1/32+1/60)w+(4/5)^{47}\E[u^2{\bf1}_{A^c}].     \tag{7}
+\]
+
+\lead{A second arm outside}
+Conditional on an exterior start and on the primary axis occurring in a particular pair, choose another arm. Let \(B\) denote any hit in that arm, considering pairs only. We claim
+\[
+                         \pr(B)\ge 5x/2-3000/d.                 \tag{8}
+\]
+To see this, take the links at positions \(0,I,I+J\) counting from zero, where \((I,J,d-I-J)\) is multinomial with probabilities \(1/28,1/28,26/28\), independent of the test. On the good event \(I,J\ge1,\ I+J<.08d\) these are distinct and available. Its complement has probability at most \(1000/d\) by Chebyshev on each count and their sum. Each of the three edges has probability \(x\) of being read given the positions. They can be inspected for this calculation even if an earlier read step has separated the hub.
+\newpage
+\section{Separating the two losses}
+\lead{Proof of (8), continued}
+For two of the positions separated by \(l\) steps, condition on the intervening positive axes and on the vertex at the earlier position. The vertex is uniform and independent of the axis list, by the random starting point. The two link axes are uniform distinct choices among the other \(d-l\) axes. Let \(g(v)\) be the exterior fraction of read internal directions. The joint probability is at most
+\[
+                \frac{d^2g(v)g(v')}{(d-l)(d-l-1)} .
+\]
+On the good event the factor is below \(6/5\). Drop the good-event indicator after bounding this factor and average over the random distance using a uniform permutation of internal axes. The distance law is binomial of parameter \(1/28\) or \(1/14\). Thus (5) bounds each joint term, including the good event, by \((6/5)x^{28/27}\). Inclusion-exclusion through pairs gives (8) since \(x\le2^{-96}\).
+
+\lead{Starting outside}
+Except with probability \((t+6)/n\), the primary direction is in a pair. Condition on that pair's position and arm. Its two roles remain equally likely. Let \(S_i\) be the probability of a clean continuation starting inside just after it, ignoring everything before it. This starting vertex is uniform in the interior, and the remaining internal axes of the arm have their uniform marginal law.
+
+If an earlier pair of this arm has a read edge, the success fraction there is at most \(1/2\). Otherwise, if the primary crossing is read, the current pair gives at most \(1/2\). If it is missed, the link role can succeed and the positive role needs the interior continuation. Thus the bound is \(1/2\) plus at most half the indicator of successful continuation. These comparisons are conditional on all other arms. More precisely, the first-hit swaps before the primary pair bound the baseline on the earlier-hit event. The primary swap is used only on its complement, after which the extra event may be enlarged by removing all prefix conditions.
+
+Intersect with success on the second arm in (8). Its failure probability is at least \(\pr(B)/2\), independently of which role swap is used in the primary arm. This deduction uses no independence between the arms. Bound the extra event by its marginal probability. We obtain
+\[
+                 2\pr(\text{clean hub}\mid{\rm position})
+                    \le 1-\pr(B)/2+S_i                         \tag{9}
+\]
+for the exterior start.
+\newpage
+\section{Proof of Theorem 2}
+Average \(S_i\) in (9) over uniform paired positions, denoting the result by \(S_*\). Each continuation needs an unread first link, of probability \(f\), including a possible terminal link.
+
+At least \(3/5\) of positions leave \(\lfloor .03d\rfloor\) further pairs on the arm. For these positions, on \(A\) the swap bound and (6) give success probability at most \(w/2+w/10\), counted jointly with the start in \(A\). The first-link bound on this part was \(\E[u{\bf1}_A]\ge4w/5\). Hence \(S_*\le f-3w/25\).
+
+A second estimate uses two successive sites. Except at the final paired position in each arm, failure occurs if the first link and positive step are both missed and the following link is measured. For three independent uniform directions the probability of this pattern is
+\[
+   \frac1{2^d d}\sum_{v\to v'\ {\rm unread}}u(v)(1-u(v'))
+              \ \ge\ \E[u^2(1-u)] .
+\]
+Indeed the directed sum uses both orientations. Replacing \(u(v)u(v')\) by the mean of their squares gives the inequality. A collision of the three directions costs at most \(3/d\). Allowing the six final positions gives \(S_*\le f-\E[u^2(1-u)]+20/d\). Mix the two estimates with weights \(7/8,1/8\).
+
+\lead{Putting the estimates together}
+Write \(C=(C_{\rm in}+C_{\rm out})/2\). By (7)--(9), allowing the exceptional primary positions and using \(f\le\epsilon+x+2/d\),
+\[
+ 4C\le 1+\epsilon-\frac{x}{4}+\frac{2000}{d}
+ -\left(\frac{21}{200}-\frac1{16}-\frac1{30}\right)w
+ -\left(\frac1{40}-2(4/5)^{47}\right)\E[u^2{\bf1}_{A^c}].
+\]
+Both bracketed coefficients exceed \(1/128\). Since \(w+\E[u^2{\bf1}_{A^c}]\ge f^2\ge\epsilon^2-2/d\), we have \(4C\le1+\epsilon-\epsilon^2/256\). Average over the masks and use (1). The excess error is at least \(\epsilon^2/(1024(2b-1))\). \hfill\qedsymbol
+
+Even an unrestricted optimal law would need probability at least \(\epsilon^2/(768+\epsilon^2)\) of batches with no such facet, by using \(C\le1\) on the other batches. This constraint does not rule them out.
+\newpage
+\section{An analytic extension of the positive result}
+We now prove Theorem 1 independently of the negative results. Use the prefix construction of [4, Lemma 6] and [5, pp. 6--11]. Let \(h=n\epsilon-1,\ S=4n\E L-n,\ D=2b-n\), so the goal is \(S\ge1+h\). Unlike Theorem 2, the positive statements also hold for testing only faces of dimensions at least \(r\), for each \(3\le r\le n\).
+
+\lead{Projection estimates}
+A constant experiment retains \(K\) uniform axes. Select a uniform facet among them and read its edges in the other \(K-1\) retained directions. We use \(S\ge nG_K-s_KD\) with
+\[
+  (G_5,G_6,G_7)=(1.010,.858,.741),\qquad (s_5,s_6,s_7)=(.75,.6,.5)
+\]
+for \(n\ge114\). Type 8 retains \((.463,.5)\) from [5]. Type 11 uses \((3/11,0)\) by the odd parity bound [2]. Decimals are exact.
+
+Here are the changes to the proof of [5, Lemma 5]. Use a preliminary projection to \(l=114\) axes and \(J=37\) for each of types 5 through 7. Use the same functions \(f_0,f,B_f\), the same slopes and the same conditional estimates with this substitution. For clarity,
+\[
+ B_f(b)=\frac{\sum_{x=0}^K f(x)\binom bx\binom{114-b}{K-x}}
+                       {K\binom{114}K}+s_K\frac{2b-114}{114}.
+\]
+For \(b<37\) use the weak convex function on p. 7 of [5]. In each case \(B_f(35)>B_f(36)>1+G_K\). For \(b\ge37\) use the improved function on p. 8 there. Its consecutive differences are nondecreasing. By convexity it suffices to check adjacent arguments at 55 for type 5 and 56 for types 6 and 7. In that order the minima are
+\[
+ \frac{236251589183}{117522692112},\quad
+ \frac{15587033049417}{8387482609660},\quad
+ \frac{19714343759147}{11323101523041}.
+\]
+Each exceeds \(1+G_K\). The conditional estimates follow by the two forward differences in [5, p. 8] at the change of sign. The lifting argument of [5, p. 6] gives the result in all higher dimensions. This is a fixed number of scalar convexity checks.
+\newpage
+\section{Retaining the parity gain}
+Choose a primary facet. Give each special block of type \(K\) a disjoint prefix of length \(K-1\), weight \(y_K=2^{1-K}\). Read full split directions in the parent blocks. A special block reads nothing else. Refine the remainder to depth 10 and use uniform axis order and bit flips. The weights of our special prefixes sum to at most \(1/8\). Write
+\[
+ \rho=1-\sum y_K,\quad B=\sum y_Ks_K,\quad A=\rho-B,\quad
+ G=\sum y_KG_K,
+\]
+\[
+ H=\sum y_K(n-K),\quad T=nG+2A-1-H,\quad \eta=1/512 .
+\]
+A positive tree edge never repeats an axis, so after a split the scores average by weight [4, Lemma 6]. This also permits a partially read direction. Interpolation costs an integer number of edges at each integer budget because all complete blocks and directions have integer cost.
+
+\claim{Lemma 7}{If \(T\ge\eta\) and \(T+3A/n\ge B+\eta\), the interval}
+\[
+ H-\min(A,T)\le h\le H+\min(2\rho,T+A+3A/n-\eta)              \tag{10}
+\]
+is attainable for the partitions used here.
+
+\pf
+For \(h=H-v\), take all ordinary internal edges and a fraction \(v/(2\rho)\) of the ordinary primary crossings. As in [5, Lemma 6], \(S\ge nG+2(A-v)\) when \(0\le v\le A\), proving the lower side.
+
+For \(h=H+\rho t\), omit \(0\le t\le2\) ordinary directions on average, with no crossings. The parity bound for \(k\) omissions gives \(n(2+((n-k)\bmod 2))/(n-k)\). For even \(n\) mix 0 and 1 omissions up to one, then 1 and 3. For odd \(n\) mix 0 and 2, using \(3n/(n-2)\ge3+6/n\). Interpolate within one block using adjacent counts. Its score can lose at most two before weighting. Ordinary score is thus at least
+\[
+             \max\{D,\ 2+(1+3/n)\min(t,1)-\eta/\rho\}.
+\]
+Adding the special score and minimising in \(D\) gives slack at least \(T+A(1+3/n)\min(t,1)-\rho t-\eta\). At \(0,1\) it is nonnegative by assumption. Above one the right endpoint in (10) suffices. \hfill\qedsymbol
+\newpage
+\section{Closing both overlaps}
+For \(n\le114\) use the analytic part of [5, Theorem 2]. For \(114\le n\le125\), join \(h=9/4\) to \(h=n/8-1\). These endpoints come from [4, Theorem 1] and [5, Theorem 1], respectively.
+
+Use binary weights \(64y_K=4,2,1\) for types \(5,6,7\). For each integer from one to eight take its binary digits, using two copies of 5 at eight. Between weights two and three in each group of four insert a type 8 of weight \(1/2\) alongside the lower digits. Immediately before a carry to a multiple of four add one type 11 at the first carry and two at the second, retaining the preceding design as well. Each type 11 weighs \(1/16\) in these units.
+
+\lead{Endpoint arithmetic}
+Centre gaps increase with dimension. The two widths in (10) are smallest at 125. Indeed, \(T\) decreases unless only type 5 occurs, when both widths are capped. For all other designs the two feasibility margins \(T-\eta\) and \(T+3A/n-B-\eta\) are smallest with types \(6,7,11\) at 125. There \(T=533/56320\) and the second margin is \(11131/3520000\).
+
+The type-7 centre is at most \(118/64<9/4\). The step from type 7 to 6 is at most \(120/64\), covered by right width at least \(1.55\) and left width at least \(.53\). The two steps using type 8 are at most \(119/128\), each covered by a right width above one. The same lower bounds hold with a type 5 added. A type 5 alone reaches the next centre since \(118/64<1.875\). Adding the type-11 blocks moves the centre by at most \(228/1024\), again within the preceding right width. Subtracting the next left endpoint from the extended right endpoint at the two carries gives, at 125,
+\[
+ \frac{46669137}{7040000}-\frac{423}{64}=\frac{139137}{7040000},
+ \qquad
+ \frac{50052121}{3520000}-\frac{455}{32}=\frac{2121}{3520000}.
+\]
+The last centre is \((n-5)/8>n/8-1\).
+
+For every \(n\ge114\), type 5 alone also works for \(H\le h\le H+T\) by using ordinary omissions up to \(n-11\) and just the parity score 2, since \(T\le\rho(n-11)\). Now \(H+T=nG+2A-1\) with \(G=1.010/16\), proving the fixed interval in Theorem 1.
+\newpage
+\section{Use the parity of the link count}
+\claim{Lemma 8}{An interval that respects the possible values of \(D\).}
+Use the partitions of page 13, with \(2A\ge\rho(1+6/n)\). Let \(h=H+v\). For even \(n\), the interval is
+\[
+ -\min(A,T)\ \le v\le\ \rho+\min\{\rho,[T+3\rho/n-\eta]_+\}
+                                                        \tag{11}
+\]
+when \(T\ge0\). For \(T<0\) replace the lower endpoint by \(-nT/3\), provided this is at most \(\rho\). For odd \(n\) and \(T+A\ge\eta\) use
+\[
+ -\min(A,(T+A)/2)\ \le v\le\
+              \min\{2\rho,(T+A-\eta)/(1-3/n)\}.              \tag{12}
+\]
+\pf
+For even \(n\) and \(0\le v\le\rho\), mix zero and one omissions with exact interpolation. When \(D\le2\), the score is at least
+\(nG+2A+(1+3/n)v\). When \(D\ge4\), the bound \(nG+4A\) suffices for the same estimate. The slack is at least \(T+3v/n\). For \(\rho\le v\le2\rho\), mix one and three omissions, keeping the value at \(\rho\) less \(\eta\). For negative \(v\) use the crossing argument on p. 13.
+
+For odd \(n\), mix zero and two omissions. When \(D\le3\), the score for \(v\ge0\) is at least \(nG+3A+3v/n-\eta\). At \(D\ge5\), use \(nG+5A\). At \(v\le0\), use the same crossings as before with the initial bound \(\max(3,D)\). Minimising at \(D=3\) gives slack at least \(T+A+2v\) up to \(-v=A\). \hfill\qedsymbol
+
+\lead{The last analytic dimension}
+At \(n=126\) use the same binary rule as on p. 14. Even the smallest \(T\), for types \(6,7,11\), is \(379/1408000>0\). Each right width dominates the expression in (10). The two carry overlaps are \(452181/19712000\) and \(222527/4224000\). For the other steps, use the type-7 centre \(119/64\), gap \(121/64\) and widths at least \(1.55\) and \(.52\). Each type-8 step is at most \(120/128\), with preceding width above one. The type-11 shifts are at most \(230/1024\). This finishes Theorem 1. \hfill\qedsymbol
+\newpage
+\section{Couple the positive cuts}
+\claim{Theorem 9}{Computer-assisted extension.}
+The pair formula holds for all budgets up to half in dimensions 3 through 277 and for every odd dimension through 341. It holds up to \(p=15/32\) for every dimension. This section uses the common permutation and finite supporting lines proposed in the Hermes draft [7]. The parity extension uses Lemma 8 above.
+
+\lead{One permutation}
+At reference dimension \(N\), retain \(K\) axes as on p. 12. Draw the retained link count \(x\) with probabilities
+\(p_x=\binom bx\binom{N-b}{K-x}/\binom NK\). Use one independent uniform permutation of the positive edges for all choices of \(x\), retaining its first \(y=K-x\) edges and contracting the rest. On the resulting \(y+1\) sites let \(a_i\) count original links before the link draw, with sum \(b\). For \(b>0\), let \(c\) be the largest population at \(y_*=\min(K-3,N-b)\). Further cuts only refine the partition. Thus \(x\le2\) requires \(\max a_i\le c\), and \(x\ge3\) requires \(\max a_i\ge c\).
+
+\lead{Conditional cost}
+Let \(s_i\) denote a site's mass, \(d_i\) its degree in the positive tree and \(r_{ij}\) the mass of its branch through neighbour \(j\). Set
+\[
+ V_i=\pos{s_i},\quad U_i=(K-d_i)V_i+\sum_{j\sim i}\pos{s_i+r_{ij}}.
+\]
+At zero, one or more retained links the respective site contributions \(\ell_i\) are \(U_i,V_i,0\). The facet identity [4, p. 3] gives \(2K\E L=x+\sum_i\E\ell_i\) conditional on the cuts and count. Averaging the uniform draw of \(x\) links gives
+\[
+ \E\ell_i=\left(U_i\binom{b-a_i}x+V_i a_i\binom{b-a_i}{x-1}\right)/\binom bx .
+\]
+Let \(F_x(c)\) be a lower bound for \(\sum_i\E\ell_i-y\) under the stated restriction. Then \(4\E L-1\ge1+(2/K)\min_c\sum_x p_x F_x(c)\), with \(\lceil b/(1+y_*)\rceil\le c\le b\). Take the minimum \emph{after} summing. At \(b=0\) use \(L\ge1\).
+\newpage
+\section{Verifying the finite lines}
+For \(1\le x<K,\ y\le6\), use every positive tree on \(y+1\) sites. Intersect the affine space \(\sum s_i=1\) with the sign cells of \(s_i\) and \(s_i+r_{ij}\). On each closed cell the cost at fixed populations is linear and bounded below. There is no line because the coordinates have fixed weak signs. A minimum occurs at a vertex. Indeed a feasible point on a positive-dimensional face can move without increasing cost until a new constraint binds. An infinite improving ray would violate boundedness, and for a flat line choose the bounded direction.
+
+Compute intersections of \(y\) independent homogeneous rows, normalising their null vectors to sum one. Discard zero-sum rays. Only the sorted list of pairs \((V_i,U_i-KV_i)\) matters because all population restrictions are symmetric. The file \code{coupled.py} generates trees by Prüfer words, reduces repeated tree shapes by rooted parenthesis codes and intersects planes by integer elimination. At \(y=6\) there are 11 shapes, 877 vertices over those shapes and 30 distinct lists.
+
+\lead{Population allocation}
+For each pair the program checks that the drops of the cost on p. 16 as \(a_i\) increases are nonnegative and nonincreasing. Under an upper cap, take the \(b\) largest drops from the allowed prefixes, preferring earlier positions at ties. This gives feasible prefixes and maximises the reduction. For a lower bound on the maximum, fix a site of size \(a\ge c\), use unrestricted drops elsewhere and minimise over site and size.
+
+At \(x=0,K\) use \(F_x=K,0\), respectively. For \(y>6\) use [4, p. 3], giving \(F_1=1\) and \(2F_x=\max(2x,K+2+(K\bmod2),2K+6-3x)-2K\) for \(x\ge2\).
+
+\lead{Output}
+The following are \(10^4G_K\) and \(10^3s_K\) in order \(K=5,\ldots,10\). The 1,908 rational checks give \(4\E L-1\ge G_K-s_K(2b-N)/N\) for both reference dimensions and every \(0\le b\le N\).
+\[
+\begin{array}{c|rrrrrr}
+96 &10769&9669&8864&8043&7327&6760\\
+&734&671&628&536&398&276\\
+220&10847&9767&8981&8177&7463&6903\\
+&733&667&622&509&395&276
+\end{array}
+\]
+Lift as on p. 12 to any \(n\ge N\).
+\newpage
+\section{Joining the certified intervals}
+A pattern \(u\) represents the binary expansion of \(w=u/512\). Bit \(i\) of \(u\) takes type \(10-i\) once. Use ordinary depth ten, with \(\eta=1/512\). Write \(J=\sum y_K K\), so \(H=nw-J\). Use the other notation of page 13.
+
+\lead{All dimensions}
+Use Theorem 1 for \(n\le126\). For \(n\ge96\), take the lines at 96 and patterns 32 through 38. Direct substitution gives \(w+B\le J<1\), \(G\ge w+1/512\). For \(w\le\epsilon\le w+1/512\), the difference \(h-H=n(\epsilon-w)+J-1\) lies between \(-A\) and \(\rho(n-11)\). Use ordinary crossings below \(H\), arbitrary ordinary omissions above. Then \(S\ge nG\ge1+h\). This joins the earlier finite prefix \(p\le473/1024\) of [2].
+
+\lead{Even dimensions}
+Use (11) and patterns
+\[
+             5,\ 8,\ 11,\ 13,\ 16,\ 20,\ 23,\ 25,\ 27,\ 29,\ 32.
+\]
+In each range \(96\)--\(219\) and \(220\)--\(274\) use its lower endpoint as reference. Replace \(3/n\) in the upper width by \(3/n_{\max}\). The code checks \(T\ge0\), \(T+3\rho/n_{\max}\ge\eta\), the size condition in Lemma 8 and all overlaps from \(9/4\) to \(n/16-1\) at the endpoints. Left endpoints are convex and right endpoints concave, so this suffices. At 276 insert pattern 28 before 29. For 29, \(T=-6361/1280000\) and the usable interval starts at \(5027553/320000\), below the end \(29137211/1840000\) of pattern 28. The least join has slack \(1814713/29440000\).
+
+\lead{Odd dimensions}
+Use patterns 1 through 32 and (12) with \(3/n_{\max}\) in place of \(3/n\). Use the same ranges, extending the second to 341. The endpoint test works again, with smallest overlap \(4089607/1730560000\). This proves Theorem 9. \hfill\qedsymbol
+\newpage
+\section{A matching order near one half}
+\claim{Theorem 10}{An analytic square-root band.}\par
+Let \(n\ge25600\). Set \(m=\lfloor\sqrt{2n/3+400}\rfloor-20\). Then equality holds for
+\[
+        \frac12-\frac{m+2}{8n}\le p\le\frac12 .
+\]
+Every batch can leave one facet entirely unread internally. The construction uses the potential of [7, pp. 8--10]. Keeping the mixed second moment and bounding the third moment enlarge its interval. The proof here is independent of the finite checks on pp. 16--18.
+
+\lead{Omitting \(k\) axes}
+Let \(\lceil m/2\rceil\le k\le m\), \(K=n-k\). Thus \(3k^2+120k\le2n\), \(k\ge52\), \(n<10k^2\), and \(k/n<1/100\). Consider the constant experiment of p. 12 retaining \(K\) axes. Let \(g\) be the number of omitted links among the \(k\) omissions. If \(D\le-k\), the parity bound suffices below. Otherwise \(b>K/2>49n/100\). Condition on \(g\) and on the positive cuts. There are \(n-b-k+g+1\) sites and the omitted links are uniform among the \(b\) original links.
+
+\lead{The local inequality}
+Suppose \(g\ge10\), \(t=g/b\le1/16\). Root the contracted positive tree. At a site let \(z\) be the subtree mass, \(z_i\) the child subtree masses, \(s=z-\sum z_i\), and \(a\) the original link count at this site. Put
+\[
+ f(z)=\min(1,\pos z),\quad H(z)=\min(1,2\sqrt{\pos z},\pos z/(4t)),
+ \quad F=f+4H .
+\]
+These functions are nondecreasing and subadditive by concavity on the positive half-line and truncation at zero. With \(\ell\) as on p. 16,
+\[
+       \E\ell\ge t\left(4-(3+64t^2)a+F(z)-\sum_i F(z_i)\right).   \tag{13}
+\]
+At \(a\ge3\) the right side is nonpositive since \(F\le5\). At \(a=2,s\le0\) this follows by subadditivity.
+\newpage
+\section{The signed potential in detail}
+For \(s\ge0\), the zero-hit value \(U\) is at least \(1+(K-1)s\) by summing the branch masses. At \(a=2\), (13) requires at most \(t(F(s)-2)\le9ts\) since \(8\sqrt{s}\le2+8s\). The two omission probabilities give
+\[
+ \E\ell\ \ge st\left(2+\frac{(K-3)(g-1)}{b-1}\right)\ge9st ,
+\]
+using \(9(K-3)\ge7(b-1)\). At \(a=0\), use \(U\ge1\ge9t\). At \(a=1\) use \(tU+(1-t)s\ge t+(1+t(K-2))s\) and \(F(s)\le(1+1/t)s\).
+
+\lead{Negative site mass}
+For \(s<0\) put \(P=\sum z_i\). Then
+\(U=\pos{1-P}+\sum_i\pos{z-P+z_i}\). At the root the first term vanishes. Replacing negative child masses by zero with \(z\) fixed can only decrease this expression and preserves the potentials. Let \(u\) be the largest remaining child mass or zero, \(V=P-u\). Thus \(U\ge\pos{1-P}+\pos{z-V}\).
+
+For \(a=0\) it suffices to have \(U+4t\sum H(z_i)\ge4t(1+H(z))\). If \(u\ge1/4\), then \(H(u)=1\) and the other children supply at least \(H(V)\). Use \(4tH(z-V)\le\pos{z-V}\). Otherwise \(H(z_i)\ge4z_i\) and \(\pos{1-P}+16tP\ge16t\).
+
+For \(a=1\), use \(\pos{1-P}+\sum f(z_i)\ge1\) and \(f(z)-\pos{z-V}\le\min(f(z),V)\). With \(d_0=64t^2\), it suffices that
+\[
+              4\left(\sum H(z_i)-H(z)\right)\ge\min(f(z),V)-d_0 .
+\]
+If \(u\ge1/4\), use \(H(V)\ge\min(1,V)\). For \(d_0\le u<1/4\), use \(H(z_i)\ge2z_i/\sqrt u\) and \(H(z)\le2\sqrt P\le2\sqrt u+V/\sqrt u\). If \(u<d_0\), then \(\sum H(z_i)=P/(4t)\). For \(P\le d_0\) use subadditivity. Otherwise \(P/t-8\sqrt P\ge P-d_0\) by equality at \(d_0\) and the derivative bound thereafter. This proves (13).
+\newpage
+\section{Keep the cancellation in the moments}
+Sum (13). Only \(F(1)=5\) remains from the potentials. With \(x=b-g\), the conditional value of \(x+\sum\E\ell_i\) is at least
+\[
+ b-64g^3/b^2+(g/b)\{4(-D-k+g)+9\}.
+\]
+Drop \(9g/b\) and subtract \(10{\bf1}_{g<10}\) to cover all \(g\). Indeed for \(g<10\), \(D>-k\) and \(4g^2/b<1\), so \(x\) alone suffices. Averaging, with \(S_k=4n\E L-n\), gives
+\[
+ K(S_k-D-k)\ \ge\ k^2-7kD
+ -\frac{8k(k-1)(n-b)}{n-1}-128n\E[g^3]/b^2-20n\pr(g<10).
+\]
+Here \(\E g=kb/n\) and \(\E[g(k-g)]=k(k-1)b(n-b)/(n(n-1))\). Substituting \(2b=n+D\), the first three terms together are at least \(-3k^2-7k\pos D\).
+
+The first three falling factorial moments of \(g\) are bounded by the corresponding powers of \(kb/n\), by sampling without replacement. Thus
+\[
+ 128n\E[g^3]/b^2\le128(k^3/n+3k^2/n+k/b)<92k .
+\]
+Also \(\E 2^{-g}\le(1-b/(2n))^k\). Averaging two population values preserves the linear terms in the elementary symmetric mean and increases their product. Repeatedly average the extremes to reach the common mean in the limit. Hence \(20n\pr(g<10)\le102400 k^2(151/200)^k<3k\) by substitution at 52 and decreasing ratio. In summary,
+\[
+ S_k\ge D+k-(3k^2+100k+7k\pos D)/K .                         \tag{14}
+\]
+This holds also for \(D\le-k\) by parity.
+
+\lead{Exact cost}
+In a partition with equal blocks of weight \(w=2^{-j}\le1/4\), give one block \(k\) omissions and another all its primary crossings. Read everything internal elsewhere in the chosen facet and no other edges. Then \(h=w(k-2)\).
+\newpage
+\section{The scope of the conclusion}
+The other blocks contribute at least \((1-2w)\max(2,D)\), and the all-crossing block at least \(-wD\). By (14),
+\[
+ S-1-h\ge(1-2w)\max(2,D)-1+
+                w\left(2-\frac{3k^2+100k+7k\pos D}{K}\right).
+\]
+For \(D\le2\) take \(D=2\) on the right, and for \(D>2\) the slope is positive. Since \(3k^2+114k\le2K\), the bound is at least \(1-4w\ge0\). Interpolate adjacent counts in the omission block. The intervals \(w[\lceil m/2\rceil-2,m-2]\) overlap for successive dyadic weights. Stop at \(j=\lceil\log_2 m\rceil\), which leaves enough unsplit axes since \(j+k+1\le n\). For \(0\le h\le2\) use [2, p. 4]. Below zero read the entire interior and a fraction \(-h/2\) of crossings, as on p. 13 with no special blocks. This proves Theorem 10. \hfill\qedsymbol
+
+\lead{A matching order for a restricted family}
+Let \(W_n\) be the largest \(j/M\) such that at each budget \(M/2-j,\ldots,M/2\) some optimal law is supported on batches each having a facet with internal measured density at most \(2^{-96}\). The facet may depend on the batch. Theorem 10 gives a lower bound \((m+2)/(8n)-1/M\). For all sufficiently large \(n\), Theorem 2 applies at the first grid distance at or above \(512/\sqrt{n-1}\) below half. Thus
+\[
+        W_n=\Theta(n^{-1/2}),\qquad
+        \liminf_{n\to\infty}\sqrt n\,W_n\ge1/(4\sqrt6).
+\]
+The lower bound even leaves that facet entirely empty. The upper bound requires enormous dimensions. It gives no upper bound for unrestricted laws.
+
+\lead{An open budget}
+At \(n=278,\ q=261\cdot2^{276}\), we have \(h=16\). The combined intervals implemented here leave
+\[
+             \frac{4173267}{8896000}<p<\frac{23224141993}{49461760000}.
+\]
+The pair and padding at the preceding covered integer budget give \(26.52877\%<R<26.54414\%\). Failing two classes of laws does not rule out a mixture. The unrestricted conjecture remains open.
+\newpage
+\section{Review guide and sources}
+\lead{Where to start}
+For a short local check use pp. 2--3. For the upper restriction on the width check the two swaps on p. 10, including their conditioning. For the constructive direction the key steps are the signed inequality (13) and retaining the \(D\)-term in (14). Theorems 1, 2 and 10 do not use the finite calculation in Theorem 9 or the two layer examples.
+
+\lead{Reproduction}
+Run \code{make paired} from the repository root with Python 3.10 or newer. The exact support calculation uses a separate implementation of the argument of [7]. The supplied draft and this implementation agree on all twelve minimum margins. Numerical diagnostics are separate from the proofs. Independent mathematical review remains open. No priority claim is made.
+
+\lead{Contributions}
+Artem Prianishnikov directed the investigation, proposed randomised tests, requested correlated sampling and supplied the Hermes draft. Its coupling, constants and potential are used with attribution. OpenAI's ChatGPT developed the long-arm tests, parity and moment refinements, implemented and ran the repository checks and prepared this note.
+
+\begingroup\small\raggedright
+\textbf{[1]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/cube-risk}{\emph{Cube Risk}}, Square Sinks, study 04, pp. 2--3.\par
+\textbf{[2]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/half-cube}{\emph{Half Cube}}, study 05, pp. 2--6 and projection certificates.\par
+\textbf{[3]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/link-counts}{\emph{Counting links in a random projection}}, study 06, Lemma 3.\par
+\textbf{[4]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/e8e364cff8ad1b71c2af574debf1446a9d0cda74/studies/branch-weights}{\emph{Weighted branches in a random projection}}, study 07, pp. 2--14.\par
+\textbf{[5]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/6eca2dc2423528c65b71d245eebb3ac7b3d91aa1/studies/white-regions}{\emph{Sampling across white regions}}, study 08, pp. 2--14.\par
+\textbf{[6]}\quad R. O'Donnell, \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{\emph{Analysis of Boolean Functions}}, Chapter 9, small-set expansion.\par
+\textbf{[7]}\quad Hermes Agent, \emph{Coupling positive cuts. Two short bridges and wider bounds}, review draft supplied by the project lead, 31 December 2026. Pages 4--7 give the finite lines and original extension through 266. Pages 8--10 introduce (13) and prove the band of asymptotic width \(1/(16\sqrt n)\). Pages 12--13 independently use the parity surplus for the extension through 124.
+\endgroup
+\end{document}

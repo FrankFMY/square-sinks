@@ -1,5 +1,7 @@
 # Weighted branches in a random projection
 
+> [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
+
 **Square Sinks · Study 07 · 31 December 2026 · Research draft**
 
 [Proof, 15 pages](docs/Branch-Weights.pdf) · [Кратко на русском](docs/Branch-Weights-RU.pdf) · [Source](docs/Branch-Weights.tex) · [Offline calculator](../half-cube/docs/Half-Cube-Lab.html) · [Review questions](../../docs/REVIEW.md)

@@ -8,16 +8,15 @@ Fix a dimension n ≥ 3. Let M = n · 2ⁿ⁻¹ be the number of cube edges. The
 
 **Conjecture.** The minimax error equals (M − q)/(2M) for every integer q between 0 and M/2.
 
-[Study 08](../studies/white-regions/docs/White-Regions.pdf) gives a table-free argument through dimension 114. Including the earlier [projection certificates](../studies/half-cube/README.md) gives complete first-half coverage through 119. The first interval left in the combined results is at $n=120$ and $7213/15360 < q/M < 1442797/3072000$. At $q=37454594446814540087197521292106693345$ the error lies between 26.518579% and 26.520183%, rounded outward.
+[Study 09](../studies/paired-tests/docs/Paired-Tests.pdf) proves the full first half analytically through dimension 126. With finite certificates the result reaches 277 and all odd dimensions through 341. The first remaining interval in the combined results is at $n=278$ and $4173267/8896000<q/M<23224141993/49461760000$. At $q=261\cdot2^{276}$ the error lies between 26.52877% and 26.54414%, rounded outward.
 
-Suggested independent checks follow the argument in study 08.
+**A short argument to check first.** On pp. 2–3 compare the hub with a specified attached negative leaf on their common missed-link event. Is it valid to charge the other $b-1$ links only? Check the without-replacement coefficient on the five-axis example. Pages 4 and 11 show why testing all positive stars is insufficient.
 
-1. On pp. 3–4, can an adjacent special region change a component's exit count? Check projected sites containing negative leaves and the sign of the exterior correction in (4).
-2. On p. 5, verify the degree inequality for arbitrary signed masses, including ties for maximum degree. Can the degree estimate be strengthened after averaging the projection?
-3. On pp. 6–8, check that the first draw of links takes place after fixing all masses. Verify convexity at the join to the improved terms and the neighbouring supporting slopes.
-4. On pp. 9–11, check the exact cost of a partially sampled direction and both carries in the binary partition. Are there dimension-independent alternatives to the final overlap?
-5. On p. 12, test the necessity of the white exit conditions outside the exceptional event. Could correlations between axes avoid this obstruction and also the distinct obstruction in [study 07, Theorem 8](../studies/branch-weights/docs/Branch-Weights.pdf)? A refutation must address every admissible law.
-6. In Theorem 7, verify the uniform placement of each spoke's tip direction after conditioning on its starting edge. Can one strengthen the union bound using correlations between neighbouring sites? Check the parity construction on p. 15 against the feasible upper bound at the same budget.
+1. On pp. 7–11, condition on the primary pair and check the role swaps in the two different arms. In (9), only the extra term drops the second arm condition. Does the estimate hold for an arbitrary fixed mask with a sparse facet?
+2. On p. 15, check the use of $D=2b-n$ at the two integers around a parity change. Review the case $T<0$ in (11), including the use of pattern 29 at dimension 276.
+3. On pp. 16–18, check the shared population cap before minimising over the link count distribution. Verify that every signed cell has a minimising vertex. [The implementation](../studies/paired-tests/code/coupled.py) uses a separate enumeration from the supplied Hermes draft.
+4. On pp. 19–22, the local potential, mixed second moment and third factorial moment are the key steps for the positive direction. Can either asymptotic constant for $W_n$ be improved?
+5. The main open question is about mixtures that include batches with no sparse facet. Can a common distribution satisfy all signed tree constraints, or can one prior force excess error against every distribution at the same integer budget?
 
 [Track the conjecture in issue 1](https://github.com/FrankFMY/square-sinks/issues/1).
 

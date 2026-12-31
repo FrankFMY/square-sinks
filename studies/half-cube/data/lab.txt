@@ -1,1 +1,1 @@
-1950 first-half calculator tests in two modes, dimensions 3 to 128
+11534 first-half calculator tests in two modes, dimensions 3 to 360

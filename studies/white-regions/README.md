@@ -1,5 +1,7 @@
 # Sampling across white regions
 
+> [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
+
 **Square Sinks · Study 08 · 31 December 2026 · Research draft**
 
 [Proof, 15 pages](docs/White-Regions.pdf) · [Кратко на русском](docs/White-Regions-RU.pdf) · [TeX source](docs/White-Regions.tex) · [Calculator](../half-cube/docs/Half-Cube-Lab.html) · [Review questions](../../docs/REVIEW.md)
@@ -42,7 +44,7 @@ python3 studies/cube-risk/code/optimal.py 96 1787387346321803456110351519580
 python3 studies/cube-risk/code/optimal.py 120 37454594446814540087197521292106693345
 ~~~
 
-The first budget now has exact error about 26.50%. For the second, the bounds are approximately 26.518579% and 26.520182%. It lies inside the first gap in the combined results, $7213/15360 < p < 1442797/3072000$. The entire first half in arbitrary dimension remains an [open question](https://github.com/FrankFMY/square-sinks/issues/1).
+The first budget now has exact error about 26.50%. For the second, study 09 now proves the exact pair bound of approximately 26.518579%. It lay inside the first gap in study 08, $7213/15360 < p < 1442797/3072000$. The entire first half in arbitrary dimension remains an [open question](https://github.com/FrankFMY/square-sinks/issues/1).
 
 - [check.py](code/check.py) uses exact arithmetic for convex supporting lines, endpoints and the obstruction. It reads no input files.
 - [stress.py](code/stress.py) checks 5,000 signed degree examples, 500 projection identities and 500 tests of touching subcubes. Another 120 small tests compare the neighbourhood inequality with direct permutations of the test axes. It uses seed 88034. These diagnostics are separate from the proof.

@@ -2,7 +2,7 @@
 import argparse
 import csv
 from fractions import Fraction as F
-from math import comb
+from math import comb, isqrt
 from pathlib import Path
 from functools import cache
 from solve import solve
@@ -132,18 +132,47 @@ def known():
 
 @cache
 def first_half_bands(n, analytic_only=False):
-    """Closed density intervals certified by studies 05, 07 and 08."""
+    """Closed density intervals certified by studies 05, 07, 08 and 09."""
     if n < 3:
         raise ValueError('Require dimension at least 3')
-    if n <= 114:
+    if n <= 126 or (not analytic_only and (n<=277 or (n%2 and n<=341))):
         return ((F(0), F(1,2)),)
-    end = F(7,16) if analytic_only else F(473,1024)
+    end = F(7,16) if analytic_only else F(15,32)
     spans = [(F(0),end), (F(4*n-13,8*n),F(1,2))]
-    slope = {5:F(3,4), 6:F(3,5), 7:F(1,2), 8:F(1,2)}
-    gain = {5:F('1.0008'), 6:F('.841'), 7:F('.720'), 8:F('.463')}
-    # Study 08, Lemma 6. The second group adds a type-5 prefix.
+    if n>=25600:
+        m = isqrt(2*n//3+400)-20
+        spans.append((F(1,2)-F(m+2,8*n),F(1,2)))
+    if not analytic_only:
+        # Study 09, finite support at N=220 and the parity interpolation.
+        lines = [(10847,733),(9767,667),(8981,622),(8177,509),(7463,395),(6903,276)]
+        e = F(1,512)
+        for mask in range(1,33):
+            rho = 1-F(mask,512)
+            H = G = B = F(0)
+            for k,(g,b) in enumerate(lines,5):
+                if mask & (1<<(10-k)):
+                    y = F(1,2**(k-1))
+                    H += (n-k)*y
+                    G += F(g,10000)*y
+                    B += F(b,1000)*y
+            A = rho-B
+            T = n*G+2*A-1-H
+            if n%2:
+                if T+A<e:
+                    continue
+                left = min(A,(T+A)/2)
+                right = min(2*rho,(T+A-e)/(1-F(3,n)))
+            else:
+                left = min(A,T) if T>=0 else n*T/3
+                if -left>rho:
+                    continue
+                right = rho+min(rho,max(0,T+3*rho/n-e))
+            spans.append(((n-1-H-right)/(2*n),(n-1-H+left)/(2*n)))
+    slope = {5:F(3,4), 6:F(3,5), 7:F(1,2), 8:F(1,2), 11:F(0)}
+    gain = {5:F('1.010'), 6:F('.858'), 7:F('.741'), 8:F('.463'), 11:F(3,11)}
+    # Study 09, Lemma 7. The second group adds a type-5 prefix.
     for extra in ((), (5,)):
-        for group in ((7,), (6,), (6,8), (6,7), (5,)):
+        for group in ((7,), (6,), (6,8), (6,7), (6,7,11)+(11,)*len(extra), (5,)):
             types = group+extra
             rho = 1-sum(F(1, 2**(k-1)) for k in types)
             B = sum(slope[k]/2**(k-1) for k in types)
@@ -151,12 +180,12 @@ def first_half_bands(n, analytic_only=False):
             H = sum(F(n-k,2**(k-1)) for k in types)
             T = n*sum(gain[k]/2**(k-1) for k in types) + 2*A-1-H
             eta = F(1,512)
-            if T < B+eta:
+            if T < eta or T+3*A/n < B+eta:
                 continue
             left = H-min(A,T)
-            width = min(2*rho,T+A-eta)
+            width = min(2*rho,T+A+3*A/n-eta)
             if types == (5,):
-                width = max(width,T)  # p. 11, arbitrary ordinary omissions
+                width = max(width,T)  # p. 14, arbitrary ordinary omissions
             spans.append(((n-1-H-width)/(2*n),(n-1-left)/(2*n)))
     merged = []
     for a,b in sorted(spans):
@@ -205,9 +234,9 @@ def fast(n,q):
         if 16*q <= 7*M:
             return d/2,'white regions'
         if any(a*M <= q <= b*M for a,b in first_half_bands(n, True)):
-            return d/2,'white regions and bounded projections'
-        if 1024*q <= 473*M:
-            return d/2,'half-cube certificate'
+            return d/2,'bounded projections and parity'
+        if any(a*M <= q <= b*M for a,b in first_half_bands(n)):
+            return d/2,'coupled positive cuts and finite certificates'
         # No first-half shortcut applies. Skip the sparse-omission tests.
         return None,'general finite game required'
     if n<=6 and m>=k and 2*comb(m-1,k-1)>=comb(M-1,k-1):

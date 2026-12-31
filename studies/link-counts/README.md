@@ -1,5 +1,7 @@
 # Counting links in a random projection
 
+> [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
+
 **Square Sinks · Study 06 · 31 December 2026 · Research draft**
 
 [Proofs, 6 pages](docs/Link-Counts.pdf) · [Кратко на русском, 2 страницы](docs/Link-Counts-RU.pdf) · [Exact intervals](data/coverage.csv) · [Offline calculator](../half-cube/docs/Half-Cube-Lab.html) · [Open question](../../docs/REVIEW.md)
@@ -38,7 +40,7 @@ sha256sum -c SHA256SUMS
 | --- | --- | --- |
 | [Schedule verifier](code/verify.py) | [1,418 segments and 202,488 endpoint inequalities](data/check.txt), dimensions 50–100 | Reads the schedules, recomputes scores and compares the entire CSV. Does not call the search. Both use [score.py](code/score.py). |
 | [Direct checks](code/stress_links.py) | [1,257 population cases, 5,076 signed examples, 9,985 dimension checks](data/tests.txt) | Enumerates subsets in small populations, tests the facet bound using direct observation cells with seed 31122026 and checks the auxiliary inequalities through dimension 10,000. Reuses tree utilities from study 05. |
-| [Command-line checks](code/check_cli.py) | [2,103 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against historical and current boundaries, including neighbours one edge away, and selected dimensions through 10,000. |
+| [Command-line checks](code/check_cli.py) | [3,481 boundary cases](data/boundaries.txt) | Tests the Python shortcut in study 04 against historical and current boundaries, including neighbours one edge away, and selected dimensions through 10,000. |
 
 From the repository root, `make coverage` also verifies the earlier projection data, the eight-dimensional example and the first-half calculator. The [reproduction guide](../../docs/REPRODUCE.md) lists the full suite.
 

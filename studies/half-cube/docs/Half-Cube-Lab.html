@@ -14,17 +14,17 @@ output,span,div{overflow-wrap:anywhere}button{font:600 13px/1.4 system-ui;paddin
 @media(max-width:720px){main{padding:16px 12px}.grid{grid-template-columns:1fr}.grid,section{gap:12px}section{padding:17px}header{font-size:10px}.cap{font-size:11px}.row{gap:7px}.fields{grid-template-columns:95px minmax(0,1fr)}}
 </style></head>
 <body><main>
-<header><b>Square Sinks &nbsp; / &nbsp; 05–08</b><span>31.12.2026 &nbsp; · &nbsp; Черновик</span></header>
+<header><b>Square Sinks &nbsp; / &nbsp; 05–09</b><span>31.12.2026 &nbsp; · &nbsp; Черновик</span></header>
 <h1>Какова минимальная ошибка?</h1>
 <p class="lead">Выбираем рёбра до того, как узнаем их направления и стоки всех квадратов. Проверяем разложимость ориентации куба. Здесь можно исследовать бюджеты от нуля до половины рёбер.</p>
 <div class="grid">
 <section><div class="fields">
-<label>Размерность<input type="number" min="3" max="128" id="n" value="8" step="1"></label>
-<label>Число измерений<input id="q" inputmode="numeric" value="301" maxlength="70"></label></div>
+<label>Размерность<input type="number" min="3" max="360" id="n" value="8" step="1"></label>
+<label>Число измерений<input id="q" inputmode="numeric" value="301" maxlength="120"></label></div>
 <input type="range" min="0" max="100000" value="0" aria-label="Доля измеренных рёбер" id="range">
 <div class="row"><small id="part"></small><small>Предел 50%</small></div>
 <p class="note" id="count"></p>
-<div class="samples"><button data-n="8" data-q="301">8 · 301 ребро</button><button data-n="33" data-q="21474836480">33 · сложный пример</button><button data-n="50" data-q="13021889802200789">50 · решено</button><button data-n="80" data-q="22486020244832102649534873">80 · решено</button><button data-n="96" data-q="1787387346321803456110351519580">96 · решено</button><button data-n="120" data-q="37454594446814540087197521292106693345">120 · пробел</button><button id="half">Половина</button></div>
+<div class="samples"><button data-n="8" data-q="301">8 · 301 ребро</button><button data-n="33" data-q="21474836480">33 · сложный пример</button><button data-n="50" data-q="13021889802200789">50 · решено</button><button data-n="80" data-q="22486020244832102649534873">80 · решено</button><button data-n="96" data-q="1787387346321803456110351519580">96 · решено</button><button data-n="120" data-q="37454594446814540087197521292106693345">120 · решено</button><button data-n="126" data-q="2516931607301259301752472967305496386276">126 · решено</button><button data-n="266" data-q="7558907585412001237250713901367146624661464598973016020495791084036569102895022080">266 · сертификат</button><button data-n="278" data-q="31689786304432205469373722355058652164604261562038025940420189933865876152409963626496">278 · пробел</button><button id="half">Половина</button></div>
 </section>
 <section id="result" aria-live="polite"><div class="cap" id="title"></div><div id="error"></div><div id="fraction"></div><p id="reason"></p></section>
 </div>
@@ -36,28 +36,52 @@ output,span,div{overflow-wrap:anywhere}button{font:600 13px/1.4 system-ui;paddin
 <details><summary>Как читать результат</summary>
 <p>У куба размерности n есть M = n · 2ⁿ⁻¹ рёбер. На каждом ребре стоит стрелка. В каждой грани есть единственный сток. Разложимость означает, что в любой грани положительной размерности найдётся ось, по которой все стрелки направлены одинаково.</p>
 <p>На зелёных участках оптимальная ошибка равна (M − q) / (2M). В оранжевой зоне это нижняя граница. Верхнюю здесь даёт стратегия для последнего доказанного меньшего бюджета. Оставшиеся измерения можно провести и не использовать. Проценты округлены, дроби точны.</p>
-<p>Размерность можно менять от 3 до 128. До 114 включительно вся первая половина доказана аналитически. С учётом сертификатов работы 05 граница доходит до 119. Переключатель исключает результаты, которые опираются на эти сертификаты. Узкие пробелы на шкале могут занимать меньше пикселя. Их точные границы указаны в тексте. Ползунок округляет бюджет до целого числа рёбер. Поле выше позволяет ввести точное значение.</p>
+<p>Размерность можно менять от 3 до 360. До 126 включительно вся первая половина доказана аналитически. При больших размерностях переключатель позволяет убрать дополнительные интервалы из вычислительных сертификатов работ 05 и 09. Узкие пробелы на шкале могут занимать меньше пикселя. Их точные границы указаны в тексте. Ползунок округляет бюджет до целого числа рёбер. Поле выше позволяет ввести точное значение.</p>
 </details><footer><span>Артём Прянишников &nbsp; · &nbsp; Square Sinks</span><span>Математика и код с использованием ChatGPT</span></footer>
 </main><script>
 "use strict";
-// Fixed-point h with denominator 1,280,000, divisible by every block cost.
+// Fixed-point h with a common denominator for all projection and parity terms.
 function intervals(n, M, analytic) {
- if(n<=114) return [[0n,M/2n]];
- const d=BigInt(n), unit=1280000n, eta=unit/512n;
- const spans=[[0n,analytic?7n*M/16n:473n*M/1024n],[(4n*d-13n)*M/(8n*d),M/2n]];
- const gains={5:10008n,6:8410n,7:7200n,8:4630n};
- const slopes={5:15n,6:12n,7:10n,8:10n};
+ if(n<=126 || (!analytic && (n<=277 || (n%2 && n<=341)))) return [[0n,M/2n]];
+ const d=BigInt(n), unit=5120000n*66n*d*(d-3n), eta=unit/512n;
+ const spans=[[0n,analytic?7n*M/16n:15n*M/32n],[(4n*d-13n)*M/(8n*d),M/2n]];
+ const gains={5:1010n,6:858n,7:741n,8:463n};
+ const slopes={5:15n,6:12n,7:10n,8:10n,11:0n};
  const min=(a,b)=>a<b?a:b;
- for(const extra of [[],[5]]) for(const group of [[7],[6],[6,8],[6,7],[5]]){
+ if(!analytic){
+  const lines=[[10847n,733n],[9767n,667n],[8981n,622n],[8177n,509n],[7463n,395n],[6903n,276n]];
+  for(let mask=1;mask<=32;mask++){
+   let H=0n,G=0n,B=0n;
+   const rho=unit*(512n-BigInt(mask))/512n;
+   for(let k=5;k<=10;k++) if(mask & (1<<(10-k))){
+    const y=unit/2n**BigInt(k-1),[g,b]=lines[k-5];
+    H+=y*(d-BigInt(k));G+=y*g/10000n;B+=y*b/1000n;
+   }
+   const A=rho-B,T=d*G+2n*A-unit-H;
+   let left,right;
+   if(n%2){
+    if(T+A<eta) continue;
+    left=min(A,(T+A)/2n);
+    right=min(2n*rho,(T+A-eta)*d/(d-3n));
+   }else{
+    left=T>=0n?min(A,T):d*T/3n;
+    if(-left>rho) continue;
+    right=rho+min(rho,-min(0n,-T-3n*rho/d+eta));
+   }
+   const scale=2n*d*unit,mid=(d-1n)*unit-H;
+   spans.push([((mid-right)*M+scale-1n)/scale,(mid+left)*M/scale]);
+  }
+ }
+ for(const extra of [[],[5]]) for(const group of [[7],[6],[6,8],[6,7],[6,7,11,...(extra.length?[11]:[])],[5]]){
   const blocks=group.concat(extra);
   let rho=unit, B=0n, H=0n, G=0n;
   for(const k of blocks){
    const y=unit/2n**BigInt(k-1);
-   rho-=y; B+=y*slopes[k]/20n; H+=y*(d-BigInt(k)); G+=y*gains[k]/10000n;
+   rho-=y; B+=y*slopes[k]/20n; H+=y*(d-BigInt(k)); G+=k===11?y*3n/11n:y*gains[k]/1000n;
   }
   const A=rho-B,T=d*G+2n*A-unit-H;
-  if(T<B+eta) continue;
-  let width=min(2n*rho,T+A-eta);
+  if(T<eta || T+3n*A/d<B+eta) continue;
+  let width=min(2n*rho,T+A+3n*A/d-eta);
   if(blocks.length===1 && blocks[0]===5 && T>width) width=T;
   const scale=2n*d*unit, mid=(d-1n)*unit-H;
   spans.push([((mid-width)*M+scale-1n)/scale,(mid+min(A,T))*M/scale]);
@@ -76,14 +100,14 @@ const int=x=>x.toLocaleString("ru-RU");
 function gcd(x,y){while(y){[x,y]=[y,x%y]}return x}
 function rat(x,y){let g=gcd(x,y);return x/g+"/"+(y/g)}
 function pct(x,y){let k=(10000000n*x+y/2n)/y;return k/100000n+","+String(k%100000n).padStart(5,"0")+"%"}
-function size(){let n=Number($("n").value);return n>=3&&n<=128&&Number.isInteger(n)?BigInt(n)*(1n<<BigInt(n-1)):0n}
+function size(){let n=Number($("n").value);return n>=3&&n<=360&&Number.isInteger(n)?BigInt(n)*(1n<<BigInt(n-1)):0n}
 function update(){
  const s=$("q").value.replace(/\s/g,""), M=size(), n=Number($("n").value), q=/^\d+$/.test(s)?BigInt(s):-1n;
  const valid=M!==0n&&q>=0n&&q<=M/2n;
- $("count").textContent=M?"Всего рёбер — "+int(M):"Укажите целую размерность от 3 до 128.";
+ $("count").textContent=M?"Всего рёбер — "+int(M):"Укажите целую размерность от 3 до 360.";
  $("range").disabled=!M;
  document.querySelector(".map").hidden=!valid;
- if(!valid){$("result").className="partial";$("title").textContent="Проверьте ввод";$("error").textContent="";$("part").textContent="";$("fraction").textContent="";$("reason").textContent=M?"Введите целое число от 0 до "+int(M/2n)+".":"Допустимая размерность от 3 до 128.";return}
+ if(!valid){$("result").className="partial";$("title").textContent="Проверьте ввод";$("error").textContent="";$("part").textContent="";$("fraction").textContent="";$("reason").textContent=M?"Введите целое число от 0 до "+int(M/2n)+".":"Допустимая размерность от 3 до 360.";return}
  const analytic=!!$("analytic").checked, spans=intervals(n,M,analytic);
  const all=spans.length===1, known=spans.some(([a,b])=>a<=q&&q<=b);
  const lo=spans.filter(([a])=>a<=q).at(-1)[1];

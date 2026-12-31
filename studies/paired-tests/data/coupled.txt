@@ -1,0 +1,30 @@
+Original chain passed, 1710 pattern checks
+Reference, dimension, odd formula, min join 96 96 False 22594167/11680000
+Reference, dimension, odd formula, min join 96 219 False 81094983/186880000
+Reference, dimension, odd formula, min join 96 96 True 24949963/11520000
+Reference, dimension, odd formula, min join 96 219 True 172360871/184320000
+Reference, dimension, odd formula, min join 220 220 False 5975293/8768000
+Reference, dimension, odd formula, min join 220 274 False 212251/8768000
+Reference, dimension, odd formula, min join 220 220 True 98631041/86528000
+Reference, dimension, odd formula, min join 220 341 True 4089607/1730560000
+Even extension at 276, min join 1814713/29440000
+Positive edges, shapes, vertices, signatures 0 1 1 1
+Positive edges, shapes, vertices, signatures 1 1 2 1
+Positive edges, shapes, vertices, signatures 2 1 4 2
+Positive edges, shapes, vertices, signatures 3 2 16 3
+Positive edges, shapes, vertices, signatures 4 3 49 6
+Positive edges, shapes, vertices, signatures 5 6 211 13
+Positive edges, shapes, vertices, signatures 6 11 877 30
+N = 96 K = 5 min slack 400337/19101270000 at b = 48
+N = 96 K = 6 min slack 54181789/579405190000 at b = 48
+N = 96 K = 7 min slack 6534172/108638473125 at b = 48
+N = 96 K = 8 min slack 4220954869/66300508170000 at b = 48
+N = 96 K = 9 min slack 1701738139/81033954430000 at b = 48
+N = 96 K = 10 min slack 137686653893/2819981614164000 at b = 47
+N = 220 K = 5 min slack 5447213/155400210000 at b = 110
+N = 220 K = 6 min slack 240112171/2863803870000 at b = 110
+N = 220 K = 7 min slack 19598783299/714996366210000 at b = 110
+N = 220 K = 8 min slack 8167108987/701816709690000 at b = 110
+N = 220 K = 9 min slack 27759705539993/384361618006890000 at b = 110
+N = 220 K = 10 min slack 153706033947307/9011144599939310000 at b = 110
+Exact support checks: 1908

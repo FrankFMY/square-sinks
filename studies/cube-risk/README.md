@@ -1,5 +1,7 @@
 # Optimal error on cube orientations
 
+> [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
+
 **Square Sinks · 30 December 2026 · Research draft for independent review**
 
 How well can we decide whether a unique-sink orientation of a labelled Boolean cube is decomposable? A batch of exactly q distinct edge queries is chosen before seeing any data. The directions on those edges and the sinks of all squares are then supplied. The input is fixed before the random choices. Both the choice of edges and the decision may be randomised.

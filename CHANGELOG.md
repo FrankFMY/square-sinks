@@ -2,6 +2,10 @@
 
 ## Working draft after v0.3 · 31 December 2026
 
+[Correlated batches and long branches](studies/paired-tests/README.md) proves a matching square-root order near half for the class of batches with a nearly unread facet. It sharpens the necessary condition of study 08 and separates short and long tests. The analytic first half reaches 126. With finite certificates it reaches 277 and all odd dimensions through 341. The first combined gap is in dimension 278. The study incorporates and extends the common permutation and potential from the Hermes Agent draft. Run `make paired` to reproduce the new checks. The first-half calculator now covers dimensions 3–360.
+
+### Earlier update on the same day
+
 [White regions](studies/white-regions/README.md) extends the analytic first half through dimension 114 and the combined result through 119. It gives a degree bound for boundary sampling, a strengthened projection bound and a path obstruction for a single small white region. A separate necessary condition applies to arbitrary batch laws and excludes a parity construction at the open budget. The first gap in the reported ranges moves to dimension 120. Run `make gates` to reproduce the new checks. The first-half calculator now has an analytic-only switch. The command-line tool can use several disjoint intervals and finds an induced-edge prefix in one pass over its bits.
 
 ### Earlier update on the same day

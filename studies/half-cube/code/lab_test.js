@@ -21,6 +21,16 @@ assert.ok(!out().includes('≤'));
 buttons[4].onclick();
 assert.ok(!out().includes("≤"));
 buttons[5].onclick();
+assert.ok(!out().includes("≤"));
+buttons[6].onclick();
+assert.ok(!out().includes("≤"));
+buttons[7].onclick();
+assert.ok(!out().includes("≤"));
+elements.analytic.checked=true;
+elements.analytic.onchange();
+assert.ok(out().includes("≤"));
+elements.analytic.checked=false;
+buttons[8].onclick();
 assert.ok(out().includes("≤"));
 elements.half.onclick();
 assert.equal(out(),'1/4');
@@ -36,13 +46,13 @@ import json
 def points(n,a):
     M=cube_size(n)
     return [[str(-((-l*M)//1)),str(r*M//1)] for l,r in first_half_bands(n,a)]
-print(json.dumps([[points(n,a) for n in range(3,129)] for a in (False,True)]))
+print(json.dumps([[points(n,a) for n in range(3,361)] for a in (False,True)]))
 `],{cwd:path.join(__dirname,"../../cube-risk/code"),encoding:"utf8"}));
 let count=0;
-for(const mode of [0,1]) for(let n=3;n<=128;n++){
+for(const mode of [0,1]) for(let n=3;n<=360;n++){
  const M=BigInt(n)*2n**BigInt(n-1);
  const spans=expected[mode][n-3].map(p=>p.map(BigInt));
- assert.equal(spans.length===1,n<=(mode?114:119));
+ assert.equal(spans.length===1,mode?n<=126:!!(n<=277 || (n%2 && n<=341)));
  const budgets=new Set([0n,M/2n,M/3n,473n*M/1024n,15n*M/32n]);
  for(const x of spans.flat()) for(const delta of [-1n,0n,1n]) budgets.add(x+delta);
  for(const q of budgets){
@@ -64,4 +74,4 @@ for(const mode of [0,1]) for(let n=3;n<=128;n++){
   count++;
  }
 }
-console.log(count,"first-half calculator tests in two modes, dimensions 3 to 128");
+console.log(count,"first-half calculator tests in two modes, dimensions 3 to 360");

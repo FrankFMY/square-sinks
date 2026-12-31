@@ -24,6 +24,8 @@ export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: quick full pairs five risk lab
 
 quick:
+	$(PYTHON) studies/paired-tests/code/bounds.py
+	$(PYTHON) studies/paired-tests/code/layers.py
 	$(PYTHON) studies/white-regions/code/check.py
 	$(PYTHON) studies/branch-weights/code/check.py
 	$(PYTHON) studies/link-counts/code/stress_links.py
@@ -76,9 +78,16 @@ branches:
 	$(PYTHON) studies/branch-weights/code/check.py
 	$(PYTHON) studies/branch-weights/code/stress.py
 
-coverage: half links branches gates
+coverage: half links branches gates paired
 
 .PHONY: gates
 gates:
 	$(PYTHON) studies/white-regions/code/check.py
 	$(PYTHON) studies/white-regions/code/stress.py
+
+.PHONY: paired
+paired:
+	$(PYTHON) studies/paired-tests/code/coupled.py
+	$(PYTHON) studies/paired-tests/code/bounds.py
+	$(PYTHON) studies/paired-tests/code/layers.py
+	$(PYTHON) studies/paired-tests/code/stress.py

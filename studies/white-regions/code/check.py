@@ -46,7 +46,7 @@ def improved(k, x, J):
     Z = convex_min(lambda a: k*u(a)+w(a)+c*a/J, J)
     theta = Z-A
     assert theta > 0 and A > 0
-    if (k, x) == (5, 3):
+    if (k, x, J) == (5, 3, 25):
         assert (A, theta) == (F(1079, 1150), F(2117, 2300))
     delta = F(0)
     if m > 2:
