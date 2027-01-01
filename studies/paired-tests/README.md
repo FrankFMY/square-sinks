@@ -1,5 +1,7 @@
 # Correlated batches and long branches
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 **Square Sinks · Study 09 · 31 December 2026 · Research draft for independent review**
 
 [Proof, 23 pages](docs/Paired-Tests.pdf) · [Две страницы по-русски](docs/Paired-Tests-RU.pdf) · [TeX](docs/Paired-Tests.tex) · [Calculator](../half-cube/docs/Half-Cube-Lab.html) · [Review questions](../../docs/REVIEW.md)
@@ -40,6 +42,6 @@ Run `make paired` from the repository root with Python 3.10+ and assertions enab
 
 ## Provenance
 
-Artem Prianishnikov directed the investigation, requested correlated sampling and supplied a review draft from Hermes Agent, *Coupling positive cuts. Two short bridges and wider bounds* (31 December 2026). It proposed the common permutation, the 12 finite lines through dimension 266, an analytic extension through 124 and the clipped potential. This repository reproduces the required arguments and supplies a separate implementation. Its twelve minimum margins agree exactly with the supplied results. The source archive and private run histories are not part of this repository.
+The [draft described in Method and tools](../../README.md#method-and-tools), *Coupling positive cuts. Two short bridges and wider bounds* (31 December 2026), proposed the common permutation, the 12 finite lines through dimension 266, an analytic extension through 124 and the clipped potential. This repository reproduces the required arguments and supplies a separate implementation. Its twelve minimum margins agree exactly with the supplied results. The source archive and private run histories are not part of this repository.
 
-OpenAI’s ChatGPT developed the long-arm tests, parity and moment refinements, implemented and ran the checks and wrote the note. Agreement between implementations does not certify the underlying lemmas. Independent mathematical review and priority assessment remain open.
+This study adds the long-arm tests and refines the parity and moment bounds. Agreement between implementations does not certify the underlying lemmas. Independent mathematical review and priority assessment remain open.

@@ -1,5 +1,7 @@
 # When uniform edge sampling fails on the cube
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 **Square Sinks · 30 December 2026 · Research draft for independent review**
 
 The input is a unique-sink orientation of a labelled Boolean cube. The algorithm chooses a fixed-size batch of edges before seeing any data. It then gets the directions on those edges and the sinks of all labelled squares. How small can the worst-case probability of an incorrect decomposability decision be?
@@ -64,6 +66,6 @@ All reading copies are included. From the docs directory, run `python3 figures.p
 
 ## Provenance and limitations
 
-Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the exploratory search and checks, and prepared the text and visualisations. Candidate designs were located using heuristic search and numerical linear programming. The final claims use rational certificates and integer checks.
+Candidate designs were located using heuristic search and numerical linear programming. The final claims use rational certificates and integer checks.
 
 This is a research draft. It has not undergone independent peer review. No priority claim is made. The result concerns a mathematical model with exact, promised square-sink data. No physical or cosmological inference is part of it.

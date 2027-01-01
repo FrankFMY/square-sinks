@@ -1,5 +1,7 @@
 # When the two-input bound is exact on the Boolean cube
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 > [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
 
 **Square Sinks · 31 December 2026 · Research draft for review**
@@ -56,5 +58,3 @@ To reproduce the documents, compile [Half-Cube.tex](docs/Half-Cube.tex) twice wi
 ### Provenance
 
 The underlying reconstruction and realisation theorem is in the enclosed [Cube Risk](docs/Cube-Risk.pdf), pp. 2–3. Earlier results and the two reused modules, shapes.py and formula.py, come from [Square Sinks v0.2](https://github.com/FrankFMY/square-sinks/tree/v0.2/studies/cube-risk). This is a separate follow-up draft. No independent review or priority determination has been made.
-
-Artem Prianishnikov initiated and directed the project, proposed randomised testing and requested the generalisation. OpenAI’s ChatGPT developed the mathematical arguments, implemented and ran the computations and prepared the documents.

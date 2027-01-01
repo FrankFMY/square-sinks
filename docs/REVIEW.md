@@ -14,7 +14,7 @@ Fix a dimension n ≥ 3. Let M = n · 2ⁿ⁻¹ be the number of cube edges. The
 
 1. On pp. 7–11, condition on the primary pair and check the role swaps in the two different arms. In (9), only the extra term drops the second arm condition. Does the estimate hold for an arbitrary fixed mask with a sparse facet?
 2. On p. 15, check the use of $D=2b-n$ at the two integers around a parity change. Review the case $T<0$ in (11), including the use of pattern 29 at dimension 276.
-3. On pp. 16–18, check the shared population cap before minimising over the link count distribution. Verify that every signed cell has a minimising vertex. [The implementation](../studies/paired-tests/code/coupled.py) uses a separate enumeration from the supplied Hermes draft.
+3. On pp. 16–18, check the shared population cap before minimising over the link count distribution. Verify that every signed cell has a minimising vertex. [The implementation](../studies/paired-tests/code/coupled.py) uses a separate enumeration from the [review draft](../studies/paired-tests/README.md#provenance).
 4. On pp. 19–22, the local potential, mixed second moment and third factorial moment are the key steps for the positive direction. Can either asymptotic constant for $W_n$ be improved?
 5. The main open question is about mixtures that include batches with no sparse facet. Can a common distribution satisfy all signed tree constraints, or can one prior force excess error against every distribution at the same integer budget?
 

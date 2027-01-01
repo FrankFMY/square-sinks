@@ -1,5 +1,7 @@
 # Sampling across white regions
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 > [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
 
 **Square Sinks · Study 08 · 31 December 2026 · Research draft**
@@ -53,4 +55,4 @@ The first budget now has exact error about 26.50%. For the second, study 09 now 
 
 ## Status
 
-Independent review and scientific priority checks remain open. Artem Prianishnikov directed the investigation, proposed randomised tests and requested a change of strategy in light of Theorem 8. OpenAI’s ChatGPT developed the arguments, implemented and ran the checks and prepared the documents.
+Independent review and scientific priority checks remain open.

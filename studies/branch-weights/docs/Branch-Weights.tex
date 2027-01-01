@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={Weighted branches in a random projection},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -45,7 +45,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{22}{26}\selectfont
 Weighted branches in a random projection\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace
 \href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
 \section{What the proofs cover}
 An \(n\)-dimensional Boolean cube has an unknown edge orientation with a unique sink on every nonempty face. Choose exactly \(q\) edges before receiving any observations. Then read their directions and the sinks of all labelled squares. Decide whether every positive-dimensional face has an axis with all arrows pointing the same way. The input is fixed before sampling. Write \(R_n(q)\) for the minimax error, allowing random sampling and random decisions. Put
@@ -444,7 +444,7 @@ The tree reduction, the initial interval and the midpoint are from [1]. The pari
 
 \begingroup\small\raggedright
 \textbf{Status.} Research draft for independent review. The results make no priority claim. The general conjecture is open.\par
-\textbf{Contributions.} Artem Prianishnikov initiated and directed the project, proposed randomised tests and requested a dimension-independent argument. OpenAI's ChatGPT developed the mathematics, wrote and ran the checks and prepared this note.\par
+\textbf{Verification.} The scripts check finite cases. The proofs await independent review. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.\par
 \textbf{[1]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/cube-risk}{\emph{A finite formula for the minimax error on cube orientations}}, Square Sinks, study 04, pp. 2--3 and 6--7.\par
 \textbf{[2]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/half-cube}{\emph{Half Cube}}, Square Sinks, study 05, pp. 2--6.\par
 \textbf{[3]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/link-counts}{\emph{Counting links in a random projection}}, Square Sinks, study 06, Lemma 3, pp. 3--4.

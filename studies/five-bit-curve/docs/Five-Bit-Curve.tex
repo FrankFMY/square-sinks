@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={When uniform edge sampling fails on the cube},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -41,7 +41,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{24}{27}\selectfont
 When uniform edge sampling fails\\on the cube\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace
 \href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Companion to Square Sinks v0.1}\par}
 
 \lead{Question}
@@ -125,7 +125,7 @@ Suppose some completion is combed in direction \(i\). At most one vertex of \(T\
 Apply the same argument to each required face. Its square data are fixed. Any edge distinguishing local outcomes that both occur globally must also vary globally, hence belongs to \(T\). The positive roots, those giving decomposable orientations, are the intersection of the passing sides of these cuts and form a connected subtree. Edges and USO squares always pass.
 
 \lead{Boundary size}
-A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. Three suffice. Choose a combed completion if one exists, otherwise reject. Query the one variable edge of a combed direction if present. A contrary answer fixes the leaf. On agreement, all crossing faces pass and the target facet is fixed, because it meets \(T\) in at most one vertex. Recurse only into the opposite facet, stopping below dimension three. Only the agreeing branch needs recursion, so the batch is predetermined by the profile.
+A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. Three suffice. Choose a combed completion if one exists, otherwise reject. Query the one variable edge of a combed direction if present. If the edge points out of the target facet, its endpoint there must be the root. A nonroot leaf would receive that edge. The root determines the completion. On agreement, all crossing faces pass and the target facet is fixed, because it meets \(T\) in at most one vertex. Recurse only into the opposite facet, stopping below dimension three. Only the agreeing branch needs recursion, so the batch is predetermined by the profile.
 
 \lead{Compression}
 In a mixed profile retain the minimal positive subtree spanning the positive endpoints of the boundary, plus the boundary edges and their negative endpoints. Projection to the nearest retained vertex preserves the label and every retained cut. A negative root disagrees with the positives on precisely one boundary edge. With at most three boundaries and five tree edges the retained positives form a path. Listing the number of negative leaves at each successive positive vertex gives, up to reversal,
@@ -258,7 +258,7 @@ For \(m=29\) any single optimal signature must satisfy \(12b\ge696\), \(12(a-b)+
 Run \texttt{python3 code/verify.py} from the accompanying archive. Theorems 1 and 2 use computer assistance. Theorem 3 has an analytic proof. The separate \texttt{criterion.py} script cross-checks its formulas in dimensions 4 through 11. Independent human review and a priority assessment remain open.
 
 \begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
-\textbf{Contributions.} Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the mathematical formulation and proofs, wrote and ran the code, and prepared the note and figures.\par
+\textbf{Verification.} The scripts check finite cases. The proofs await independent review. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.\par
 \par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[1]}\href{https://github.com/FrankFMY/square-sinks/blob/v0.1/paper/Square-Sinks.pdf}{Square Sinks. Reconstructing unique-sink orientations from the sinks of square faces.} Review draft v0.1 (2026), Theorems 1 and 4 and Lemmas 2–3.\par
 \refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
 \endgroup

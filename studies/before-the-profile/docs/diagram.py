@@ -10,6 +10,7 @@ from reportlab.lib.colors import HexColor
 for face,file in [('Regular','Vera.ttf'),('Bold','VeraBd.ttf')]:
     pdfmetrics.registerFont(TTFont(face,str(Path(reportlab.__file__).parent/'fonts'/file)))
 canvas=Canvas('masks.pdf',pagesize=(458,118),initialFontName='Regular',invariant=1)
+canvas.setAuthor('Artem Prianishnikov')
 canvas.setTitle('Five omitted edges')
 ink='#152D39'
 def plot(mid,title,colour,pale,vertices,links):
@@ -39,6 +40,7 @@ canvas.save()
 
 # Trees of hard inputs for the five-dimensional lower bound.
 canvas=Canvas('witnesses.pdf',pagesize=(458,98),initialFontName='Regular',invariant=1)
+canvas.setAuthor('Artem Prianishnikov')
 canvas.setTitle('Two input families with a shared profile per family')
 def draw(x0,label,points,pos,lines,names):
     canvas.setFillColor(HexColor('#F4F7F9'))

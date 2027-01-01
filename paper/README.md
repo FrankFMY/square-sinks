@@ -1,5 +1,7 @@
 # Query timing and decomposability of unique-sink orientations
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../README.md#method-and-tools)
+
 **[English overview · 5 pages](Query-Timing.pdf)** · [Source](Query-Timing.tex) · [BibTeX](references.bib) · [Nine original papers](../README.md#reading-order)
 
 The overview connects the nine studies. It gives the observation model and the root representation, derives the post-profile minimax error, compares timing protocols for the five-dimensional cube, and lists the regions covered by analytic or computer-assisted arguments. The last page links each stage of the argument to the supporting manuscript.
@@ -20,4 +22,4 @@ To rebuild the original manuscript, run `make paper`. Local TeX versions can cha
 
 ## Attribution
 
-The evidence links use [the source snapshot](https://github.com/FrankFMY/square-sinks/tree/277154b39ee1ef862b2810fc33f5576403379d00). The current repository includes the subsequent overview. Contributions of Artem Prianishnikov, ChatGPT and the supplied Hermes Agent draft are documented in the [contribution record](../README.md#status-and-contributions). The manuscripts are research drafts awaiting independent review.
+The evidence links use [the source snapshot](https://github.com/FrankFMY/square-sinks/tree/277154b39ee1ef862b2810fc33f5576403379d00). The current repository includes the subsequent overview.

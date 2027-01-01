@@ -1,5 +1,7 @@
 # Choosing edge queries before seeing the square sinks
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 Study 02 · Follow-up to [Square Sinks v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) · 30 December 2026
 
 [Research note in English](docs/Before-the-Profile.pdf) · [Краткое объяснение на русском](docs/Edge-Queries-RU.pdf)
@@ -48,4 +50,4 @@ The vector illustrations are included. From docs, run XeLaTeX twice on Before-th
 
 The source note cites the earlier tree representation, the definition of decomposability and prior work on adjacent edge pairs. The literature search was limited. Please check the reduction from the positive subtree to four path types, the axis restriction in the score and the extension of the two-boundary rule to separated endpoints. The numerical checks complement the proofs. No peer review or claim of priority is implied.
 
-Artem Prianishnikov initiated and directed the project and proposed randomised testing. He used OpenAI’s ChatGPT to develop the mathematical formulation, proofs, experiments, code, diagrams and writing. This package has not been submitted to a journal.
+This package has not been submitted to a journal.

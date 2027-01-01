@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please identify the commit or release and the study, theorem or table used. The README documents contributions and AI assistance."
+message: "Please identify the commit or release and the study, theorem or table used."
 type: software
 license-url: "https://github.com/FrankFMY/square-sinks#licensing"
 title: "Square Sinks — Reconstruction and minimax edge queries on cube orientations"

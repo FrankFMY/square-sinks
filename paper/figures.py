@@ -15,6 +15,7 @@ ink='#152B38'; shade='#47606A'; sea='#006B66'; red='#AA4224'; pale='#E7F5F0'; ap
 def start(name,h):
     global c
     c=Canvas(name,pagesize=(470,h),invariant=True,initialFontName="R")
+    c.setAuthor('Artem Prianishnikov')
     c.setTitle(name[:-4].replace('-',' ').title())
 def text(x,y,s,size=9,col=ink,bold=False,center=True):
     c.setFillColor(HexColor(col)); c.setFont('B' if bold else 'R',size)

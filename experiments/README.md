@@ -1,5 +1,7 @@
 # Reproducibility
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../README.md#method-and-tools)
+
 [Research note](../paper/Square-Sinks.pdf) · [Inputs and results](census.csv) · [Overview](overview.txt) · [Return to project](../README.md)
 
 ## Reproduce the checks

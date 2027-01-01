@@ -1,5 +1,7 @@
 # Counting links in a random projection
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 > [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
 
 **Square Sinks · Study 06 · 31 December 2026 · Research draft**
@@ -61,4 +63,4 @@ In a disposable copy run `python3 code/find.py` to replace the schedules, then `
 
 In `docs`, compile [Link-Counts.tex](docs/Link-Counts.tex) twice with XeLaTeX and Latin Modern. Run [brief_ru.py](docs/brief_ru.py) with ReportLab and set PLEX_DIR to a directory containing IBMPlexSans_400Regular.ttf and IBMPlexSans_700Bold.ttf.
 
-Artem Prianishnikov initiated and directed the project, proposed randomised tests and requested the generalisation. OpenAI’s ChatGPT developed the mathematical arguments, implemented and ran the experiments and prepared these materials. Independent review and scientific priority are pending.
+Independent review and scientific priority are pending.

@@ -1,5 +1,7 @@
 # Optimal error on cube orientations
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](../../README.md#method-and-tools)
+
 > [Study 09](../paired-tests/README.md) updates the calculators and the first-half results. The analytic proof reaches 126. The computer-assisted proof reaches 277 and every odd dimension through 341. The study below retains its historical scope.
 
 **Square Sinks · 30 December 2026 · Research draft for independent review**
@@ -72,4 +74,4 @@ To check file integrity run `sha256sum -c SHA256SUMS` before rebuilding. The scr
 
 The documents and HTML are included. To rebuild them, work in docs. Run `python3 patterns.py` with ReportLab and its bundled Vera fonts, then run `xelatex Cube-Risk.tex` twice with Latin Modern and the packages named in the preamble. For the Russian brief set PLEX_DIR to a directory with IBMPlexSans_400Regular.ttf and IBMPlexSans_700Bold.ttf and run `python3 brief_ru.py`. Run `python3 calculator.py` to embed the verified data in the offline calculator.
 
-Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the experiments and prepared the text and visualisations. Numerical optimisation helped locate three exceptional allocations. Their final probabilities are verified as exact fractions. The manuscript is a draft with no claim of independent peer review or scientific priority. The result concerns this discrete model alone.
+Numerical optimisation helped locate three exceptional allocations. Their final probabilities are verified as exact fractions. The manuscript is a draft with no claim of independent peer review or scientific priority. The result concerns this discrete model alone.

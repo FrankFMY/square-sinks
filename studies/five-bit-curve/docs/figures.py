@@ -24,6 +24,7 @@ def line(x,y,a,b,col,lw=.5):
     c.line(x,y,a,b)
 rows=list(csv.DictReader((Path(__file__).resolve().parents[1]/'data'/'curve.csv').open()))
 c=Canvas('gain.pdf',pagesize=(458,169),initialFontName='Regular',invariant=1)
+c.setAuthor('Artem Prianishnikov')
 c.setTitle('Error reduction and minimum support')
 label(4,156,'Error reduction over uniform sampling',ink,9,True)
 label(208,156,'percentage points',slate)
@@ -60,6 +61,7 @@ label(234,2,'Edges measured, q',ink,8,True,True)
 c.showPage()
 c.save()
 c=Canvas('families.pdf',pagesize=(458,94),initialFontName='Regular',invariant=1)
+c.setAuthor('Artem Prianishnikov')
 c.setTitle('Witnesses for three distinct lower bounds')
 for k,(name,pos,edges,n) in enumerate([
     ('3', [(0,0),(-38,-17),(0,21),(38,-17)], [(0,1),(0,2),(0,3)],1),

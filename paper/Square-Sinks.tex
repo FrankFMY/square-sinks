@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={Reconstructing unique-sink orientations from the sinks of square faces},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -41,7 +41,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{24}{27}\selectfont
 Reconstructing unique-sink orientations\\from the sinks of square faces\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace \href{https://github.com/FrankFMY}{github.com/FrankFMY}\par}
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace \href{https://github.com/FrankFMY}{github.com/FrankFMY}\par}
 \vspace{2pt}
 {\sffamily\small\bfseries\color{sea}ABSTRACT}\quad
 We study an inverse problem on the Boolean cube. Given the sink of every square of a unique-sink orientation, which edges remain undetermined? We prove that the compatible orientations correspond exactly to the possible roots of a single tree with at most \(n\) edges. The data determine all higher-dimensional sinks and every directed cycle. One additional edge direction suffices to decide whether the cube is combed. Deciding decomposability requires exactly \(n-2\) additional queries in the worst case. We give matching bounds for a hierarchy of intermediate properties and determine the minimax error at each query budget.
@@ -125,7 +125,7 @@ Take any rooted tree with \(n\) edges and label its edges bijectively by coordin
 Let \(3\le r\le n\) and \(k=n-r+1\). Given the profile, deciding \(\D_r\) requires exactly \(k\) extra edge queries in the worst case. The upper bound is attained by a batch. The lower bound allows adaptive queries.
 
 \pf
-For the upper bound induct on \(n\), with zero queries for \(n<r\). If no completion is combed the answer is negative. Otherwise choose a direction \(i\) combed in a completion, pointing from facet \(A\) towards facet \(B\). Query its one variable edge if present. A contrary answer fixes the entire completion, since the argument of Lemma 2 forces the root to be the single leaf in \(B\).
+For the upper bound induct on \(n\), with zero queries for \(n<r\). If no completion is combed the answer is negative. Otherwise choose a direction \(i\) combed in a completion, pointing from facet \(A\) towards facet \(B\). Query its one variable edge if present. If the edge points from \(B\) to \(A\), its endpoint in \(B\) must be the root. Indeed, it is a leaf by Lemma 2, and every nonroot leaf has an incoming tree edge. The root determines the entire completion.
 
 If all \(i\)-edges point towards \(B\), every face meeting both facets is combed in direction \(i\). Facet \(B\) is fixed across the remaining candidates. Indeed \(T\cap B\) has at most one vertex since each such vertex must receive an \(i\)-edge in \(T\). Check \(B\) directly and apply induction in \(A\) using its square profile. The profile of \(A\) is given by the corresponding sublist. The recursive batch can be chosen in advance, since only the agreeing branch needs it. This costs at most \(1+(n-r)=k\).
 
@@ -206,8 +206,8 @@ We try all bridge directions for each ordered pair of labelled facet USOs. In ea
 \lead{Checks and scope}
 C++ covers \(2\le n\le4\). Python checks all 3-cubes, tree constructions to \(n=6\) and witnesses to \(n=8\). Human review and priority checks remain open.
 
-\lead{Contributions}
-Artem Prianishnikov initiated and directed the investigation, proposed randomised testing and called for repeated checks. He used OpenAI’s ChatGPT to formulate the mathematical problem, develop the proofs, write and run the code, and prepare the figures and text.
+\lead{Verification}
+The census checks the reconstruction in dimensions three and four. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.
 
 \vspace{2pt}
 {\sffamily\bfseries\large\color{sea}References}\par

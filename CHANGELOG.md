@@ -6,7 +6,7 @@
 
 ## Working draft after v0.3 · 31 December 2026
 
-[Correlated batches and long branches](studies/paired-tests/README.md) proves a matching square-root order near half for the class of batches with a nearly unread facet. It sharpens the necessary condition of study 08 and separates short and long tests. The analytic first half reaches 126. With finite certificates it reaches 277 and all odd dimensions through 341. The first combined gap is in dimension 278. The study incorporates and extends the common permutation and potential from the Hermes Agent draft. Run `make paired` to reproduce the new checks. The first-half calculator now covers dimensions 3–360.
+[Correlated batches and long branches](studies/paired-tests/README.md) proves a matching square-root order near half for the class of batches with a nearly unread facet. It sharpens the necessary condition of study 08 and separates short and long tests. The analytic first half reaches 126. With finite certificates it reaches 277 and all odd dimensions through 341. The first combined gap is in dimension 278. The study incorporates and extends the common permutation and potential from the [review draft](studies/paired-tests/README.md#provenance). Run `make paired` to reproduce the new checks. The first-half calculator now covers dimensions 3–360.
 
 ### Earlier update on the same day
 

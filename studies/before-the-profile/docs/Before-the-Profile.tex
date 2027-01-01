@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={Choosing edge queries before seeing the square sinks},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -41,7 +41,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{25}{28}\selectfont
 Choosing edge queries before\\seeing the square sinks\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace
 \href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Companion to Square Sinks v0.1}\par}
 \vspace{3pt}
 \lead{Question}
@@ -86,7 +86,7 @@ Each component has one vertex with no incoming unmarked edge, a square sink or t
 \lead{Decision boundary}
 Call a root positive if it passes \(\D_r\). If a completion is combed in axis \(i\), at most one vertex of \(T\) is on its target side. Each such vertex must receive an \(i\)-edge in \(T\), which has at most one. A variable \(i\)-edge thus ends at a leaf on that side. Only that leaf as root can break uniformity. On any face with both outcomes, applying this argument locally separates them by one varying edge, hence a global cut. Intersecting the passing sides gives a connected positive subtree, possibly empty.
 
-A boundary edge joins opposite labels. Each negative root disagrees with all positive roots on exactly one boundary edge when both labels occur. A batch that works on this profile must contain every boundary edge, since adjacent roots differ on just their connecting edge. There are at most \(k\) such edges. To see the bound, take a combed completion if one exists. Read its one variable edge in the combed direction if present. A contrary answer fixes the leaf. Otherwise the target facet is fixed, all crossing faces pass and only the opposite facet needs recursion. The recursive batch can be fixed in advance. Stop below dimension \(r\).
+A boundary edge joins opposite labels. Each negative root disagrees with all positive roots on exactly one boundary edge when both labels occur. A batch that works on this profile must contain every boundary edge, since adjacent roots differ on just their connecting edge. There are at most \(k\) such edges. To see the bound, take a combed completion if one exists. Read its one variable edge in the combed direction if present. If the edge points out of the target facet, its endpoint there must be the root. A nonroot leaf would receive that edge. The root determines the completion. Otherwise the target facet is fixed, all crossing faces pass and only the opposite facet needs recursion. The recursive batch can be fixed in advance. Stop below dimension \(r\).
 
 \lead{Hard inputs}
 For the matching \(k\)-arm example of [1], let \(C=\{r,\ldots,n\}\) and \(z=\bigvee_{i\in C}x_i\). All controls in \(C\) point to 1. The target bits along axes \(1,\ldots,r-1\) are
@@ -228,8 +228,8 @@ For each of the 512 omission patterns give a component its pattern's weight exac
 \lead{Finite checks}
 In dimension four, all \(5\,541\,744\) labelled USOs and all 16 omitted stars give maximum error \(1/16\) at \(q=28\). There are \(61\,056\) profiles with two boundaries. Their positive endpoints coincide in \(21\,120\) profiles and differ in \(39\,936\). In dimension five the score bound was also checked for every \(\binom{80}{5}=24\,040\,016\) omission set. This checks masks, not every five-dimensional USO. A question for further work is how to optimise for three or more boundaries at arbitrary budgets.
 
-\lead{Contributions and status}
-Artem Prianishnikov initiated and directed the project and proposed randomised testing. He used OpenAI’s ChatGPT to develop the formulation and proofs, write and run the code, and prepare the note and diagram. Independent human review and priority checks remain open.
+\lead{Verification}
+The supplied scripts test finite cases. The proofs await independent review. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.
 
 {\sffamily\bfseries\large\color{sea}References}\par
 \begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}

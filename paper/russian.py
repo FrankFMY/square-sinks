@@ -20,7 +20,7 @@ L=44;R=W-L;D=R-L
 c=Canvas('One-Bit-RU.pdf',pagesize=A4,invariant=True,initialFontName='Regular')
 c.setTitle('Шесть совпадений и один решающий бит')
 c.setSubject('Проверяемый пример из дискретной математики. Рабочая версия для обсуждения.')
-c.setAuthor('Square Sinks | FrankFMY')
+c.setAuthor('Artem Prianishnikov')
 ink='#142B3A'; muted='#405669'; green='#006D64'; pale='#E7F4EE'; clay='#A73F21'; peach='#FBEDE6';rule='#C3D7D7'; paper='#FCFBF7'
 def block(x,y,w,h,fill,r=0):
     c.setFillColor(HexColor(fill));c.roundRect(x,H-y-h,w,h,r,fill=1,stroke=0)
@@ -43,7 +43,7 @@ def base(p,tag):
     tx(R,36,tag,9,muted,True,'r')
     seg(L,47,R,47)
     seg(L,791,R,791)
-    tx(L,810,'Артём Прянишников    /    Руководитель проекта    /    Материал для обсуждения',9,muted)
+    tx(L,810,'Артём Прянишников    /    Исследовательская записка',9,muted)
     tx(R,810,'0%d   /   02'%p,9,green,True,'r')
 def bits3(v):return format(v,'03b')[::-1]
 A=witness(3,3)
@@ -140,7 +140,7 @@ for j,(q,v) in enumerate([('Есть ли хотя бы один постоян�
     tx(R-4,y,v,12.5,green,True,'r');seg(L,y+7,R,y+7)
 end=para(L,689,D,'Справа — точный максимум для трёх и более битов при оптимальном выборе дополнительных чтений по уже известной таблице. Сама таблица велика. При десяти битах в ней 11 520 квадратов.',11.2,15.1)
 assert end<=744,end
-end=para(L,743,D,'Артём Прянишников задал направление исследования и предложил случайные испытания. Для математической постановки задачи, доказательств, кода, вычислений и текста он использовал ChatGPT. Доказательства и источники см. в английской записке.',9.9,13.2,muted)
+end=para(L,743,D,'Обоснования и источники приведены в английской статье. Работа открыта для независимой проверки.',9.9,13.2,muted)
 assert end<=785,end
 c.showPage()
 c.save()

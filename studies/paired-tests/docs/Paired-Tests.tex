@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={Correlated batches and long branches},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -45,7 +45,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{22}{26}\selectfont
 Correlated batches and long branches\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace
 \href{https://github.com/FrankFMY/square-sinks}{Square Sinks research series}\par}
 
 \lead{Problem}
@@ -354,7 +354,7 @@ At \(n=126\) use the same binary rule as on p. 14. Even the smallest \(T\), for 
 \newpage
 \section{Couple the positive cuts}
 \claim{Theorem 9}{Computer-assisted extension.}
-The pair formula holds for all budgets up to half in dimensions 3 through 277 and for every odd dimension through 341. It holds up to \(p=15/32\) for every dimension. This section uses the common permutation and finite supporting lines proposed in the Hermes draft [7]. The parity extension uses Lemma 8 above.
+The pair formula holds for all budgets up to half in dimensions 3 through 277 and for every odd dimension through 341. It holds up to \(p=15/32\) for every dimension. This section uses the common permutation and finite supporting lines proposed in the review draft [7]. The parity extension uses Lemma 8 above.
 
 \lead{One permutation}
 At reference dimension \(N\), retain \(K\) axes as on p. 12. Draw the retained link count \(x\) with probabilities
@@ -506,8 +506,8 @@ For a short local check use pp. 2--3. For the upper restriction on the width che
 \lead{Reproduction}
 Run \code{make paired} from the repository root with Python 3.10 or newer. The exact support calculation uses a separate implementation of the argument of [7]. The supplied draft and this implementation agree on all twelve minimum margins. Numerical diagnostics are separate from the proofs. Independent mathematical review remains open. No priority claim is made.
 
-\lead{Contributions}
-Artem Prianishnikov directed the investigation, proposed randomised tests, requested correlated sampling and supplied the Hermes draft. Its coupling, constants and potential are used with attribution. OpenAI's ChatGPT developed the long-arm tests, parity and moment refinements, implemented and ran the repository checks and prepared this note.
+\lead{Verification}
+The exact checks reproduce the supporting lines of [7]. The parity and moment refinements are derived here. The proofs await independent review. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.
 
 \begingroup\small\raggedright
 \textbf{[1]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/v0.3/studies/cube-risk}{\emph{Cube Risk}}, Square Sinks, study 04, pp. 2--3.\par
@@ -516,6 +516,6 @@ Artem Prianishnikov directed the investigation, proposed randomised tests, reque
 \textbf{[4]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/e8e364cff8ad1b71c2af574debf1446a9d0cda74/studies/branch-weights}{\emph{Weighted branches in a random projection}}, study 07, pp. 2--14.\par
 \textbf{[5]}\quad \href{https://github.com/FrankFMY/square-sinks/tree/6eca2dc2423528c65b71d245eebb3ac7b3d91aa1/studies/white-regions}{\emph{Sampling across white regions}}, study 08, pp. 2--14.\par
 \textbf{[6]}\quad R. O'Donnell, \href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{\emph{Analysis of Boolean Functions}}, Chapter 9, small-set expansion.\par
-\textbf{[7]}\quad Hermes Agent, \emph{Coupling positive cuts. Two short bridges and wider bounds}, review draft supplied by the project lead, 31 December 2026. Pages 4--7 give the finite lines and original extension through 266. Pages 8--10 introduce (13) and prove the band of asymptotic width \(1/(16\sqrt n)\). Pages 12--13 independently use the parity surplus for the extension through 124.
+\textbf{[7]}\quad \emph{Coupling positive cuts. Two short bridges and wider bounds}, review draft supplied by the author (see Method and tools), 31 December 2026. Pages 4--7 give the finite lines and original extension through 266. Pages 8--10 introduce (13) and prove the band of asymptotic width \(1/(16\sqrt n)\). Pages 12--13 independently use the parity surplus for the extension through 124.
 \endgroup
 \end{document}

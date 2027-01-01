@@ -23,6 +23,7 @@ def line(x,y,a,b,col,lw=.5):
     c.setLineWidth(lw)
     c.line(x,y,a,b)
 c=Canvas('patterns.pdf',pagesize=(458,100),initialFontName='Regular',invariant=1)
+c.setAuthor('Artem Prianishnikov')
 c.setTitle('Two optimal omission patterns in dimension six')
 for x,t,col,bg,points,edges in [
     (113,'Probability 2/3     Four spokes',sea,'#E7F5F2',[(0,0),(-48,0),(48,0),(0,21),(0,-21)],[(0,i) for i in range(1,5)]),

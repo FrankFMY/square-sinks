@@ -11,7 +11,7 @@
 \definecolor{slate}{HTML}{385461}
 \definecolor{rust}{HTML}{A63F22}
 \definecolor{ink}{HTML}{142734}
-\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+\hypersetup{pdfauthor={Artem Prianishnikov},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
  pdftitle={A finite formula for the minimax error on cube orientations},
  pdfsubject={Research note for review. Discrete mathematics and query complexity.}}
 \pagestyle{fancy}\fancyhf{}
@@ -41,7 +41,7 @@
 \phantomsection\pdfbookmark[1]{Overview}{opening}
 {\sffamily\bfseries\fontsize{24}{27}\selectfont
 A finite formula for the minimax error\\on cube orientations\par}
-{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Project lead\enspace ·\enspace
+{\sffamily\color{slate}Artem Prianishnikov\enspace ·\enspace Independent research\enspace ·\enspace
 \href{https://github.com/FrankFMY/square-sinks/releases/tag/v0.1}{Square Sinks research series}\par}
 
 \lead{Abstract}
@@ -77,7 +77,7 @@ The remaining edges enter indegree-one vertices, one edge per coordinate. A cycl
 \lead{The positive set}
 A root is positive if it passes \(\D_r\). In a completion combed along axis \(i\), at most one vertex of \(T_0\) is on the target side. Each such vertex must receive an \(i\)-edge in \(T_0\), which has at most one. If the \(i\)-edge can vary, its vertex on the target side is a leaf and only that root can break uniformity. Thus when combedness takes both values, a single tree edge separates them. Apply this to each required face with its own square data. A locally distinguishing edge that varies globally belongs to \(T_0\). Intersecting the passing sides gives a connected set of positive roots, possibly empty.
 
-A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. At most \(k\) are necessary. Choose a combed completion if one exists, otherwise reject. Read its one variable edge in the combed direction if present. A contrary answer fixes the leaf. On agreement all crossing faces pass and the target facet is fixed. Recurse only into the opposite facet, stopping below \(r\). Only the agreeing branch needs recursion.
+A boundary edge joins opposite labels. Adjacent roots differ only on their connecting edge, so every exact batch chosen \emph{after} seeing the profile must contain every boundary edge. At most \(k\) are necessary. Choose a combed completion if one exists, otherwise reject. Read its one variable edge in the combed direction if present. If the edge points out of the target facet, its endpoint there must be the root. A nonroot leaf would receive that edge. The root determines the completion. On agreement all crossing faces pass and the target facet is fixed. Recurse only into the opposite facet, stopping below \(r\). Only the agreeing branch needs recursion.
 
 \claim{Theorem 1}{Complete family of tests.}
 Use trees with at most \(n\) edges, each on a distinct axis. The positive vertices form a nonempty tree \(P\). Attach \(1\le b\le k\) negative leaves. Every leaf of \(P\) must have an attachment when \(P\) has at least two vertices. These tests are sufficient, and each occurs as a family of inputs with identical profiles.
@@ -383,7 +383,7 @@ For all 81 budgets, \texttt{q5\_audit.py} uses earlier mask weights and lower-bo
 The exact formula can be prohibitively large. No compact elementary expression covering the entire middle range is established here. An independent review of the analytic proofs and the programs is still needed. Scientific priority has not been assessed.
 
 \begingroup\footnotesize\raggedright\setlength{\parskip}{3pt}
-\textbf{Contributions.} Artem Prianishnikov initiated and directed the project and proposed randomised testing. OpenAI’s ChatGPT developed the formulation and proofs, implemented and ran the experiments and prepared the text and figures.\par
+\textbf{Verification.} The scripts check finite cases. The proofs await independent review. \href{https://github.com/FrankFMY/square-sinks/blob/main/README.md\#method-and-tools}{Method and tools}.\par
 \refline{1}{T. Szabó and E. Welzl. Unique sink orientations of cubes. \emph{FOCS}, 547–555 (2001).}{10.1109/SFCS.2001.959931}
 \refline{2}{I. Schurr and T. Szabó. Finding the sink takes some time. \emph{Discrete Comput. Geom.} 31, 627–642 (2004), §4.}{10.1007/s00454-003-0813-8}
 \par\hangindent=1.75em\hangafter=1\makebox[1.75em][l]{\color{sea}\bfseries[3]}\href{https://github.com/FrankFMY/square-sinks/blob/v0.1/paper/Square-Sinks.pdf}{Square Sinks. Reconstructing unique-sink orientations from the sinks of square faces.} Review draft v0.1 (2026), Theorems 1 and 4 and Lemmas 2–3.\par

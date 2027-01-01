@@ -1,5 +1,7 @@
 # Square Sinks
 
+**Author** · [Artem Prianishnikov](https://github.com/FrankFMY)  ·  [Method and tools](README.md#method-and-tools)
+
 **Query timing and decomposability of unique-sink orientations**
 
 [Overview · 5-page PDF](paper/Query-Timing.pdf) · [Proofs](#reading-order) · [Reproduce](#reproduce-the-results) · [Open problems](docs/REVIEW.md) · [По-русски](docs/README.ru.md)
@@ -72,15 +74,19 @@ The integrity check uses SHA-256. The quick checks use Python only. The last com
 
 The orientation totals are established counts. The finite checks test the arguments on small instances. The table refers to [the reconstruction paper](paper/Square-Sinks.tex). The other results rely on the arguments and certificates linked above.
 
-## Status and contributions
+## Status and citation
 
 **Working papers awaiting independent review.** The English overview is dated 1 January 2027. The underlying papers retain their own dates. No claim of scientific priority is made. References to prior work, counterexamples and reproducible discrepancies are welcome in [Issues](https://github.com/FrankFMY/square-sinks/issues).
-
-[Artem Prianishnikov](https://github.com/FrankFMY) initiated and directed the project, proposed randomised tests and requested repeated checks. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the experiments and prepared the text and figures. The [latest study](studies/paired-tests/README.md) also uses the coupling and potential from a Hermes Agent draft supplied by the project lead. The verification scripts are included so that readers can evaluate the results directly.
 
 [BibTeX for the overview](paper/references.bib) · [Typesetting and figures](paper/README.md) · [Version history](CHANGELOG.md)
 
 For the original papers, cite the study, commit and theorem alongside the [repository metadata](CITATION.cff). The latest tagged snapshot is [v0.3](https://github.com/FrankFMY/square-sinks/releases/tag/v0.3). Earlier snapshots remain available in [v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) and [v0.2](https://github.com/FrankFMY/square-sinks/releases/tag/v0.2).
+
+## Method and tools
+
+Artem Prianishnikov directed the research and takes responsibility for all claims. He used ChatGPT to develop and draft proofs, write and run code, and prepare the text and figures. [Study 09](studies/paired-tests/README.md#provenance) also draws on a Hermes Agent draft for the coupling, supporting lines and potential.
+
+`make verify` checks file hashes. `make full` runs the [computational tests](docs/REPRODUCE.md), including finite certificates. The general proofs require mathematical review.
 
 ## Licensing
 
