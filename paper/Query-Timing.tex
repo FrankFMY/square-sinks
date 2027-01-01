@@ -1,0 +1,164 @@
+% Standalone guide to studies 01--09. Build twice with XeLaTeX.
+\input{layout.tex}
+\input{curve.tex}
+\usepackage{tikz}
+\newcommand{\seriesname}{SQUARE SINKS\quad / \quad QUERY COMPLEXITY}
+\newcommand{\doctype}{RESEARCH OVERVIEW}
+\newcommand{\sourcefoot}{\href{https://github.com/FrankFMY/square-sinks/tree/277154b39ee1ef862b2810fc33f5576403379d00}{Evidence · 277154b}\quad / \quad \href{https://github.com/FrankFMY/square-sinks/blob/main/paper/Query-Timing.tex}{Article source}}
+\newcommand{\file}[2]{\href{https://github.com/FrankFMY/square-sinks/blob/277154b39ee1ef862b2810fc33f5576403379d00/#1}{#2}}
+\newcommand{\paper}[3]{\file{studies/#1/docs/#2.pdf}{#3}}
+\newcommand{\studya}{\file{paper/Square-Sinks.pdf}{Study 01}}
+\newcommand{\studyc}{\paper{five-bit-curve}{Five-Bit-Curve}{Study 03}}
+\newcommand{\studyd}{\paper{cube-risk}{Cube-Risk}{Study 04}}
+\newcommand{\studyi}{\paper{paired-tests}{Paired-Tests}{Study 09}}
+\begin{document}\opening
+\opentitle{Query timing and decomposability of unique-sink orientations}{Square Sinks. A guide to the proofs, finite certificates and open case}
+\summary{Suppose the sink of every labelled square in a cube with a unique sink on every face is available without charge. How many edge directions must be read to decide decomposability? For a five-dimensional cube, three queries after seeing the square data suffice for an exact decision. To guarantee at most 20\% worst-case error when the batch must be chosen first, the corresponding number is 48, or 53 under uniform sampling. We derive the basic reduction, explain the comparison and separate the analytic and computer-assisted results of nine working papers.}
+
+\section{A free observation with a cost in timing}
+
+Write \(Q_n=\{0,1\}^n\) and \(M=n2^{n-1}\). Edges join vertices differing in one coordinate. A face fixes a subset of coordinates. A \emph{unique-sink orientation} (USO) directs every edge so each nonempty face, including the whole cube, has exactly one vertex with no outgoing edge in the face. The \emph{profile} lists those vertices for the \(\binom n2 2^{n-2}\) labelled square faces. We assume a complete, noiseless and realisable profile.
+
+A face is \emph{combed} if all its edges along some free coordinate point to the same side. We ask whether every positive-dimensional face is combed, the property called \emph{decomposability}. Every USO square passes this test. Two completions of one profile can already differ on the three-dimensional cube.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{two-cubes.pdf}
+\end{center}
+\figtext{Figure 1}{A pair of three-dimensional orientations from \studya. Moving the source from \(000\) to \(001\) reverses one edge. All six square sinks agree. The highlighted direction is combed only on the left. The other directions are uncombed in both cubes.}
+
+\labeltext{Cost model}The input is fixed before the algorithm draws its coins. Each paid query reveals one edge direction. Computation and the exponentially large profile are free. We compare choosing a batch after seeing the profile with committing to a random batch before any observations. These are query bounds under a promise about the input.
+
+\newpage
+\section{What the profile leaves unresolved}
+
+\labeltext{Root representation}For \(n\ge2\), mark both edges incident to the listed sink within every square. The unmarked edges form a forest with one edge in each coordinate direction. Only one component can vary across compatible orientations. Its possible roots parameterise the completions.
+
+\emph{Argument.} Let \(I\) be a set of coordinates. Exactly \(2^{n-|I|}\) vertices receive an edge along every coordinate in \(I\), since these vertices are the sinks of the faces with free set \(I\). By inclusion-exclusion, exactly one vertex has each specified set of incoming coordinates.
+
+An edge is marked exactly when its head has indegree at least two. Any pair of incoming edges spans a square with that common head as sink. Thus the remaining edges enter indegree-one vertices, one per coordinate. An undirected cube cycle must repeat an axis, so these edges form a forest.
+
+In a component with \(v\) vertices there are \(v-1\) edges, each entering a different vertex. The remaining vertex is either a listed sink or the unique global source. The listed sinks fix the roots of all components except the one containing the source. Call this last tree \(T\). Reorient its edges away from any chosen root. Its vertices still have indegree at most one, so none can be the sink of a face of dimension two or more. All those sinks are preserved. This gives exactly the completions. See \studya, Theorem 1.
+
+\subsection{The cost once the profile is known}
+
+Label each root by the decision on that completion. Querying an edge of \(T\) reveals on which side the root lies. Adjacent roots with different labels differ only on their joining edge. Every exact batch must read all such boundary edges, and reading them suffices.
+
+For decomposability the positive roots form a connected subtree. The number \(b\) of boundary edges is at most \(k=n-2\). Both facts and a matching instance with \(k\) one-edge alternatives are proved in \studya, Lemma 3 and Theorem 4. They give a short derivation of the minimax error with a hard cap of \(q\) queries:
+\[
+  R^{\mathrm{after}}_n(q)=\frac{k-q}{2k-q}\quad(0\le q\le k),\qquad
+  R^{\mathrm{after}}_n(q)=0\quad(q\ge k).
+\]
+For \(q<b\), sample \(q\) boundary edges uniformly. Report negative on finding a disagreement with the positive subtree. Otherwise report negative with probability \(\varepsilon=(k-q)/(2k-q)\). The positive error is \(\varepsilon\) and the negative error is at most \((1-q/k)(1-\varepsilon)=\varepsilon\). When \(q\ge b\), inspect the entire boundary.
+
+Conversely, on the matching positive example, let \(u\) be the chance of reporting negative. Each positive answer leaves at least \(k-q\) negative alternatives indistinguishable. Averaging over them forces error at least \(\max\{u,(1-u)(1-q/k)\}\). Minimising in \(u\) proves the formula even for adaptive procedures.
+
+\newpage
+\section{What changes when the batch is chosen first?}
+
+Fix exactly \(q\) distinct edges before seeing any observations. Write \(p=q/M\), and let \(R_n(q)\) minimise worst-case error over random batches and randomised decisions.
+
+\labeltext{A universal lower bound}Some edge is queried with probability at most \(p\). A symmetry of the cube places the one-edge disagreement of a mixed profile on this edge. Such pairs exist for every \(n\ge3\) by \studya, Theorem 4. On the event that the batch misses it, the two inputs give identical records. Their two conditional error probabilities sum to one. The larger unconditional error is therefore at least
+\[
+ z(q)=\frac{1-p}{2}.
+\]
+The challenge is to attain this bound with one distribution of batches that works for all profiles. Uniform sampling already fails in dimension five.
+
+\begin{center}
+\begin{tikzpicture}[x=.169cm,y=.075cm,font=\footnotesize\sffamily]
+\foreach \y in {0,10,20,30,40,50}{\draw[line!80] (0,\y)--(80,\y);\node[left,quiet] at (0,\y) {\y\%};}
+\foreach \x in {0,10,...,80}{\node[below,quiet] at (\x,0) {\x};}
+\draw[quiet,densely dotted] (0,20)--(80,20);
+\draw[quiet,line width=.9pt,densely dashed] (0,50)--(80,0);
+\draw[warm,line width=1.35pt] plot coordinates {\pointsUniform};
+\draw[teal,line width=1.2pt] plot coordinates {\pointsBest};
+\fill[teal] (48,20) circle (2pt);
+\fill[warm] (53,19.538) circle (2pt);
+\draw[teal] (48,20)--(41,10)--(30,10) node[left] {Optimal at \(q=48\)};
+\draw[warm] (53,19.538)--(58,31) node[above] {Uniform at \(q=53\)};
+\node[quiet] at (40,-8) {Number of paid edge queries};
+\end{tikzpicture}
+\end{center}
+\figtext{Figure 2}{Worst-case error in dimension five. The solid curves use the exact values at all 81 integer budgets in \studyc. The dashed lower bound coincides with the optimal curve through \(q=51\). Segments only connect adjacent integer budgets.}
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\(q\) & After profile & Optimal before & Uniform before & Pair bound before\\\midrule
+\timingrows
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 1}{Selected errors in percent, rounded to three decimals. The 20\% thresholds are 3, 48 and 53. At \(q=52\), the optimal pre-profile error is \(15653/89200\), strictly above \(28/160\). \file{studies/five-bit-curve/data/curve.csv}{Rational data}.}
+
+\newpage
+\section{Scope of the results}
+
+\labeltext{Open conjecture}For every integer \(n\ge3\) and \(0\le q\le M/2\), is \(R_n(q)=(1-q/M)/2\)? Several sufficient ranges are known in this series. All ranges refer to integer budgets, with \(p=q/M\). Equality fails at some budgets above half, as Table 1 shows.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Dimension & Range attaining the pair bound & Evidence\\\midrule
+Every \(n\ge3\) & \(0\le p\le7/16\) & Analytic, \paper{white-regions}{White-Regions}{08}\\
+Every \(n\ge3\) & \(15/32-1/3200\le p\le15/32\) & Analytic, \studyi\\
+Every \(n\ge3\) & \(\max(0,1/2-13/(8n))\le p\le1/2\) & Analytic, \paper{branch-weights}{Branch-Weights}{07}\\
+\(3\le n\le126\) & \(0\le p\le1/2\) & Analytic, \studyi\\\midrule
+Every \(n\ge3\) & \(0\le p\le15/32\) & Finite checks, 05 and 09\\
+\(3\le n\le277\) & \(0\le p\le1/2\) & Finite checks, 09\\
+Odd \(3\le n\le341\) & \(0\le p\le1/2\) & Finite checks, 09\\
+\bottomrule
+\end{tabular*}\end{center}
+\figtext{Table 2}{Selected sufficient ranges. The lower block combines analytic arguments with finite certificates, including the earlier projection checks. A row is a sufficient condition for equality. It need not describe the largest such interval.}
+
+\subsection{The first gap in the combined argument}
+
+In dimension 278 the following open interval remains between established ranges:
+\[
+  \frac{4173267}{8896000}<p<\frac{23224141993}{49461760000}.
+\]
+Take \(q=261\cdot2^{276}\). Here \(p=261/556\), giving the lower bound \(295/1112\). Padding a batch at the preceding established budget gives an upper bound below \(26.54414\%\). The gap concerns our present certificates. It supplies neither a counterexample nor a proof of equality. See \file{docs/REVIEW.md}{the open questions} for how to test the interval joins.
+
+\subsection{A restriction on one family of designs}
+
+Suppose that every batch leaves some facet with internal measured density at most \(2^{-96}\). The facet may depend on the batch. Among such laws the maximal width in \(p\) of a consecutive interval of attainable grid budgets ending at half is \(\Theta(n^{-1/2})\), by Theorems 2 and 10 of \studyi. The obstruction uses long branches and allows dependence across probes. Its explicit constants require dimensions at least \(2^{212}+1\).
+
+This restriction leaves open the performance of batches without a sparse facet. The special-family result and the finite-dimensional guarantees in Table 2 answer different questions. Neither establishes the conjecture for all dimensions.
+
+\newpage
+\section{How to audit the argument}
+
+\subsection{A route through the nine papers}
+
+\labeltext{Reconstruction}\studya\ gives the root theorem and the query cost after seeing the profile. \paper{before-the-profile}{Before-the-Profile}{Study 02} examines the effects of adjacent omissions before the profile arrives. Check the change of quantifiers between these two models first.
+
+\labeltext{Finite games}\studyc\ gives all five-dimensional budgets. \studyd\ derives the general finite game and an equivalent determinant formula. For a test beyond half, take \(n=6,\ q=188\). The optimal risk is \(11/864\). One achieving distribution omits a random image of a four-spoke star with probability \(2/3\), and of a square otherwise.
+
+\labeltext{Projection certificates}\paper{half-cube}{Half-Cube}{Study 05} uses small projections to certify equality. \paper{link-counts}{Link-Counts}{Study 06} counts links instead of listing all trees. \paper{branch-weights}{Branch-Weights}{Study 07} derives weight inequalities. \paper{white-regions}{White-Regions}{Study 08} analyses sampling at region boundaries. \studyi\ combines parity, support and moment arguments with a separate obstruction for long branches.
+
+\subsection{Checking the numbers}
+
+Use a fresh checkout of \href{https://github.com/FrankFMY/square-sinks/tree/277154b39ee1ef862b2810fc33f5576403379d00}{the evidence snapshot}. The following checks increase in scope. Use Python with assertions enabled. The full target also needs GNU Make, a C++17 compiler and Node.js.
+
+\begin{center}\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Command from repository root & Scope\\\midrule
+\texttt{make verify} & Checks file digests\\
+\texttt{make quick} & Checks selected constructions and certificates\\
+\texttt{make half paired} & Checks projection and coupled support certificates\\
+\texttt{make full JOBS=2} & Runs the full replication suite including calculator tests\\
+\bottomrule
+\end{tabular*}\end{center}
+The \file{docs/REPRODUCE.md}{reproduction guide} distinguishes evaluation of stored witnesses from expensive searches. Internal agreement between programs cannot certify the reduction from the orientation problem to the finite game. That step requires reading the proofs.
+
+\subsection{Background and provenance}
+
+The vertex oracle studied in [1,2] reveals the directions of incident edges. Our observation model instead gives the full labelled square profile and charges for additional edge readings. For work on changes preserving unique sinks see [3].
+
+{\small\setlength{\parskip}{3pt}
+[1] T. Szabó and E. Welzl (2001). \href{https://doi.org/10.1109/SFCS.2001.959931}{Unique sink orientations of cubes}. FOCS, 547–555.
+
+[2] I. Schurr and T. Szabó (2004). \href{https://doi.org/10.1007/s00454-003-0813-8}{Finding the sink takes some time}. Discrete Comput. Geom. 31, 627–642.
+
+[3] M. Borzechowski and S. Weber (2025). \href{https://doi.org/10.1007/s00373-025-02929-2}{On flipping edge sets in unique sink orientations}. Graphs Combin. 41, 64.\par}
+\record{\textbf{Contributions.} Artem Prianishnikov directed the investigation. ChatGPT developed the arguments, implemented the experiments and prepared the manuscripts. Study 09 incorporates a coupling and potential from a supplied Hermes Agent draft. See the \file{studies/paired-tests/README.md}{contribution record}. The papers await independent review. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}

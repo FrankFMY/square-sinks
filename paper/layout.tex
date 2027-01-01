@@ -1,0 +1,60 @@
+% XeLaTeX. Use with a standard TeX Live installation and the Latin Modern fonts.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,booktabs,graphicx,xcolor,titlesec,fancyhdr,enumitem,needspace}
+\usepackage{array,longtable,calc,ragged2e,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.91]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{152838}
+\definecolor{quiet}{HTML}{425969}
+\definecolor{teal}{HTML}{006862}
+\definecolor{warm}{HTML}{9E421E}
+\definecolor{line}{HTML}{A9BDC1}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={Artem Prianishnikov},pdflang={en},pdfdisplaydoctitle}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{teal}\seriesname}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}\doctype\qquad 1 JANUARY 2027}
+\renewcommand{\headrule}{\color{line}\hrule width\headwidth height .6pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}\sourcefoot}
+\fancyfoot[R]{\sffamily\footnotesize\color{quiet}\emph{Working paper}\quad\textcolor{line}{/}\quad\textbf{\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .6pt minus .4pt}
+\setlength{\emergencystretch}{2.4em}
+\setlist{leftmargin=1.65em,topsep=2.5pt,itemsep=2pt,parsep=2pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\normalfont\fontsize{15.6pt}{18.9pt}\selectfont\bfseries\color{ink}}{\sffamily\color{teal}\thesection}{.75em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\bfseries}{}{0pt}{}
+\titlespacing{\section}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\titlespacing{\subsection}{0pt}{8pt plus 1pt}{2.5pt}
+\titlespacing{\subsubsection}{0pt}{6pt}{1pt}
+\newcommand{\opentitle}[2]{%
+\hypersetup{pdftitle={#1},pdfsubject={#2}}%
+\pdfbookmark[1]{#1}{title}%
+{\RaggedRight\hyphenpenalty=10000\fontsize{23}{26}\selectfont\bfseries #1\par}
+{\sffamily\small\color{quiet}\textbf{Artem Prianishnikov}\quad\textcolor{line}{/}\quad Independent research\quad\textcolor{line}{/}\quad\href{https://github.com/FrankFMY}{github.com/FrankFMY}\par}
+\vspace{2pt}}
+\newcommand{\summary}[1]{\begingroup\small\setlength\parskip{3pt}
+\textcolor{teal}{\textsf{\textbf{ABSTRACT}}}\quad #1\par\endgroup\vspace{3pt}}
+\newcommand{\labeltext}[1]{\textbf{\textcolor{teal}{#1.}}\enspace\ignorespaces}
+\newcommand{\figtext}[2]{\par{\small\textsf{\color{quiet}\textbf{\textcolor{teal}{#1.}}\enspace #2}\par}}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\real}[1]{#1}
+\newcommand{\opening}{%
+\setlength{\abovedisplayskip}{5pt plus 1pt}\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{5pt}
+\color{ink}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\allowdisplaybreaks[1]}
+\newcommand{\record}[1]{%
+\par\Needspace{5\baselineskip}\vspace{5pt}\textcolor{line}{\hrule height .5pt}\vspace{4pt}
+{\footnotesize\sffamily\color{quiet}#1\par}}
+\linespread{1.08}\selectfont

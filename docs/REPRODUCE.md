@@ -2,6 +2,10 @@
 
 Use the repository root and a clean copy of the current main branch. The reference environment used Linux, Python 3.12, GCC 14 with C++17, GNU Make and Node.js 24. The numerical checks use the Python standard library. Run with assertions enabled. Keep at least 1 GB of available memory for the larger enumerations. Using more workers can increase memory use.
 
+## Overview figure and table
+
+Run `python3 paper/curve.py --check` to verify the plotted inputs, the 3, 48 and 53 query thresholds and all 81 rows against the archived five-dimensional table. This transcription check is separate from checking the proof certificates. Rebuild the [overview](../paper/README.md) with `make overview` in a fresh copy. The `make paper` target continues to build the original reconstruction paper.
+
 ## First checks
 
 ```sh
@@ -40,7 +44,7 @@ The targets run sequentially under ordinary Make. JOBS controls the number of wo
 | `make gates` | [Study 08](../studies/white-regions/README.md), supporting lines, overlaps, the two obstructions and 6,120 diagnostics | Python standard library. The two programs read no stored witnesses. |
 | `make paired` | [Study 09](../studies/paired-tests/README.md), all 1,908 finite support inequalities, interval joins, scalar bounds, two layer examples and seeded tests | Python standard library. The support calculation regenerates the signed vertices. |
 | `make coverage` | `make half`, `make links`, `make branches`, `make gates` and `make paired` | Checks studies 05–09 together. |
-| `make full` | Integrity, original tests, studies 02–08 and calculator comparisons | Does not run the optional witness searches, typeset PDFs or visually render web pages. |
+| `make full` | Integrity, original tests, studies 02–09 and calculator comparisons | Does not run the optional witness searches, typeset PDFs or visually render web pages. |
 
 The five-dimensional audit and the earlier verifier share integer-search source code. Agreement between them does not amount to independent peer review. The 35 games from scratch do not read previously computed risks.
 

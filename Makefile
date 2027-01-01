@@ -24,6 +24,7 @@ export PYTHONDONTWRITEBYTECODE = 1
 .PHONY: quick full pairs five risk lab
 
 quick:
+	$(PYTHON) paper/curve.py --check
 	$(PYTHON) studies/paired-tests/code/bounds.py
 	$(PYTHON) studies/paired-tests/code/layers.py
 	$(PYTHON) studies/white-regions/code/check.py
@@ -91,3 +92,9 @@ paired:
 	$(PYTHON) studies/paired-tests/code/bounds.py
 	$(PYTHON) studies/paired-tests/code/layers.py
 	$(PYTHON) studies/paired-tests/code/stress.py
+
+.PHONY: overview
+overview:
+	$(PYTHON) paper/curve.py
+	cd paper && xelatex -interaction=nonstopmode -halt-on-error Query-Timing.tex
+	cd paper && xelatex -interaction=nonstopmode -halt-on-error Query-Timing.tex
