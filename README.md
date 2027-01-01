@@ -131,3 +131,14 @@ The orientation totals are established counts. The finite checks test the argume
 [Artem Prianishnikov](https://github.com/FrankFMY) initiated and directed the project, proposed randomised tests and requested repeated checks. OpenAI’s ChatGPT developed the mathematical formulation and proofs, implemented and ran the experiments and prepared the text and figures. The [latest study](studies/paired-tests/README.md) also uses the coupling and potential from a Hermes Agent draft supplied by the project lead. The verification scripts are included so that readers can evaluate the results directly.
 
 For studies 07–09, cite the commit and theorem alongside the [repository metadata](CITATION.cff). The latest tagged snapshot is [v0.3](https://github.com/FrankFMY/square-sinks/releases/tag/v0.3). Earlier snapshots remain available in [v0.1](https://github.com/FrankFMY/square-sinks/releases/tag/v0.1) and [v0.2](https://github.com/FrankFMY/square-sinks/releases/tag/v0.2).
+
+## Licensing
+
+| Material | License |
+| --- | --- |
+| Source code, including scripts, tests and the code in interactive labs | [MIT](LICENSE) |
+| Original research text, reports (including PDFs), figures, tables and project-generated data, where rights apply | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+For a lab or a file that generates a report, the license follows each part. Third-party material retains its own terms.
+
+For project material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit Artem Prianishnikov, link to [Square Sinks](https://github.com/FrankFMY/square-sinks) and the license, and indicate any changes. Including the study and commit helps readers find the exact result. See [CITATION.cff](CITATION.cff) for citation details.
